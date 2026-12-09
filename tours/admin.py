@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils.html import format_html
 
-from .models import FAQ, Destination, GalleryPhoto, Inclusion, ItineraryDay, Package, PriceTier
+from .models import BlogCategory, BlogPost, FAQ, Destination, GalleryPhoto, Inclusion, ItineraryDay, Package, PriceTier
 
 admin.site.site_header = "NGULI Treks & Safari – Admin"
 admin.site.site_title = "NGULI Treks & Safari"
@@ -109,3 +109,32 @@ class GalleryPhotoAdmin(admin.ModelAdmin):
     @admin.display(description="")
     def preview(self, obj):
         return thumb(obj.image)
+
+
+@admin.register(BlogCategory)
+class BlogCategoryAdmin(admin.ModelAdmin):
+    list_display = ("name", "slug", "sort_order")
+    list_editable = ("sort_order",)
+    prepopulated_fields = {"slug": ("name",)}
+
+
+@admin.register(BlogPost)
+class BlogPostAdmin(admin.ModelAdmin):
+    list_display = ("preview", "title", "category", "published", "is_published")
+    list_display_links = ("preview", "title")
+    list_editable = ("is_published",)
+    list_filter = ("category", "is_published")
+    search_fields = ("title", "excerpt", "body")
+    prepopulated_fields = {"slug": ("title",)}
+    filter_horizontal = ("related_tours",)
+    date_hierarchy = "published"
+    fieldsets = (
+        (None, {"fields": ("title", "slug", "category", "author", "published", "is_published")}),
+        ("Text", {"fields": ("excerpt", "body")}),
+        ("Photo", {"fields": ("image", "image_alt")}),
+        ("Links & SEO", {"fields": ("related_tours", "seo_title", "seo_description")}),
+    )
+
+    @admin.display(description="")
+    def preview(self, obj):
+        return thumb(obj.image, 44)

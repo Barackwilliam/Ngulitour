@@ -5,7 +5,7 @@ Load site content from JSON files (see content-prompts/README.md for the format)
     python manage.py import_content content/new-tours.json
     python manage.py import_content my.json --refresh-images
 
-A file can hold any of these lists: "tours", "destinations", "faqs", "pages", "gallery".
+A file can hold any of these lists: "tours", "destinations", "faqs", "pages", "gallery", "blog".
 Items are matched by "slug" (FAQs by category + question): existing ones are updated, new ones added.
 "image" is a file name inside content/photos/ (or next to the JSON file), or a full https:// URL.
 Images are only replaced with --refresh-images, so photos uploaded in the admin are kept.
@@ -19,7 +19,7 @@ from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from tours.models import FAQ, Category, Destination, GalleryPhoto, Inclusion, ItineraryDay, Package, Page, PriceTier
+from tours.models import FAQ, BlogCategory, BlogPost, Category, Destination, GalleryPhoto, Inclusion, ItineraryDay, Package, Page, PriceTier
 
 CONTENT = Path(settings.BASE_DIR) / "content"
 TOUR_FIELDS = {f.name for f in Package._meta.get_fields() if f.concrete and not f.many_to_many} - {"id", "image", "updated_at"}
@@ -50,7 +50,7 @@ class Command(BaseCommand):
         self.refresh = refresh_images
         where = f"Supabase bucket '{settings.SUPABASE_BUCKET}'" if settings.USE_SUPABASE_STORAGE else "local media/"
         self.stdout.write(f"Images go to: {where}")
-        data = {"destinations": [], "tours": [], "faqs": [], "pages": [], "gallery": []}
+        data = {"destinations": [], "tours": [], "faqs": [], "pages": [], "gallery": [], "blog": []}
         for p in paths:
             try:
                 d = json.loads(p.read_text(encoding="utf-8"))
@@ -72,9 +72,11 @@ class Command(BaseCommand):
             self._page(base, it)
         for base, it in data["gallery"]:
             self._gallery(base, it)
+        for base, it in data["blog"]:
+            self._post(base, it)
         self.stdout.write(self.style.SUCCESS(
             f"Done: {len(data['tours'])} tours, {len(data['destinations'])} destinations, "
-            f"{len(data['faqs'])} FAQs, {len(data['pages'])} pages, {len(data['gallery'])} gallery photos."))
+            f"{len(data['faqs'])} FAQs, {len(data['pages'])} pages, {len(data['gallery'])} gallery photos, {len(data['blog'])} blog posts."))
 
     # ---- helpers
     def _image(self, obj, value, base, name):
@@ -151,3 +153,17 @@ class Command(BaseCommand):
         obj, new = GalleryPhoto.objects.update_or_create(
             source_name=it["image"], defaults={"caption": it.get("caption", ""), "kind": kind, "sort_order": it.get("sort_order", 100)})
         self._image(obj, it["image"], base, "gallery-" + Path(it["image"]).stem)
+
+    @transaction.atomic
+    def _post(self, base, it):
+        from django.utils.text import slugify
+        cat_name = it.get("category") or "Travel Tips"
+        cat, _ = BlogCategory.objects.get_or_create(slug=slugify(cat_name), defaults={"name": cat_name})
+        fields = {k: text(it[k], k) for k in ("title", "author", "published", "excerpt", "body", "image_alt",
+                                               "is_published", "seo_title", "seo_description") if k in it}
+        fields["category"] = cat
+        obj, new = BlogPost.objects.update_or_create(slug=it["slug"], defaults=fields)
+        if "related_tours" in it:
+            obj.related_tours.set(Package.objects.filter(slug__in=it["related_tours"]))
+        self._image(obj, it.get("image"), base, f"blog-{obj.slug}")
+        self.stdout.write(f"  {'+' if new else '~'} blog: {obj.title}")

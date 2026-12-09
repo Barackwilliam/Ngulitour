@@ -3,9 +3,9 @@ from django.core.cache import cache
 from django.db.models.signals import m2m_changed, post_delete, post_save
 from django.dispatch import receiver
 
-from .models import FAQ, Destination, GalleryPhoto, Inclusion, ItineraryDay, Package, PriceTier
+from .models import FAQ, BlogCategory, BlogPost, Page, Destination, GalleryPhoto, Inclusion, ItineraryDay, Package, PriceTier
 
-CONTENT_MODELS = (Package, PriceTier, ItineraryDay, Inclusion, Destination, FAQ, GalleryPhoto)
+CONTENT_MODELS = (BlogPost, BlogCategory, Page, Package, PriceTier, ItineraryDay, Inclusion, Destination, FAQ, GalleryPhoto)
 
 
 @receiver(post_save)

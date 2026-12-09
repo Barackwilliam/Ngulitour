@@ -2,7 +2,7 @@ from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
-from .models import FAQ, Destination, GalleryPhoto, Package, Page, PriceTier
+from .models import FAQ, BlogPost, Destination, GalleryPhoto, Package, Page, PriceTier
 from .templatetags.tours_extras import md
 from .views import elevation_profile
 
@@ -24,6 +24,8 @@ class SiteTests(TestCase):
         self.assertGreater(FAQ.objects.count(), 10)
         self.assertTrue(Page.objects.filter(slug="kilimanjaro-packing-list").exists())
         self.assertEqual(GalleryPhoto.objects.count(), 79)
+        post = BlogPost.objects.get(slug="best-time-to-climb-kilimanjaro")
+        self.assertEqual(post.related_tours.count(), 3)
         machame = Package.objects.get(slug="7-day-machame-route")
         self.assertEqual(machame.itinerary.count(), 7)
         self.assertTrue(machame.image)
@@ -43,7 +45,8 @@ class SiteTests(TestCase):
         urls = [reverse("tours:home"), reverse("tours:about"), reverse("tours:gallery"), reverse("tours:contact"),
                 reverse("tours:tours"), reverse("tours:destinations"), "/sitemap.xml", "/robots.txt",
                 "/kilimanjaro/", "/tanzania-safaris/", "/zanzibar/", "/day-trips/", "/cultural-tours/",
-                "/kilimanjaro-packing-list/"]
+                "/kilimanjaro-packing-list/", "/blog/", "/blog/category/kilimanjaro/",
+                "/blog/best-time-to-climb-kilimanjaro/"]
         urls += [p.get_absolute_url() for p in Package.objects.all()]
         urls += [d.get_absolute_url() for d in Destination.objects.all()]
         for url in urls:

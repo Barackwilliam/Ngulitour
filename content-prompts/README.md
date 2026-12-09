@@ -3,7 +3,7 @@
 Website inapata maudhui yake kutoka kwenye faili za JSON zilizo kwenye `content/`.
 Ili kuongeza maudhui mapya:
 
-1. Nakili **prompt** ya aina unayotaka (tours, destinations, faqs, pages) kutoka hapa chini.
+1. Nakili **prompt** ya aina unayotaka (tours, destinations, faqs, pages, blog) kutoka hapa chini.
 2. Mpe ChatGPT, pamoja na taarifa za mteja (document, bei, itinerary zake).
 3. ChatGPT atakurudishia JSON. Ihifadhi kama faili jipya ndani ya `content/`, mfano `content/kilimanjaro-routes.json`.
 4. Kama kuna picha, ziweke ndani ya `content/photos/` kwa jina lile lile lililoandikwa kwenye `"image"`.
@@ -175,6 +175,41 @@ For legal pages follow Tanzanian law and add a final line: "These terms were las
 > ⚠️ Kurasa za kisheria (Booking Conditions, Terms, Privacy) zipitiwe na mteja au mwanasheria kabla ya kwenda hewani.
 
 ---
+
+## 5. Blog (makala)
+
+Picha ya makala inaweza kuwa moja ya zilizopo `content/photos/` (mfano `kilimanjaro.jpg`, `safari-2.jpg`, `zanzibar.jpg`,
+`gallery/nguli-40.jpg`) au mpya utakayoweka humo.
+
+```
+Write blog articles as JSON in exactly this structure:
+
+{"blog": [
+  {
+    "slug": "best-time-for-a-tanzania-safari",   // lowercase-with-dashes, unique
+    "title": "Best Time for a Tanzania Safari",
+    "category": "Safari Guide",                    // ONE of: Tanzania Travel Guide, Safari Guide, Kilimanjaro, Mount Meru,
+                                                   // Zanzibar, Wildlife, Culture, Conservation, Responsible Tourism,
+                                                   // Travel Tips, Honeymoon, Family Travel, Tanzania News
+    "author": "NGULI Team",
+    "published": "2026-12-15",                     // YYYY-MM-DD
+    "image": "safari-2.jpg",
+    "image_alt": "Describe the photo for Google",
+    "excerpt": "1–2 sentences",
+    "body": "800–1,200 words in simple Markdown ONLY: '## Heading', '### Subheading', '- list item', '1. item',
+             '**bold**', '[link text](/tours/7-day-machame-route/)'. Paragraphs separated by \n\n.
+             Link naturally to 2–4 of our pages, e.g. /tours/<tour-slug>/, /destinations/<slug>/, /tanzania-safaris/,
+             /kilimanjaro/, /zanzibar/, /contact/. End with a short paragraph inviting the reader to contact NGULI.",
+    "related_tours": ["4-day-serengeti-ngorongoro-safari"],   // tour slugs that exist on the site
+    "seo_title": "Max 60 characters",
+    "seo_description": "Max 155 characters"
+  }
+]}
+
+Write these articles: [ORODHESHA HAPA, mfano: "Kilimanjaro packing tips", "Great Migration month by month",
+"Zanzibar beaches compared", "Tanzania safari costs explained" ...]
+Existing tour slugs you can link to: [BANDIKA orodha ya slugs kutoka /tours/ au content/tours.json]
+```
 
 ## Kukagua JSON kabla ya kuingiza
 

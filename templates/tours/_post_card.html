@@ -1,0 +1,9 @@
+{% load static %}<a class="post-card reveal" href="{{ post.get_absolute_url }}">
+  <span class="post-media"><img src="{% if post.image %}{{ post.image.url }}{% else %}{% static 'img/blog.jpg' %}{% endif %}" alt="{{ post.image_alt }}" loading="lazy" decoding="async"></span>
+  <span class="post-body">
+    <span class="post-meta">{{ post.category.name }} · {{ post.published|date:"j M Y" }}</span>
+    <h3>{{ post.title }}</h3>
+    <span class="post-excerpt">{{ post.excerpt|truncatechars:140 }}</span>
+    <span class="link-arrow">Read more {% include "tours/_icon.html" with name="arrow" %}</span>
+  </span>
+</a>

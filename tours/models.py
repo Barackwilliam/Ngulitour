@@ -309,3 +309,48 @@ class Page(models.Model):
 
     def get_absolute_url(self):
         return reverse("tours:slug", args=[self.slug])
+
+
+class BlogCategory(models.Model):
+    name = models.CharField(max_length=60)
+    slug = models.SlugField(max_length=70, unique=True)
+    sort_order = models.PositiveSmallIntegerField(default=100)
+
+    class Meta:
+        ordering = ["sort_order", "name"]
+        verbose_name_plural = "Blog categories"
+
+    def __str__(self):
+        return self.name
+
+    def get_absolute_url(self):
+        return reverse("tours:blog_category", args=[self.slug])
+
+
+class BlogPost(models.Model):
+    title = models.CharField(max_length=160)
+    slug = models.SlugField(max_length=180, unique=True)
+    category = models.ForeignKey(BlogCategory, on_delete=models.PROTECT, related_name="posts")
+    author = models.CharField(max_length=80, default="NGULI Team")
+    published = models.DateField()
+    excerpt = models.TextField(help_text="1–2 sentences for cards, search and sharing")
+    body = models.TextField(help_text="Simple Markdown: ## heading, ### subheading, - list, **bold**, [text](link)")
+    image = models.ImageField(upload_to="blog/", blank=True)
+    image_alt = models.CharField(max_length=160, blank=True)
+    related_tours = models.ManyToManyField(Package, blank=True, related_name="blog_posts")
+    is_published = models.BooleanField(default=True)
+    seo_title = models.CharField(max_length=70, blank=True)
+    seo_description = models.CharField(max_length=160, blank=True)
+
+    class Meta:
+        ordering = ["-published", "-id"]
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        return reverse("tours:blog_post", args=[self.slug])
+
+    @property
+    def reading_minutes(self):
+        return max(1, round(len(self.body.split()) / 200))

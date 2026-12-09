@@ -38,7 +38,7 @@
           {% for t in nav_trips %}{% if t.slug != "combined-tours" %}
             <li><a href="{{ t.url }}" {% if t.active %}aria-current="page"{% endif %}>{{ t.short }}</a></li>
           {% endif %}{% endfor %}
-          {% for pg in nav_pages %}{% if pg.label == "About" or pg.label == "Contact" %}<li><a href="{{ pg.url }}" {% if pg.active %}aria-current="page"{% endif %}>{{ pg.label }}</a></li>{% endif %}{% endfor %}
+          {% for pg in nav_pages %}{% if pg.label == "About" or pg.label == "Contact" or pg.label == "Blog" %}<li><a href="{{ pg.url }}" {% if pg.active %}aria-current="page"{% endif %}>{{ pg.label }}</a></li>{% endif %}{% endfor %}
         </ul>
         <a class="btn btn-wa btn-sm" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">
           {% include "tours/_icon.html" with name="whatsapp" %} Book now
@@ -126,6 +126,7 @@
           <li><a href="{% url 'tours:about' %}">About us</a></li>
           <li><a href="{% url 'tours:destinations' %}">Destinations</a></li>
           <li><a href="{% url 'tours:gallery' %}">Gallery</a></li>
+          <li><a href="{% url 'tours:blog' %}">Blog</a></li>
           <li><a href="{% url 'tours:contact' %}">Contact</a></li>
           {% for pg in footer_pages %}<li><a href="{{ pg.get_absolute_url }}">{{ pg.title }}</a></li>{% endfor %}
         </ul>

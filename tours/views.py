@@ -7,7 +7,7 @@ from django.templatetags.static import static
 from django.urls import reverse
 from django.views.decorators.cache import cache_page
 
-from .models import CATEGORY_INFO, FAQ, Category, Destination, GalleryPhoto, Inclusion, Package, Page
+from .models import CATEGORY_INFO, BlogCategory, BlogPost, FAQ, Category, Destination, GalleryPhoto, Inclusion, Package, Page
 from .showcase import MAP_PLACES, SLIDES, TOUR_ORDER, WILDLIFE, ZONES
 
 WHY_US = [
@@ -101,6 +101,7 @@ def home(request):
         "meru": [p for p in packages if p.category == Category.MERU][:1],
         "combo": [p for p in packages if p.category == Category.COMBO][:1],
         "zanzibar": [p for p in packages if p.category == Category.ZANZIBAR][:3],
+        "posts": BlogPost.objects.filter(is_published=True).select_related("category")[:3],
         "experiences": [p for p in packages if p.category in (Category.DAY_TRIP, Category.CULTURE)][:3],
         "destinations": Destination.objects.filter(is_active=True, kind=Destination.Kind.PARK)[:4],
         "photos": GalleryPhoto.objects.filter(is_active=True).order_by("?")[:14],
@@ -210,3 +211,27 @@ def slug_page(request, slug):
 def text_page(request, slug):
     page = get_object_or_404(Page, slug=slug, is_active=True)
     return render(request, "tours/page.html", {"page": page})
+
+
+def live_posts():
+    return BlogPost.objects.filter(is_published=True).select_related("category")
+
+
+@public_page
+def blog(request, slug=None):
+    category = get_object_or_404(BlogCategory, slug=slug) if slug else None
+    posts = live_posts().filter(category=category) if category else live_posts()
+    return render(request, "tours/blog_list.html", {
+        "posts": posts, "category": category,
+        "categories": BlogCategory.objects.filter(posts__is_published=True).distinct(),
+    })
+
+
+@public_page
+def blog_post(request, slug):
+    post = get_object_or_404(live_posts().prefetch_related("related_tours"), slug=slug)
+    return render(request, "tours/blog_post.html", {
+        "post": post,
+        "tours": [t for t in post.related_tours.all() if t.is_active][:3],
+        "more": live_posts().filter(category=post.category).exclude(pk=post.pk)[:3],
+    })

@@ -1,0 +1,53 @@
+{% extends "base.html" %}{% load static tours_extras %}
+{% block title %}{{ post.seo_title|default:post.title }} | {{ SITE_NAME }}{% endblock %}
+{% block description %}{{ post.seo_description|default:post.excerpt|truncatechars:158 }}{% endblock %}
+{% block og_title %}{{ post.title }}{% endblock %}
+{% block og_description %}{{ post.excerpt }}{% endblock %}
+{% block og_image %}{% if post.image %}{{ post.image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block head %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"{{ post.title|escapejs }}","datePublished":"{{ post.published|date:'Y-m-d' }}","author":{"@type":"Organization","name":"{{ post.author|escapejs }}"},"publisher":{"@type":"Organization","name":"{{ SITE_NAME|escapejs }}"},"description":"{{ post.excerpt|escapejs }}"{% if post.image %},"image":"{{ post.image.url }}"{% endif %}}</script>{% endblock %}
+{% block content %}
+{% if post.image %}{% include "tours/_page_hero.html" with image=post.image.url title=post.title lead=post.excerpt crumb="Blog" eyebrow=post.category.name %}
+{% else %}{% static 'img/blog.jpg' as hero %}{% include "tours/_page_hero.html" with image=hero title=post.title lead=post.excerpt crumb="Blog" eyebrow=post.category.name %}{% endif %}
+<section class="section">
+  <div class="container post-layout">
+    <article class="prose-page">
+      <p class="post-byline">By {{ post.author }} · {{ post.published|date:"j F Y" }} · {{ post.reading_minutes }} min read · <a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a></p>
+      {{ post.body|md }}
+      {% with url=request.build_absolute_uri %}
+      <div class="share" aria-label="Share this article">
+        <span>Share:</span>
+        <a href="https://wa.me/?text={{ post.title|urlencode }}%20{{ url|urlencode }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} WhatsApp</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{ url|urlencode }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="facebook" %} Facebook</a>
+        <a href="https://twitter.com/intent/tweet?text={{ post.title|urlencode }}&amp;url={{ url|urlencode }}" target="_blank" rel="noopener">X</a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ url|urlencode }}" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      {% endwith %}
+    </article>
+    <aside class="post-side">
+      <div class="fact-card">
+        <h3>Plan your trip with us</h3>
+        <p class="muted">Questions about this article or a trip? A real person from our team will answer.</p>
+        <a class="btn btn-wa btn-block" href="{% wa_link 'Hello NGULI Treks & Safari! I read your article and have a question.' %}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} WhatsApp us</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% if tours %}
+<section class="section section-tight">
+  <div class="container">
+    <div class="section-head reveal"><div><p class="eyebrow">Tours</p><h2>Trips related to this article</h2></div></div>
+    <div class="grid grid-3">{% for p in tours %}{% include "tours/_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% if more %}
+<section class="section band-paper">
+  <div class="container">
+    <div class="section-head reveal"><div><p class="eyebrow">Keep reading</p><h2>More from {{ post.category.name }}</h2></div>
+      <a class="link-arrow" href="{% url 'tours:blog' %}">All articles {% include "tours/_icon.html" with name="arrow" %}</a></div>
+    <div class="grid grid-3">{% for post in more %}{% include "tours/_post_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% include "tours/_cta.html" %}
+{% endblock %}

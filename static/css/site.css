@@ -1405,3 +1405,24 @@ html:not(.is-scrolled) .page-home .nav-toggle { color: var(--forest); border-col
 /* NGULI: longer menu – keep it on one line and switch to the sidebar earlier */
 .site-nav ul a { white-space: nowrap; padding-left: .62em; padding-right: .62em; }
 @media (max-width: 1240px) { .site-nav { display: none; } .nav-toggle { display: inline-flex; } }
+
+/* ---------- blog */
+.filters a { font: 700 .88rem/1 var(--body); padding: .8em 1.25em; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; }
+.filters a.is-active { background: var(--forest); border-color: var(--forest); color: #fff; }
+.post-card { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--ink); transition: transform .3s var(--ease), box-shadow .3s; }
+.post-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.post-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--sand-2); }
+.post-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.post-card:hover .post-media img { transform: scale(1.05); }
+.post-body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 22px; flex: 1; }
+.post-meta { font: 800 .68rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--rust); }
+.post-body h3 { margin: 0; font-size: 1.3rem; }
+.post-excerpt { color: var(--muted); font-size: .94rem; line-height: 1.55; flex: 1; }
+.post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(30px, 5vw, 64px); align-items: start; }
+.post-side { position: sticky; top: 96px; }
+.post-byline { color: var(--muted); font-size: .9rem; }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); }
+.share span { font-weight: 800; margin-right: 4px; }
+.share a { display: inline-flex; align-items: center; gap: 6px; padding: .55em .95em; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 700; font-size: .85rem; }
+.share .icon { width: 16px; height: 16px; }
+@media (max-width: 900px) { .post-layout { grid-template-columns: 1fr; } .post-side { position: static; } }

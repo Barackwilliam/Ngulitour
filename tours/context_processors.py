@@ -30,6 +30,7 @@ EXTRA_PAGES = [
     ("tours:destinations", "Destinations", "Parks, mountains & towns", "compass"),
     ("tours:gallery", "Gallery", "Photos from the trail", "camera"),
     ("tours:tours", "All tours", "Every itinerary in one place", "route"),
+    ("tours:blog", "Blog", "Travel guides & stories", "info"),
     ("tours:about", "About", "Tanzanian-owned DMC", "team"),
     ("tours:contact", "Contact", "Plan your trip with us", "mail"),
 ]

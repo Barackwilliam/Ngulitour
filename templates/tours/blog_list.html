@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}{% if category %}{{ category.name }} – {% endif %}Tanzania Travel Blog | {{ SITE_NAME }}{% endblock %}
+{% block description %}Travel guides, Kilimanjaro and safari advice, Zanzibar tips and stories from Tanzania by the local team at {{ SITE_NAME }}.{% endblock %}
+{% block content %}
+{% static 'img/slides/migration.jpg' as hero %}
+{% if category %}{% include "tours/_page_hero.html" with image=hero title=category.name lead="Guides and stories from our local team." crumb="Blog" eyebrow="Blog" %}
+{% else %}{% include "tours/_page_hero.html" with image=hero title="Tanzania Travel Blog" lead="Guides, tips and stories from our local team in Moshi." crumb="Blog" eyebrow="Blog" %}{% endif %}
+<section class="section">
+  <div class="container">
+    {% if categories %}
+    <nav class="filters" aria-label="Blog categories">
+      <a class="{% if not category %}is-active{% endif %}" href="{% url 'tours:blog' %}">All</a>
+      {% for c in categories %}<a class="{% if category == c %}is-active{% endif %}" href="{{ c.get_absolute_url }}">{{ c.name }}</a>{% endfor %}
+    </nav>
+    {% endif %}
+    <div class="grid grid-3">
+      {% for post in posts %}{% include "tours/_post_card.html" %}{% empty %}<p class="muted">Articles are on their way.</p>{% endfor %}
+    </div>
+  </div>
+</section>
+{% include "tours/_cta.html" %}
+{% endblock %}
