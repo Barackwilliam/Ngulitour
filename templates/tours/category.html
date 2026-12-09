@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}{{ info.title|default:category_label }} | {{ SITE_NAME }}{% endblock %}
+{% block description %}{{ info.tagline }} {{ info.intro }}{% endblock %}
+{% block og_title %}{{ info.title|default:category_label }} – {{ SITE_NAME }}{% endblock %}
+{% block content %}
+{% if category == "kilimanjaro" %}{% include "tours/_hero_expedition.html" %}
+{% elif category == "tanzania-safaris" %}{% include "tours/_hero_binocular.html" %}
+{% elif category == "mount-meru" %}{% include "tours/_hero_topo.html" %}
+{% else %}{% include "tours/_page_hero.html" with image=hero_image title=info.title|default:category_label lead=info.tagline crumb=category_label eyebrow=category_label %}{% endif %}
+
+<section class="section" id="trips">
+  <div class="container">
+    {% if info.intro %}<p class="intro reveal" style="margin-bottom:48px">{{ info.intro }}</p>{% endif %}
+    <div class="grid grid-3">
+      {% for p in packages %}{% include "tours/_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if faqs %}
+<section class="section band-paper">
+  <div class="container faq-wrap">
+    <div class="reveal">
+      <p class="eyebrow">Good to know</p>
+      <h2>Questions we get asked a lot</h2>
+      <p class="muted">Can't find your answer? Message us on WhatsApp – a real person from our team will reply.</p>
+      <a class="btn btn-wa" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} Ask a question</a>
+    </div>
+    <div class="faq reveal">
+      {% for f in faqs %}<details {% if forloop.first %}open{% endif %}><summary>{{ f.question }}</summary><p>{{ f.answer }}</p></details>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include "tours/_cta.html" %}
+{% endblock %}

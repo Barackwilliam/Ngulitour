@@ -1,0 +1,60 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Contact | {{ SITE_NAME }}{% endblock %}
+{% block description %}Plan your Tanzania safari, Kilimanjaro climb or Zanzibar holiday with {{ SITE_NAME }}. WhatsApp {{ CONTACT_PHONE }} · Office {{ OFFICE_PHONE }} · {{ CONTACT_EMAIL }} · Moshi, Kilimanjaro.{% endblock %}
+{% block content %}
+{% static 'img/hero.jpg' as hero %}
+{% include "tours/_page_hero.html" with image=hero title="Let's plan your adventure" lead="The fastest way to reach us is WhatsApp – a real person from our team replies quickly." eyebrow="Contact" %}
+
+<section class="section">
+  <div class="container contact-layout">
+    <div class="contact-cards reveal">
+      <a class="contact-card contact-wa" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">
+        {% include "tours/_icon.html" with name="whatsapp" %}
+        <span><small>WhatsApp & phone</small>{{ CONTACT_PHONE }}</span>
+      </a>
+      <a class="contact-card" href="mailto:{{ CONTACT_EMAIL }}">
+        {% include "tours/_icon.html" with name="mail" %}
+        <span><small>Email</small>{{ CONTACT_EMAIL }}</span>
+      </a>
+      <a class="contact-card" href="tel:{{ OFFICE_PHONE|cut:' ' }}">
+        {% include "tours/_icon.html" with name="phone" %}
+        <span><small>Office</small>{{ OFFICE_PHONE }}</span>
+      </a>
+      {% if INSTAGRAM_URL %}<a class="contact-card" href="{{ INSTAGRAM_URL }}" target="_blank" rel="noopener">
+        {% include "tours/_icon.html" with name="instagram" %}<span><small>Instagram</small>{{ BRAND_MAIN }}</span></a>{% endif %}
+      {% if FACEBOOK_URL %}<a class="contact-card" href="{{ FACEBOOK_URL }}" target="_blank" rel="noopener">
+        {% include "tours/_icon.html" with name="facebook" %}<span><small>Facebook</small>{{ SITE_NAME }}</span></a>{% endif %}
+      <div class="contact-card">
+        {% include "tours/_icon.html" with name="pin" %}
+        <span><small>Office</small>{{ LOCATION }}</span>
+      </div>
+    </div>
+
+    <form class="book-card reveal" data-book-form data-number="{{ WHATSAPP_NUMBER }}"
+          action="https://wa.me/{{ WHATSAPP_NUMBER }}" method="get" target="_blank">
+      <h2>Send us your trip details</h2>
+      <label>Your name <input type="text" name="name" autocomplete="name" required></label>
+      <label>Trip
+        <select name="trip" data-trip>
+          <option value="">Not sure yet – help me choose</option>
+          {% regroup packages by category_label as groups %}
+          {% for g in groups %}
+          <optgroup label="{{ g.grouper }}">
+            {% for p in g.list %}<option>{{ p.title }}</option>{% endfor %}
+          </optgroup>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="row-2">
+        <label>Travel date <input type="date" name="date"></label>
+        <label>People <input type="number" name="people" min="1" max="40" value="2"></label>
+      </div>
+      <label>Message <span class="optional">(optional)</span>
+        <textarea name="message" rows="4" placeholder="Tell us what you have in mind…"></textarea>
+      </label>
+      <input type="hidden" name="text" value="Hello NGULI Treks & Safari! I'd like to plan a trip.">
+      <button class="btn btn-wa btn-block btn-lg" type="submit">{% include "tours/_icon.html" with name="whatsapp" %} Send on WhatsApp</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

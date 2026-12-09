@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}About us | {{ SITE_NAME }}{% endblock %}
+{% block description %}{{ SITE_NAME }} is a 100% Tanzanian-owned Destination Management Company based in Kiusa, Moshi, at the foot of Kilimanjaro. Safaris, Kilimanjaro, Zanzibar, transfers and tailor-made journeys.{% endblock %}
+{% block body_class %}light-hero{% endblock %}
+{% block content %}
+{% include "tours/_hero_arch.html" %}
+
+<section class="section" id="story">
+  <div class="container about-split">
+    <div class="reveal">
+      <p class="eyebrow">Our story</p>
+      <h2>Your local Tanzania DMC</h2>
+      <p><strong>{{ SITE_NAME }}</strong> is a 100% Tanzanian-owned Destination Management Company based in Kiusa, Moshi, at the foot of Kilimanjaro. We plan and run complete journeys across Tanzania: wildlife safaris, Kilimanjaro and Mount Meru climbs, Zanzibar holidays, day trips, cultural experiences, accommodation and transfers.</p>
+      <p>Travellers book with us directly, and overseas travel agencies trust us as their ground handler. Either way you deal with the people who actually run your trip – professional local guides, drivers and mountain crews who know Tanzania as home.</p>
+      <p>Safety, honest advice and responsible travel guide everything we do, from emergency support on the mountain to the communities and parks we visit.</p>
+      <div class="about-actions">
+        <a class="btn btn-wa" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} Talk to us</a>
+        <a class="btn btn-outline" href="{% url 'tours:tours' %}">See our tours</a>
+      </div>
+    </div>
+    <div class="about-photos reveal">
+      <img src="{% static 'img/team-gate.jpg' %}" alt="Travellers with their NGULI guide" loading="lazy" decoding="async">
+      <img src="{% static 'img/safari.jpg' %}" alt="Safari jeep at a waterhole with elephants" loading="lazy" decoding="async">
+      <span class="stamp">Karibu sana!<small>You are very welcome</small></span>
+    </div>
+  </div>
+</section>
+
+{% include "tours/_why.html" with why_title="What we promise every guest" %}
+
+{% include "tours/_cta.html" with cta_title="Let us plan your trip" %}
+{% endblock %}

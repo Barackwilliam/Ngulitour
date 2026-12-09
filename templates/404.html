@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Page not found | {{ SITE_NAME }}{% endblock %}
+{% block content %}
+{% url 'tours:home' as home_url %}
+{% include "tours/_cta.html" with cta_title="This trail doesn't go anywhere… but the sunrise is still there." cta_text="The page you were looking for has moved or never existed. Head back home, or ask us anything on WhatsApp." %}
+<p class="lost-home"><a class="btn btn-primary btn-lg" href="{{ home_url }}">Back to home</a></p>
+{% endblock %}

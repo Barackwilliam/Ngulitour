@@ -1,0 +1,478 @@
+{
+ "gallery": [
+  {
+   "image": "gallery/nguli-01.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 0
+  },
+  {
+   "image": "gallery/nguli-02.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 1
+  },
+  {
+   "image": "gallery/nguli-03.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 2
+  },
+  {
+   "image": "gallery/nguli-04.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 3
+  },
+  {
+   "image": "gallery/nguli-05.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 4
+  },
+  {
+   "image": "gallery/nguli-06.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 5
+  },
+  {
+   "image": "gallery/nguli-07.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 6
+  },
+  {
+   "image": "gallery/nguli-08.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 7
+  },
+  {
+   "image": "gallery/nguli-09.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 8
+  },
+  {
+   "image": "gallery/nguli-10.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 9
+  },
+  {
+   "image": "gallery/nguli-11.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 10
+  },
+  {
+   "image": "gallery/nguli-12.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 11
+  },
+  {
+   "image": "gallery/nguli-13.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 12
+  },
+  {
+   "image": "gallery/nguli-14.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 13
+  },
+  {
+   "image": "gallery/nguli-15.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 14
+  },
+  {
+   "image": "gallery/nguli-16.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 15
+  },
+  {
+   "image": "gallery/nguli-17.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 16
+  },
+  {
+   "image": "gallery/nguli-18.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 17
+  },
+  {
+   "image": "gallery/nguli-19.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 18
+  },
+  {
+   "image": "gallery/nguli-20.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 19
+  },
+  {
+   "image": "gallery/nguli-21.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 20
+  },
+  {
+   "image": "gallery/nguli-22.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 21
+  },
+  {
+   "image": "gallery/nguli-23.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 22
+  },
+  {
+   "image": "gallery/nguli-24.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 23
+  },
+  {
+   "image": "gallery/nguli-25.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 24
+  },
+  {
+   "image": "gallery/nguli-26.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 25
+  },
+  {
+   "image": "gallery/nguli-27.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 26
+  },
+  {
+   "image": "gallery/nguli-28.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 27
+  },
+  {
+   "image": "gallery/nguli-29.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 28
+  },
+  {
+   "image": "gallery/nguli-30.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 29
+  },
+  {
+   "image": "gallery/nguli-31.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 30
+  },
+  {
+   "image": "gallery/nguli-32.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 31
+  },
+  {
+   "image": "gallery/nguli-33.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 32
+  },
+  {
+   "image": "gallery/nguli-34.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 33
+  },
+  {
+   "image": "gallery/nguli-35.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 34
+  },
+  {
+   "image": "gallery/nguli-36.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 35
+  },
+  {
+   "image": "gallery/nguli-37.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 36
+  },
+  {
+   "image": "gallery/nguli-38.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 37
+  },
+  {
+   "image": "gallery/nguli-39.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 38
+  },
+  {
+   "image": "gallery/nguli-40.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 39
+  },
+  {
+   "image": "gallery/nguli-41.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 40
+  },
+  {
+   "image": "gallery/nguli-42.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 41
+  },
+  {
+   "image": "gallery/nguli-43.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 42
+  },
+  {
+   "image": "gallery/nguli-44.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 43
+  },
+  {
+   "image": "gallery/nguli-45.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 44
+  },
+  {
+   "image": "gallery/nguli-46.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 45
+  },
+  {
+   "image": "gallery/nguli-47.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 46
+  },
+  {
+   "image": "gallery/nguli-48.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 47
+  },
+  {
+   "image": "gallery/nguli-49.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 48
+  },
+  {
+   "image": "gallery/nguli-50.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 49
+  },
+  {
+   "image": "gallery/nguli-51.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 50
+  },
+  {
+   "image": "gallery/nguli-52.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 51
+  },
+  {
+   "image": "gallery/nguli-53.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 52
+  },
+  {
+   "image": "gallery/nguli-54.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 53
+  },
+  {
+   "image": "gallery/nguli-55.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 54
+  },
+  {
+   "image": "gallery/nguli-56.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 55
+  },
+  {
+   "image": "gallery/nguli-57.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 56
+  },
+  {
+   "image": "gallery/nguli-58.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 57
+  },
+  {
+   "image": "gallery/nguli-59.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 58
+  },
+  {
+   "image": "gallery/nguli-60.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 59
+  },
+  {
+   "image": "gallery/nguli-61.jpg",
+   "caption": "",
+   "kind": "culture",
+   "sort_order": 60
+  },
+  {
+   "image": "gallery/nguli-62.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 61
+  },
+  {
+   "image": "gallery/nguli-63.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 62
+  },
+  {
+   "image": "gallery/nguli-64.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 63
+  },
+  {
+   "image": "gallery/nguli-65.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 64
+  },
+  {
+   "image": "gallery/nguli-66.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 65
+  },
+  {
+   "image": "gallery/nguli-67.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 66
+  },
+  {
+   "image": "gallery/nguli-68.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 67
+  },
+  {
+   "image": "gallery/nguli-69.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 68
+  },
+  {
+   "image": "gallery/nguli-70.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 69
+  },
+  {
+   "image": "gallery/nguli-71.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 70
+  },
+  {
+   "image": "gallery/nguli-72.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 71
+  },
+  {
+   "image": "gallery/nguli-73.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 72
+  },
+  {
+   "image": "gallery/nguli-74.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 73
+  },
+  {
+   "image": "gallery/nguli-75.jpg",
+   "caption": "",
+   "kind": "kilimanjaro",
+   "sort_order": 74
+  },
+  {
+   "image": "gallery/nguli-76.jpg",
+   "caption": "",
+   "kind": "landscape",
+   "sort_order": 75
+  },
+  {
+   "image": "gallery/nguli-77.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 76
+  },
+  {
+   "image": "gallery/nguli-78.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 77
+  },
+  {
+   "image": "gallery/nguli-79.jpg",
+   "caption": "",
+   "kind": "safari",
+   "sort_order": 78
+  }
+ ]
+}

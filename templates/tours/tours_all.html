@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Tanzania Tour Packages | {{ SITE_NAME }}{% endblock %}
+{% block description %}Every {{ SITE_NAME }} itinerary: Tanzania safaris, Kilimanjaro and Mount Meru climbs, Zanzibar, day trips, cultural tours and combined journeys.{% endblock %}
+{% block content %}
+{% static 'img/slides/migration.jpg' as hero %}
+{% include "tours/_page_hero.html" with image=hero title="Tanzania Tour Packages" lead="Every itinerary in one place – choose a journey, or let us tailor one for you." eyebrow="Tours" %}
+{% for cat, packages in groups %}
+<section class="section{% if not forloop.first %} section-tight{% endif %}" id="{{ cat.value }}">
+  <div class="container">
+    <div class="section-head reveal"><div><p class="eyebrow">{{ packages|length }} tour{{ packages|length|pluralize }}</p><h2>{{ cat.label }}</h2></div>
+      <a class="link-arrow" href="{% url 'tours:category' cat.value %}">More about {{ cat.label }} {% include "tours/_icon.html" with name="arrow" %}</a></div>
+    <div class="grid grid-3">{% for p in packages %}{% include "tours/_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% empty %}
+<section class="section"><div class="container"><p class="muted">Tours are being added – <a href="{{ WHATSAPP_URL }}">ask us on WhatsApp</a>.</p></div></section>
+{% endfor %}
+{% include "tours/_cta.html" %}
+{% endblock %}

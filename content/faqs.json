@@ -1,0 +1,118 @@
+{
+  "faqs": [
+    {
+      "category": "kilimanjaro",
+      "question": "When is the best time to climb Kilimanjaro?",
+      "answer": "The driest months are January to mid-March and June to October, and those are the most popular times. We run climbs all year – in the rainy months (April, May and November) the Rongai Route on the drier northern side is a good choice.",
+      "sort_order": 0
+    },
+    {
+      "category": "kilimanjaro",
+      "question": "Do I need climbing experience?",
+      "answer": "No. None of our routes need ropes or technical climbing – it is a long, high-altitude hike. You do need good fitness: regular walking, hiking or running in the months before your trip makes a big difference.",
+      "sort_order": 1
+    },
+    {
+      "category": "kilimanjaro",
+      "question": "Which route should I choose?",
+      "answer": "For the best chance of reaching the summit, choose the 8-day Lemosho. For great scenery at a lower price, the 7-day Machame. If you prefer a bed to a tent, the 6-day Marangu. For quiet trails or a rainy-season climb, the 7-day Rongai. Message us and we'll help you decide.",
+      "sort_order": 2
+    },
+    {
+      "category": "kilimanjaro",
+      "question": "What about altitude sickness?",
+      "answer": "Altitude affects everyone differently, and the best protection is going slowly and spending more days on the mountain. Our guides check how you are doing with a pulse oximeter, carry emergency oxygen and a first-aid kit, and will always put your safety first.",
+      "sort_order": 3
+    },
+    {
+      "category": "kilimanjaro",
+      "question": "How much should I tip the crew?",
+      "answer": "Tips are paid at the end of the climb and shared among the guide, cook and porters. We will advise you on the usual amounts for your group size.",
+      "sort_order": 4
+    },
+    {
+      "category": "kilimanjaro",
+      "question": "What gear do I need?",
+      "answer": "Good broken-in hiking boots, warm layers, a down jacket, a warm sleeping bag, rain gear, gloves, a hat and a headlamp. If you don't have everything, we can arrange rental gear in Moshi.",
+      "sort_order": 5
+    },
+    {
+      "category": "kilimanjaro",
+      "question": "Do you arrange hotels and airport transfers?",
+      "answer": "Yes. We arrange airport transfers from Kilimanjaro Airport (JRO) and hotels in Moshi or Arusha before and after your climb.",
+      "sort_order": 6
+    },
+    {
+      "category": "mount-meru",
+      "question": "Is Mount Meru harder than Kilimanjaro?",
+      "answer": "Meru is lower (4,566m vs 5,895m) so the altitude is easier, but the summit ridge is steep and narrow in places. Most people find it a great challenge and an ideal warm-up for Kilimanjaro.",
+      "sort_order": 0
+    },
+    {
+      "category": "mount-meru",
+      "question": "Why does a ranger come with us?",
+      "answer": "Meru is inside Arusha National Park, where buffalo, giraffes and other wild animals live on the lower slopes. An armed park ranger is required for every group to keep everyone safe.",
+      "sort_order": 1
+    },
+    {
+      "category": "mount-meru",
+      "question": "Can I climb Meru and Kilimanjaro on the same trip?",
+      "answer": "Yes – it's the best way to acclimatize. Ask us about our Mount Meru + Kilimanjaro itinerary.",
+      "sort_order": 2
+    },
+    {
+      "category": "mount-meru",
+      "question": "What tips are expected on Meru?",
+      "answer": "Tips are paid at the end of the climb and shared among the crew. We will advise you on the usual amounts.",
+      "sort_order": 3
+    },
+    {
+      "category": "tanzania-safaris",
+      "question": "When is the best time for a safari?",
+      "answer": "Safaris are good all year. June to October is the dry season, when animals gather around water and are easiest to see. January and February are calving season in the southern Serengeti.",
+      "sort_order": 0
+    },
+    {
+      "category": "tanzania-safaris",
+      "question": "Will I see the Big Five?",
+      "answer": "Ngorongoro Crater is one of the best places in Africa to see lions, elephants, buffalo, leopards and black rhino in a single day. Wildlife is wild, so nothing is guaranteed, but our guides know where to look.",
+      "sort_order": 1
+    },
+    {
+      "category": "tanzania-safaris",
+      "question": "What kind of vehicle do you use?",
+      "answer": "A 4x4 safari jeep with a pop-up roof, so everyone has a window seat and can stand up for photos.",
+      "sort_order": 2
+    },
+    {
+      "category": "tanzania-safaris",
+      "question": "Where do we sleep?",
+      "answer": "In lodges or tented camps inside or close to the parks, with all meals included. Tell us your budget and we'll recommend the best options.",
+      "sort_order": 3
+    },
+    {
+      "category": "tanzania-safaris",
+      "question": "Can I add a safari to my Kilimanjaro climb?",
+      "answer": "Yes, and many of our guests do. The 3-day safari is perfect after a climb, and we handle the transfers between the two.",
+      "sort_order": 4
+    },
+    {
+      "category": "tanzania-safaris",
+      "question": "How much should I tip the safari guide?",
+      "answer": "Tips are not included in the price. We will advise you on the usual amounts for your safari.",
+      "sort_order": 5
+    },
+    {
+      "category": "combined-tours",
+      "question": "How does the combo work?",
+      "answer": "You climb Mount Meru for 4 days, then start the 7-day Machame Route on Kilimanjaro. Meru prepares your body for altitude, so Kilimanjaro feels easier.",
+      "sort_order": 0
+    },
+    {
+      "category": "combined-tours",
+      "question": "Is there a rest day between the two mountains?",
+      "answer": "Tell us when you book – we can add a rest night in Arusha or Moshi between the two climbs.",
+      "sort_order": 1
+    }
+  ]
+}

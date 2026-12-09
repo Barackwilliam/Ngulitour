@@ -1,0 +1,164 @@
+{
+  "tours": [
+    {
+      "slug": "4-day-zanzibar-beach-holiday",
+      "category": "zanzibar",
+      "title": "4-Day Zanzibar Beach Holiday",
+      "subtitle": "Stone Town, spice farm and the white sands of Nungwi",
+      "badge": "",
+      "duration_days": 4,
+      "nights": 3,
+      "summary": "A relaxed island escape: a night in historic Stone Town, a spice farm tour and two nights on the beach in Nungwi.",
+      "why": "The perfect way to end a safari or climb.",
+      "overview": "Start in the narrow streets of Stone Town, a UNESCO World Heritage Site full of carved doors, markets and sunset views over the Indian Ocean.\n\nThen head north through a spice farm to Nungwi, where turquoise water and white sand are waiting.",
+      "highlights": [
+        "Guided walk through Stone Town",
+        "Spice farm tour",
+        "Two beach nights in Nungwi",
+        "All transfers arranged"
+      ],
+      "difficulty": "easy",
+      "best_time": "June – October and December – February.",
+      "accommodation": "Boutique hotel in Stone Town, beach hotel in Nungwi",
+      "best_for": "Honeymooners and safari extensions",
+      "start_point": "Zanzibar Airport (ZNZ)",
+      "end_point": "Zanzibar Airport (ZNZ)",
+      "meals": "Breakfast daily",
+      "transport": "Private transfers",
+      "is_featured": true,
+      "sort_order": 10,
+      "destinations": [],
+      "itinerary": [
+        {
+          "day_label": "Day 1",
+          "title": "Arrive in Zanzibar – Stone Town",
+          "description": "Airport pickup and transfer to your hotel. Sunset at Forodhani Gardens.",
+          "accommodation": "Stone Town hotel",
+          "meals": "B"
+        },
+        {
+          "day_label": "Day 2",
+          "title": "Stone Town walk and spice farm – Nungwi",
+          "description": "Morning walking tour, then a spice farm on the way north to Nungwi.",
+          "accommodation": "Nungwi beach hotel",
+          "meals": "B"
+        },
+        {
+          "day_label": "Day 3",
+          "title": "Free beach day",
+          "description": "Swim, snorkel or take a sunset dhow cruise.",
+          "accommodation": "Nungwi beach hotel",
+          "meals": "B"
+        },
+        {
+          "day_label": "Day 4",
+          "title": "Departure",
+          "description": "Transfer to Zanzibar Airport.",
+          "meals": "B"
+        }
+      ],
+      "inclusions": [
+        "Airport and hotel transfers",
+        "3 nights' accommodation with breakfast",
+        "Stone Town walking tour",
+        "Spice farm tour"
+      ],
+      "exclusions": [
+        "Flights",
+        "Lunches and dinners",
+        "Optional excursions",
+        "Travel insurance"
+      ],
+      "image": "zanzibar.jpg"
+    },
+    {
+      "slug": "materuni-waterfalls-coffee-tour",
+      "category": "day-trips",
+      "title": "Materuni Waterfalls & Coffee Tour",
+      "subtitle": "A day trip from Moshi on the slopes of Kilimanjaro",
+      "badge": "",
+      "duration_days": 1,
+      "summary": "Hike to the 80-metre Materuni waterfall, then roast, grind and taste your own coffee with a Chagga family.",
+      "overview": "A short drive from Moshi takes you up into the green Chagga villages on the slopes of Kilimanjaro.\n\nA guided walk through banana and coffee farms leads to the Materuni waterfall, and afterwards a local family shows you how coffee goes from bean to cup.",
+      "highlights": [
+        "Materuni waterfall",
+        "Hands-on coffee experience",
+        "Chagga village life"
+      ],
+      "difficulty": "easy",
+      "best_time": "All year.",
+      "best_for": "Rest days before or after a climb",
+      "start_point": "Moshi",
+      "end_point": "Moshi",
+      "meals": "Local lunch",
+      "transport": "Private vehicle from Moshi",
+      "is_featured": true,
+      "sort_order": 10,
+      "destinations": [
+        "moshi"
+      ],
+      "itinerary": [],
+      "inclusions": [
+        "Transport from Moshi",
+        "Local guide",
+        "Village and waterfall fees",
+        "Coffee experience",
+        "Lunch"
+      ],
+      "exclusions": [
+        "Tips",
+        "Drinks"
+      ],
+      "image": "day-trip.jpg"
+    },
+    {
+      "slug": "maasai-village-cultural-day",
+      "category": "cultural-tours",
+      "title": "Maasai Village Cultural Day",
+      "subtitle": "Meet a Maasai community near Arusha",
+      "badge": "",
+      "duration_days": 1,
+      "summary": "Spend a day with a Maasai family: their homes, cattle, songs and traditions – a visit that directly supports the community.",
+      "overview": "Our guide introduces you to a Maasai boma, where the community shares how they live, herd cattle and keep their traditions alive.\n\nVisit fees go directly to the village.",
+      "highlights": [
+        "Traditional Maasai homestead",
+        "Songs and dances",
+        "Community-run visit"
+      ],
+      "difficulty": "easy",
+      "best_time": "All year.",
+      "best_for": "Families and culture lovers",
+      "start_point": "Arusha",
+      "end_point": "Arusha",
+      "meals": "Lunch",
+      "transport": "Private vehicle",
+      "is_featured": true,
+      "sort_order": 10,
+      "destinations": [
+        "arusha"
+      ],
+      "itinerary": [],
+      "inclusions": [
+        "Transport",
+        "Guide",
+        "Community fee",
+        "Lunch"
+      ],
+      "exclusions": [
+        "Tips",
+        "Souvenirs"
+      ],
+      "image": "culture.jpg"
+    }
+  ],
+  "pages": [
+    {
+      "slug": "kilimanjaro-packing-list",
+      "title": "Kilimanjaro Packing List",
+      "subtitle": "What to bring for your climb",
+      "show_in_footer": true,
+      "sort_order": 10,
+      "body": "Good gear makes the climb safer and more comfortable. If you are missing something, we can arrange rental gear in Moshi.\n\n## Clothing\n- Warm down jacket\n- Waterproof jacket and trousers\n- Fleece or warm mid-layer\n- Thermal base layers\n- Hiking trousers and shirts\n- Warm hat, sun hat and gloves\n\n## Footwear\n- Broken-in waterproof hiking boots\n- Light shoes for camp\n- Hiking socks\n\n## Equipment\n- Sleeping bag (rated for about -10°C)\n- Daypack with rain cover\n- Headlamp with spare batteries\n- Water bottles or hydration bladder (3 litres)\n- Trekking poles\n\n## Health\n- Personal medication and sunscreen\n- Lip balm with SPF\n- Basic first aid items\n\nNot sure about something? [Ask us on WhatsApp](https://wa.me/255792288100) – a real person will answer."
+    }
+  ]
+}

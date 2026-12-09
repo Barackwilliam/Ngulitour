@@ -1,0 +1,158 @@
+{% load static %}<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}{{ SITE_NAME }} – Tanzania Safaris, Kilimanjaro & Zanzibar | Local DMC{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ SITE_NAME }} is a 100% Tanzanian-owned Destination Management Company in Moshi, Kilimanjaro: safaris, Kilimanjaro and Meru climbs, Zanzibar, day trips and tailor-made journeys.{% endblock %}">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:site_name" content="{{ SITE_NAME }}">
+  <meta property="og:title" content="{% block og_title %}{{ SITE_NAME }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Unforgettable hikes, safaris & cultural journeys across Tanzania.{% endblock %}">
+  <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'img/hero.jpg' %}{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d2218">
+  <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/favicon.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&family=JetBrains+Mono:wght@700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&family=JetBrains+Mono:wght@700&display=swap">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"{{ SITE_NAME }}","url":"{{ request.scheme }}://{{ request.get_host }}/","logo":"{{ request.scheme }}://{{ request.get_host }}{% static 'img/logo.png' %}","telephone":"{{ CONTACT_PHONE }}","email":"{{ CONTACT_EMAIL }}","address":{"@type":"PostalAddress","streetAddress":"Kiusa","addressLocality":"Moshi","addressRegion":"Kilimanjaro","addressCountry":"TZ"}{% if INSTAGRAM_URL or FACEBOOK_URL %},"sameAs":[{% if INSTAGRAM_URL %}"{{ INSTAGRAM_URL }}"{% endif %}{% if INSTAGRAM_URL and FACEBOOK_URL %},{% endif %}{% if FACEBOOK_URL %}"{{ FACEBOOK_URL }}"{% endif %}]{% endif %}}</script>
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'tours:home' %}" aria-label="{{ SITE_NAME }} – home">
+        <img src="{% static 'img/logo.png' %}" alt="" width="50" height="50">
+        <span class="brand-text"><strong>{{ BRAND_MAIN }}</strong><span>{{ BRAND_SUB }}</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          {% for t in nav_trips %}{% if t.slug != "combined-tours" %}
+            <li><a href="{{ t.url }}" {% if t.active %}aria-current="page"{% endif %}>{{ t.short }}</a></li>
+          {% endif %}{% endfor %}
+          {% for pg in nav_pages %}{% if pg.label == "About" or pg.label == "Contact" %}<li><a href="{{ pg.url }}" {% if pg.active %}aria-current="page"{% endif %}>{{ pg.label }}</a></li>{% endif %}{% endfor %}
+        </ul>
+        <a class="btn btn-wa btn-sm" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">
+          {% include "tours/_icon.html" with name="whatsapp" %} Book now
+        </a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="drawer" data-drawer-open>
+        Menu {% include "tours/_icon.html" with name="menu" %}
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" data-drawer aria-hidden="true">
+    <button class="drawer-backdrop" type="button" tabindex="-1" aria-label="Close menu" data-drawer-close></button>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer-hero">
+        <img src="{% static 'img/slides/kilimanjaro.jpg' %}" alt="" loading="lazy" decoding="async">
+        <div class="drawer-hero-top">
+          <a class="brand" href="{% url 'tours:home' %}">
+            <img src="{% static 'img/logo.png' %}" alt="" width="42" height="42" loading="lazy">
+            <span class="brand-text"><strong>{{ BRAND_MAIN }}</strong><span>{{ BRAND_SUB }}</span></span>
+          </a>
+          <button class="drawer-close" type="button" aria-label="Close menu" data-drawer-close>{% include "tours/_icon.html" with name="x" %}</button>
+        </div>
+        <div class="drawer-hero-text">
+          <span class="hand">Karibu Tanzania</span>
+          <strong>Where will your adventure begin?</strong>
+        </div>
+      </div>
+
+      <div class="drawer-body">
+        <p class="drawer-label">Trips</p>
+        <ul class="drawer-trips">
+          {% for t in nav_trips %}
+          <li><a href="{{ t.url }}" {% if t.active %}aria-current="page"{% endif %}>
+            <img src="{{ t.thumb }}" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span><strong>{{ t.label }}</strong><small>{{ t.note }}</small></span>
+            {% include "tours/_icon.html" with name="chevron-right" %}
+          </a></li>
+          {% endfor %}
+        </ul>
+
+        <p class="drawer-label">Explore</p>
+        <ul class="drawer-tiles">
+          {% for pg in nav_pages %}
+          <li><a href="{{ pg.url }}" {% if pg.active %}aria-current="page"{% endif %}>{% include "tours/_icon.html" with name=pg.icon %}<span><strong>{{ pg.label }}</strong><small>{{ pg.note }}</small></span></a></li>
+          {% endfor %}
+        </ul>
+
+        <div class="drawer-cta">
+          <p><strong>Plan your trip with a local</strong>Tell us your dates – we reply fast on WhatsApp.</p>
+          <a class="btn btn-wa btn-block" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} Chat on WhatsApp</a>
+          <div class="drawer-contacts">
+            <a href="tel:+{{ WHATSAPP_NUMBER }}" aria-label="Call {{ CONTACT_PHONE }}">{% include "tours/_icon.html" with name="phone" %}</a>
+            <a href="mailto:{{ CONTACT_EMAIL }}" aria-label="Email {{ CONTACT_EMAIL }}">{% include "tours/_icon.html" with name="mail" %}</a>
+            {% if INSTAGRAM_URL %}<a href="{{ INSTAGRAM_URL }}" target="_blank" rel="noopener" aria-label="Instagram">{% include "tours/_icon.html" with name="instagram" %}</a>{% endif %}
+            {% if FACEBOOK_URL %}<a href="{{ FACEBOOK_URL }}" target="_blank" rel="noopener" aria-label="Facebook">{% include "tours/_icon.html" with name="facebook" %}</a>{% endif %}
+          </div>
+        </div>
+        <p class="drawer-meta">{{ LOCATION }} · {{ CONTACT_PHONE }}</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-word" aria-hidden="true">{{ BRAND_MAIN }}</p>
+    </div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="{% static 'img/logo.png' %}" alt="{{ SITE_NAME }} logo" width="88" height="88" loading="lazy">
+        <p><strong>{{ SITE_NAME }}</strong> is a 100% Tanzanian-owned Destination Management Company based in Moshi, Kilimanjaro – from Kilimanjaro to the Serengeti, Zanzibar and beyond.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          {% for slug, label in nav_categories %}<li><a href="{% url 'tours:category' slug %}">{{ label }}</a></li>{% endfor %}
+          <li><a href="{% url 'tours:tours' %}">All tours</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>{{ BRAND_MAIN }}</h3>
+        <ul>
+          <li><a href="{% url 'tours:about' %}">About us</a></li>
+          <li><a href="{% url 'tours:destinations' %}">Destinations</a></li>
+          <li><a href="{% url 'tours:gallery' %}">Gallery</a></li>
+          <li><a href="{% url 'tours:contact' %}">Contact</a></li>
+          {% for pg in footer_pages %}<li><a href="{{ pg.get_absolute_url }}">{{ pg.title }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul class="footer-contact">
+          <li><a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} WhatsApp {{ CONTACT_PHONE }}</a></li>
+          <li><a href="tel:{{ OFFICE_PHONE|cut:' ' }}">{% include "tours/_icon.html" with name="phone" %} Office {{ OFFICE_PHONE }}</a></li>
+          <li><a href="mailto:{{ CONTACT_EMAIL }}">{% include "tours/_icon.html" with name="mail" %} {{ CONTACT_EMAIL }}</a></li>
+          {% if INSTAGRAM_URL %}<li><a href="{{ INSTAGRAM_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="instagram" %} Instagram</a></li>{% endif %}
+          {% if FACEBOOK_URL %}<li><a href="{{ FACEBOOK_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="facebook" %} Facebook</a></li>{% endif %}
+          <li>{% include "tours/_icon.html" with name="pin" %} {{ LOCATION }}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© {% now "Y" %} {{ SITE_NAME }}. All rights reserved.</span>
+      <span>100% Tanzanian owned · Moshi, Kilimanjaro</span>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    {% include "tours/_icon.html" with name="whatsapp" %}
+  </a>
+
+  {% block after_footer %}{% endblock %}
+  <script src="{% static 'js/site.js' %}" defer></script>
+</body>
+</html>

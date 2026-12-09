@@ -1,0 +1,20 @@
+{% load static tours_extras %}<a class="card reveal" href="{{ p.get_absolute_url }}">
+  <span class="card-media"><img src="{% if p.image %}{{ p.image.url }}{% else %}{% static 'img/hero.jpg' %}{% endif %}" alt="" loading="lazy" decoding="async"></span>
+  <span class="card-top">
+    {% if p.badge %}<span class="badge">{{ p.badge }}</span>{% endif %}
+    <span class="chip">{% include "tours/_icon.html" with name="clock" %} {{ p.duration_days }} days</span>
+  </span>
+  <span class="card-body">
+    <span class="eyebrow">{{ p.category_label }}</span>
+    <h3>{{ p.title }}</h3>
+    {% if p.subtitle %}<span class="card-sub" style="display:block">{{ p.subtitle }}</span>{% endif %}
+    <span class="card-foot">
+      {% if p.price_from %}
+        <span class="price"><span>From</span><strong>{{ p.price_from|usd }}</strong><small>{{ p.price_note }}</small></span>
+      {% else %}
+        <span class="price price-ask"><span>Price</span><strong>On request</strong><small>Ask us on WhatsApp</small></span>
+      {% endif %}
+      <span class="card-go" aria-hidden="true">{% include "tours/_icon.html" with name="arrow" %}</span>
+    </span>
+  </span>
+</a>

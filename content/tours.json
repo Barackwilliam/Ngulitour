@@ -1,0 +1,1442 @@
+{
+  "tours": [
+    {
+      "slug": "7-day-machame-route",
+      "category": "kilimanjaro",
+      "title": "7-Day Machame Route",
+      "subtitle": "The Whiskey Route – Roof of Africa, 5,895m",
+      "badge": "Most popular",
+      "duration_days": 7,
+      "summary": "Kilimanjaro's most popular route: rainforest, the Shira Plateau, Lava Tower and the famous Barranco Wall, with a climb-high-sleep-low profile that helps you acclimatize.",
+      "why": "Machame is scenic from the first hour to the last – and its climb-high-sleep-low profile gives your body the best natural acclimatization on the mountain.",
+      "overview": "Machame is called the Whiskey Route because it is a little tougher than the old Marangu 'Coca-Cola' route – and far more rewarding. In seven days you walk through every climate zone on Kilimanjaro: thick, mossy rainforest full of colobus monkeys, giant heather and moorland, the open Shira Plateau, the lunar alpine desert and finally the glaciers and snow of the summit.\n\nDay three is the secret to Machame's success. You climb to Lava Tower at 4,630m, eat lunch high, then drop back down to sleep at Barranco Camp. Climbing high and sleeping low is the best thing you can do for acclimatization, and it shows on summit night.\n\nThe next morning brings the Barranco Wall – a fun, hands-on scramble that looks scary from below and turns out to be one of the highlights of the trip. From there the route traverses below the southern glaciers to Barafu base camp, where you rest before the midnight push to Uhuru Peak.",
+      "highlights": [
+        "Walk through five climate zones, from rainforest to arctic summit",
+        "Climb-high-sleep-low at Lava Tower (4,630m) for strong acclimatization",
+        "Scramble the Barranco Wall – the most fun hour on the mountain",
+        "Sunrise on Uhuru Peak, the Roof of Africa",
+        "Descend via the quiet Mweka trail through the rainforest"
+      ],
+      "difficulty": "challenging",
+      "best_time": "January – mid March and June – October (the dry seasons). Climbs run all year.",
+      "max_altitude": "5,895m – Uhuru Peak",
+      "accommodation": "Mountain tents",
+      "best_for": "Fit hikers who want great scenery and a strong summit chance",
+      "price_from": 1900,
+      "is_featured": true,
+      "sort_order": 10,
+      "destinations": [
+        "kilimanjaro",
+        "moshi"
+      ],
+      "price_tiers": [
+        {
+          "group_size": "1 person (private)",
+          "price": 2400,
+          "is_best": false
+        },
+        {
+          "group_size": "2 people",
+          "price": 2050,
+          "is_best": false
+        },
+        {
+          "group_size": "3 people",
+          "price": 1950,
+          "is_best": false
+        },
+        {
+          "group_size": "4–6 people",
+          "price": 1900,
+          "is_best": true
+        },
+        {
+          "group_size": "7+ people",
+          "price": 1800,
+          "is_best": false
+        }
+      ],
+      "itinerary": [
+        {
+          "day_label": "Day 1",
+          "title": "Machame Gate to Machame Camp",
+          "description": "A morning drive from Moshi/Arusha to Machame Gate (1,800m), where you register with the park and meet your porters. The trail winds up through tall, misty rainforest – listen for blue monkeys and look for black-and-white colobus – to Machame Camp at the edge of the forest.",
+          "elevation": 3000,
+          "distance": "11 km",
+          "hike_time": "5–7 hours",
+          "habitat": "Rainforest"
+        },
+        {
+          "day_label": "Day 2",
+          "title": "Machame Camp to Shira Camp",
+          "description": "You leave the trees behind and climb a steep, rocky ridge through giant heather. The views open up as you reach the Shira Plateau, with Kibo's glaciers ahead and, on a clear evening, Mount Meru floating above the clouds to the west.",
+          "elevation": 3850,
+          "distance": "5 km",
+          "hike_time": "4–6 hours",
+          "habitat": "Heath & moorland"
+        },
+        {
+          "day_label": "Day 3",
+          "title": "Shira Camp to Barranco Camp via Lava Tower",
+          "description": "The key acclimatization day. You climb steadily across the alpine desert to the 90-metre Lava Tower (4,630m) for lunch, then descend into the Barranco Valley, past forests of giant groundsels, to sleep at 3,960m. You may feel the altitude today – that is exactly the point.",
+          "elevation": 3960,
+          "distance": "10 km",
+          "hike_time": "6–8 hours",
+          "habitat": "Alpine desert"
+        },
+        {
+          "day_label": "Day 4",
+          "title": "Barranco Camp to Karanga Camp",
+          "description": "Straight after breakfast you tackle the Barranco Wall: an exciting scramble using your hands, with no ropes or technical skills needed. At the top the views of the southern ice fields are spectacular. A shorter afternoon over ridges and valleys brings you to Karanga Camp.",
+          "elevation": 4035,
+          "distance": "5 km",
+          "hike_time": "4–5 hours",
+          "habitat": "Alpine desert"
+        },
+        {
+          "day_label": "Day 5",
+          "title": "Karanga Camp to Barafu Camp",
+          "description": "A short, steady climb on bare rock and scree to Barafu – 'ice' in Swahili – the base camp for the summit. You arrive by lunchtime, check your gear, eat an early dinner and try to sleep a few hours before the big night.",
+          "elevation": 4670,
+          "distance": "4 km",
+          "hike_time": "4–5 hours",
+          "habitat": "Alpine desert"
+        },
+        {
+          "day_label": "Day 6",
+          "title": "Barafu Camp to SUMMIT Uhuru Peak to Mweka Camp",
+          "description": "The big one. You wake around midnight, drink something hot and start up by headlamp, slow and steady – pole pole – with your guide setting the pace. Dawn breaks as you reach the crater rim, and Uhuru Peak, the highest point in Africa, comes a little later with the whole continent glowing below you. Photos, hugs, then a long descent to thicker air. You pass Stella Point (5,756m) on the rim and descend all the way to Mweka Camp.",
+          "elevation": 5895,
+          "distance": "5 km up · 12 km down",
+          "hike_time": "12–16 hours",
+          "habitat": "Arctic summit"
+        },
+        {
+          "day_label": "Day 7",
+          "title": "Mweka Camp to Mweka Gate – return to Moshi/Arusha",
+          "description": "A relaxed final walk back through the rainforest. The crew usually sings you a farewell song – Jambo Bwana – before you reach Mweka Gate (1,640m), collect your summit certificate and transfer back for a hot shower.",
+          "elevation": 1640,
+          "distance": "10 km",
+          "hike_time": "3–4 hours",
+          "habitat": "Rainforest"
+        }
+      ],
+      "inclusions": [
+        "Tent and sleeping mattress (soft mattress)",
+        "All meals on the mountain – breakfast, lunch, dinner + snacks",
+        "Drinking water (3 litres per day)",
+        "All transport – go and return (Arusha/Moshi to the gate and back)",
+        "All park fees – entry, camping and rescue fees (KINAPA)",
+        "All safety equipment – emergency oxygen, first aid kit, pulse oximeter",
+        "Airport pickup – Kilimanjaro Airport (JRO) to Arusha / Moshi",
+        "Professional mountain crew – licensed guide, cook, porters",
+        "Government taxes"
+      ],
+      "exclusions": [
+        "Tips for the guide, cook and porters",
+        "International flights",
+        "Tanzania visa",
+        "Travel insurance (highly recommended)",
+        "Personal climbing gear (rental can be arranged)",
+        "Personal expenses (drinks at hotel, laundry)",
+        "Hotel nights before and after the climb (we can arrange)"
+      ],
+      "tips_note": "Crew tips are not included – we will advise you on the usual amounts.",
+      "image": "kilimanjaro.jpg",
+      "nights": 6,
+      "start_point": "Moshi",
+      "end_point": "Moshi",
+      "meals": "All meals on the mountain",
+      "transport": "Private transfers to and from the park gate"
+    },
+    {
+      "slug": "8-day-lemosho-route",
+      "category": "kilimanjaro",
+      "title": "8-Day Lemosho Route",
+      "subtitle": "Premium route – best summit success rate",
+      "badge": "Best for success",
+      "duration_days": 8,
+      "summary": "The most beautiful and remote route on Kilimanjaro, with the best summit success rate. A favourite of our American guests.",
+      "why": "Eight days gives your body the most time to adjust to altitude – which is why Lemosho has the best success rate of all our routes.",
+      "overview": "Lemosho starts far from the crowds, on the wild western side of Kilimanjaro. The first two days are spent in pristine rainforest where few climbers ever walk, before you climb onto the Shira Ridge and see the whole mountain laid out in front of you.\n\nInstead of rushing, Lemosho crosses the entire Shira Plateau – an ancient collapsed volcano, now a huge high-altitude meadow – over two easy days. This slow start is what makes the route so successful: by the time you reach Lava Tower and the southern circuit, your body has had days to adjust.\n\nFrom Barranco the route joins Machame for the Barranco Wall, Karanga and Barafu, and you summit via Stella Point at sunrise. If you want the best possible chance of standing on Uhuru Peak – and the most beautiful scenery on the way – this is the route we recommend.",
+      "highlights": [
+        "Remote western start in untouched rainforest",
+        "Two full days crossing the Shira Plateau",
+        "The most gradual acclimatization profile on the mountain",
+        "Our highest summit success rate",
+        "Fewer people on the trail for the first half of the climb"
+      ],
+      "difficulty": "challenging",
+      "best_time": "January – mid March and June – October (the dry seasons). Climbs run all year.",
+      "max_altitude": "5,895m – Uhuru Peak",
+      "accommodation": "Mountain tents",
+      "best_for": "Anyone who wants the highest chance of reaching the summit",
+      "price_from": 2150,
+      "is_featured": true,
+      "sort_order": 20,
+      "destinations": [
+        "kilimanjaro",
+        "moshi"
+      ],
+      "price_tiers": [
+        {
+          "group_size": "1 person (private)",
+          "price": 2750,
+          "is_best": false
+        },
+        {
+          "group_size": "2 people",
+          "price": 2350,
+          "is_best": false
+        },
+        {
+          "group_size": "4–6 people",
+          "price": 2150,
+          "is_best": true
+        },
+        {
+          "group_size": "7+ people",
+          "price": 2050,
+          "is_best": false
+        }
+      ],
+      "itinerary": [
+        {
+          "day_label": "Day 1",
+          "title": "Londorossi Gate to Mti Mkubwa Camp",
+          "description": "A scenic drive around the western slopes to Londorossi Gate (2,360m). After registration, a short walk through ancient rainforest brings you to Mti Mkubwa – 'Big Tree' Camp.",
+          "elevation": 2650,
+          "distance": "6 km",
+          "hike_time": "3–4 hours",
+          "habitat": "Rainforest"
+        },
+        {
+          "day_label": "Day 2",
+          "title": "Mti Mkubwa to Shira 1 Camp",
+          "description": "The forest gives way to giant heather as you climb onto the Shira Ridge. Your first big views of Kibo appear across the plateau as you reach camp.",
+          "elevation": 3500,
+          "distance": "8 km",
+          "hike_time": "5–6 hours",
+          "habitat": "Heath & moorland"
+        },
+        {
+          "day_label": "Day 3",
+          "title": "Shira 1 to Shira 2 Camp",
+          "description": "An easy, beautiful day across the flat Shira Plateau – the remains of Kilimanjaro's oldest volcanic cone. Short day, lots of rest: perfect for acclimatization.",
+          "elevation": 3850,
+          "distance": "7 km",
+          "hike_time": "4–5 hours",
+          "habitat": "Heath & moorland"
+        },
+        {
+          "day_label": "Day 4",
+          "title": "Shira 2 to Barranco Camp via Lava Tower",
+          "description": "Climb high to Lava Tower (4,630m) for lunch, then descend through giant groundsels into the Barranco Valley to sleep low at 3,960m.",
+          "elevation": 3960,
+          "distance": "10 km",
+          "hike_time": "6–8 hours",
+          "habitat": "Alpine desert"
+        },
+        {
+          "day_label": "Day 5",
+          "title": "Barranco Camp to Karanga Camp",
+          "description": "Scramble up the famous Barranco Wall, then follow ridges and valleys below the southern glaciers to Karanga Camp.",
+          "elevation": 4035,
+          "distance": "5 km",
+          "hike_time": "4–5 hours",
+          "habitat": "Alpine desert"
+        },
+        {
+          "day_label": "Day 6",
+          "title": "Karanga Camp to Barafu Camp",
+          "description": "A short climb on rock and scree to base camp. Arrive by lunch, rest, prepare your gear and eat an early dinner.",
+          "elevation": 4670,
+          "distance": "4 km",
+          "hike_time": "4–5 hours",
+          "habitat": "Alpine desert"
+        },
+        {
+          "day_label": "Day 7",
+          "title": "Barafu Camp to SUMMIT Uhuru Peak to Mweka Camp",
+          "description": "The big one. You wake around midnight, drink something hot and start up by headlamp, slow and steady – pole pole – with your guide setting the pace. Dawn breaks as you reach the crater rim, and Uhuru Peak, the highest point in Africa, comes a little later with the whole continent glowing below you. Photos, hugs, then a long descent to thicker air. You descend all the way to Mweka Camp.",
+          "elevation": 5895,
+          "distance": "5 km up · 12 km down",
+          "hike_time": "12–16 hours",
+          "habitat": "Arctic summit"
+        },
+        {
+          "day_label": "Day 8",
+          "title": "Mweka Camp to Mweka Gate – return to Moshi/Arusha",
+          "description": "A gentle walk down through the rainforest, a farewell song from the crew, summit certificates at the gate and a transfer back to your hotel.",
+          "elevation": 1640,
+          "distance": "10 km",
+          "hike_time": "3–4 hours",
+          "habitat": "Rainforest"
+        }
+      ],
+      "inclusions": [
+        "Tent and sleeping mattress (soft mattress)",
+        "All meals on the mountain – breakfast, lunch, dinner + snacks",
+        "Drinking water (3 litres per day)",
+        "All transport – go and return (Arusha/Moshi to the gate and back)",
+        "All park fees – entry, camping and rescue fees (KINAPA)",
+        "All safety equipment – emergency oxygen, first aid kit, pulse oximeter",
+        "Airport pickup – Kilimanjaro Airport (JRO) to Arusha / Moshi",
+        "Professional mountain crew – licensed guide, cook, porters",
+        "Government taxes"
+      ],
+      "exclusions": [
+        "Tips for the guide, cook and porters",
+        "International flights",
+        "Tanzania visa",
+        "Travel insurance (highly recommended)",
+        "Personal climbing gear (rental can be arranged)",
+        "Personal expenses (drinks at hotel, laundry)",
+        "Hotel nights before and after the climb (we can arrange)"
+      ],
+      "tips_note": "Crew tips are not included – we will advise you on the usual amounts.",
+      "image": "kili-2.jpg",
+      "nights": 7,
+      "start_point": "Moshi",
+      "end_point": "Moshi",
+      "meals": "All meals on the mountain",
+      "transport": "Private transfers to and from the park gate"
+    },
+    {
+      "slug": "6-day-marangu-route",
+      "category": "kilimanjaro",
+      "title": "6-Day Marangu Route",
+      "subtitle": "The Coca-Cola Route – sleep in huts, not tents",
+      "badge": "Recommended",
+      "duration_days": 6,
+      "summary": "The only route with hut accommodation – beds and mattresses instead of tents. Good for beginners, and the extra day at Horombo gives you better acclimatization.",
+      "why": "Beds every night, a gentle gradient and an extra acclimatization day at Horombo – the comfortable way to the top.",
+      "overview": "Marangu is Kilimanjaro's classic route and the only one where you sleep in huts. Instead of a tent you get a bunk bed with a mattress in the wooden A-frame huts at Mandara, Horombo and Kibo – a big comfort on cold nights, and a great choice if you have never camped before.\n\nThe trail climbs steadily on a well-made path from the south-east, through rainforest and wide moorland with views of jagged Mawenzi, Kilimanjaro's second peak. The six-day version adds a full acclimatization day at Horombo, where you hike up towards Zebra Rocks and come back down to sleep. That one extra day makes a real difference to how you feel on summit night.\n\nOn summit night you climb the steep scree to Gilman's Point on the crater rim, then follow the rim to Uhuru Peak. You go up and down the same way, so the final descent is quick and familiar.",
+      "highlights": [
+        "Sleep in mountain huts with beds and mattresses",
+        "Gentle, steady gradient – good for first-time trekkers",
+        "Extra acclimatization day at Horombo Hut",
+        "Close-up views of Mawenzi peak",
+        "The most affordable way to Uhuru Peak"
+      ],
+      "difficulty": "challenging",
+      "best_time": "January – mid March and June – October (the dry seasons). Climbs run all year.",
+      "max_altitude": "5,895m – Uhuru Peak",
+      "accommodation": "Mountain huts (beds & mattresses)",
+      "best_for": "Beginners and anyone who prefers a bed to a tent",
+      "price_from": 1750,
+      "is_featured": true,
+      "sort_order": 30,
+      "destinations": [
+        "kilimanjaro",
+        "moshi"
+      ],
+      "price_tiers": [
+        {
+          "group_size": "1 person (private)",
+          "price": 2250,
+          "is_best": false
+        },
+        {
+          "group_size": "2 people",
+          "price": 1900,
+          "is_best": false
+        },
+        {
+          "group_size": "4–6 people",
+          "price": 1750,
+          "is_best": true
+        },
+        {
+          "group_size": "7+ people",
+          "price": 1650,
+          "is_best": false
+        }
+      ],
+      "itinerary": [
+        {
+          "day_label": "Day 1",
+          "title": "Marangu Gate to Mandara Hut",
+          "description": "A short drive to Marangu Gate (1,860m) and a gentle walk through rainforest to the wooden huts at Mandara. In the afternoon, a short side trip to the Maundi Crater for views towards Kenya.",
+          "elevation": 2720,
+          "distance": "8 km",
+          "hike_time": "4–5 hours",
+          "habitat": "Rainforest"
+        },
+        {
+          "day_label": "Day 2",
+          "title": "Mandara Hut to Horombo Hut",
+          "description": "Out of the forest and into open moorland dotted with giant groundsels and lobelias. Kibo and Mawenzi rise ahead as you reach Horombo Hut.",
+          "elevation": 3720,
+          "distance": "12 km",
+          "hike_time": "6–8 hours",
+          "habitat": "Heath & moorland"
+        },
+        {
+          "day_label": "Day 3",
+          "title": "Acclimatization day at Horombo",
+          "description": "A day to let your body adjust. Hike up towards Zebra Rocks – striped black-and-white cliffs – or the Mawenzi saddle, then return to Horombo for lunch and rest.",
+          "elevation": 3720,
+          "distance": "5 km",
+          "hike_time": "3–4 hours",
+          "habitat": "Heath & moorland"
+        },
+        {
+          "day_label": "Day 4",
+          "title": "Horombo Hut to Kibo Hut",
+          "description": "Across 'the Saddle', a vast, silent alpine desert between Mawenzi and Kibo, to the stone Kibo Hut at the foot of the summit cone. Early dinner, early bed.",
+          "elevation": 4700,
+          "distance": "10 km",
+          "hike_time": "6–7 hours",
+          "habitat": "Alpine desert"
+        },
+        {
+          "day_label": "Day 5",
+          "title": "Kibo Hut to SUMMIT Uhuru Peak to Horombo Hut",
+          "description": "The big one. You wake around midnight, drink something hot and start up by headlamp, slow and steady – pole pole – with your guide setting the pace. Dawn breaks as you reach the crater rim, and Uhuru Peak, the highest point in Africa, comes a little later with the whole continent glowing below you. Photos, hugs, then a long descent to thicker air. On Marangu you reach the rim at Gilman's Point (5,685m) and descend to Horombo Hut.",
+          "elevation": 5895,
+          "distance": "6 km up · 15 km down",
+          "hike_time": "12–15 hours",
+          "habitat": "Arctic summit"
+        },
+        {
+          "day_label": "Day 6",
+          "title": "Horombo Hut to Marangu Gate – return to Moshi/Arusha",
+          "description": "A long but easy walk all the way down to Marangu Gate, certificates, celebrations and a transfer back to Moshi or Arusha.",
+          "elevation": 1860,
+          "distance": "20 km",
+          "hike_time": "6–7 hours",
+          "habitat": "Rainforest"
+        }
+      ],
+      "inclusions": [
+        "Hut accommodation – Mandara, Horombo and Kibo huts (beds & mattresses)",
+        "All meals and drinking water",
+        "All transport – go and return",
+        "All park fees and safety equipment (oxygen, first aid)",
+        "Airport pickup – Arusha / Moshi",
+        "Professional guide, cook and porters"
+      ],
+      "exclusions": [
+        "Tips for the guide, cook and porters",
+        "International flights",
+        "Tanzania visa",
+        "Travel insurance",
+        "Personal gear"
+      ],
+      "tips_note": "Crew tips are not included – we will advise you on the usual amounts.",
+      "image": "kili-3.jpg",
+      "nights": 5,
+      "start_point": "Moshi",
+      "end_point": "Moshi",
+      "meals": "All meals on the mountain",
+      "transport": "Private transfers to and from the park gate"
+    },
+    {
+      "slug": "7-day-rongai-route",
+      "category": "kilimanjaro",
+      "title": "7-Day Rongai Route",
+      "subtitle": "The quiet northern route",
+      "badge": "",
+      "duration_days": 7,
+      "summary": "The only route that starts from the north, near the Kenyan border. Drier, quieter and less crowded, with a steady climb and a descent down the Marangu side.",
+      "why": "Quiet trails, drier weather and two sides of the mountain in one climb.",
+      "overview": "Rongai is the only route that approaches Kilimanjaro from the north, close to the Kenyan border. The northern slopes get far less rain than the southern side, so Rongai is a smart choice in the wetter months – and because fewer climbers use it, the trail feels wild and peaceful.\n\nThe climb is gentle and steady, through pine and rainforest and up across open moorland with views over the Amboseli plains in Kenya. Day four takes you to Mawenzi Tarn, a small lake tucked beneath the jagged towers of Mawenzi – one of the most beautiful campsites on the mountain.\n\nFrom Kibo Hut you summit via Gilman's Point and Uhuru Peak, then come down the Marangu Route on the south-east side. So you see Kilimanjaro from two completely different sides in one trip.",
+      "highlights": [
+        "The only route from the north – remote and uncrowded",
+        "Drier slopes: a good option in the rainy months",
+        "Camp at beautiful Mawenzi Tarn",
+        "Views across the Amboseli plains in Kenya",
+        "Go up one side of the mountain and down the other"
+      ],
+      "difficulty": "challenging",
+      "best_time": "All year – the drier northern slopes make it a good choice in the rainy months too.",
+      "max_altitude": "5,895m – Uhuru Peak",
+      "accommodation": "Mountain tents",
+      "best_for": "Quiet trails and rainy-season climbs",
+      "price_from": null,
+      "price_note": "Ask us on WhatsApp for the current price",
+      "is_featured": true,
+      "sort_order": 40,
+      "destinations": [
+        "kilimanjaro",
+        "moshi"
+      ],
+      "price_tiers": [],
+      "itinerary": [
+        {
+          "day_label": "Day 1",
+          "title": "Rongai Gate to Simba Camp",
+          "description": "A long, scenic drive around the mountain to Rongai Gate (1,950m) near the Kenyan border, then a gentle walk through pine plantations and forest to Simba Camp.",
+          "elevation": 2600,
+          "distance": "7 km",
+          "hike_time": "3–4 hours",
+          "habitat": "Forest"
+        },
+        {
+          "day_label": "Day 2",
+          "title": "Simba Camp to Second Cave",
+          "description": "A steady climb through heath with Kibo ahead and Kenya's plains behind you.",
+          "elevation": 3450,
+          "distance": "6 km",
+          "hike_time": "3–4 hours",
+          "habitat": "Heath & moorland"
+        },
+        {
+          "day_label": "Day 3",
+          "title": "Second Cave to Kikelewa Camp",
+          "description": "Leave the main trail and head towards the jagged peaks of Mawenzi, to Kikelewa Camp in a sheltered valley.",
+          "elevation": 3600,
+          "distance": "6 km",
+          "hike_time": "3–4 hours",
+          "habitat": "Heath & moorland"
+        },
+        {
+          "day_label": "Day 4",
+          "title": "Kikelewa Camp to Mawenzi Tarn",
+          "description": "A short, steep climb to Mawenzi Tarn, a small lake beneath Mawenzi's towers. Afternoon acclimatization walk.",
+          "elevation": 4330,
+          "distance": "4 km",
+          "hike_time": "3–4 hours",
+          "habitat": "Alpine desert"
+        },
+        {
+          "day_label": "Day 5",
+          "title": "Mawenzi Tarn to Kibo Hut",
+          "description": "Cross the wide, silent Saddle between Mawenzi and Kibo to Kibo Hut. Early dinner and rest.",
+          "elevation": 4700,
+          "distance": "9 km",
+          "hike_time": "4–5 hours",
+          "habitat": "Alpine desert"
+        },
+        {
+          "day_label": "Day 6",
+          "title": "Kibo Hut to SUMMIT Uhuru Peak to Horombo Hut",
+          "description": "The big one. You wake around midnight, drink something hot and start up by headlamp, slow and steady – pole pole – with your guide setting the pace. Dawn breaks as you reach the crater rim, and Uhuru Peak, the highest point in Africa, comes a little later with the whole continent glowing below you. Photos, hugs, then a long descent to thicker air. You reach the rim at Gilman's Point and descend to Horombo Hut on the Marangu side.",
+          "elevation": 5895,
+          "distance": "6 km up · 15 km down",
+          "hike_time": "12–15 hours",
+          "habitat": "Arctic summit"
+        },
+        {
+          "day_label": "Day 7",
+          "title": "Horombo Hut to Marangu Gate – return to Moshi/Arusha",
+          "description": "Walk down through moorland and rainforest to Marangu Gate, collect your certificate and transfer back.",
+          "elevation": 1860,
+          "distance": "20 km",
+          "hike_time": "6–7 hours",
+          "habitat": "Rainforest"
+        }
+      ],
+      "inclusions": [
+        "Tent and sleeping mattress (soft mattress)",
+        "All meals on the mountain – breakfast, lunch, dinner + snacks",
+        "Drinking water (3 litres per day)",
+        "All transport – go and return (Arusha/Moshi to the gate and back)",
+        "All park fees – entry, camping and rescue fees (KINAPA)",
+        "All safety equipment – emergency oxygen, first aid kit, pulse oximeter",
+        "Airport pickup – Kilimanjaro Airport (JRO) to Arusha / Moshi",
+        "Professional mountain crew – licensed guide, cook, porters",
+        "Government taxes"
+      ],
+      "exclusions": [
+        "Tips for the guide, cook and porters",
+        "International flights",
+        "Tanzania visa",
+        "Travel insurance (highly recommended)",
+        "Personal climbing gear (rental can be arranged)",
+        "Personal expenses (drinks at hotel, laundry)",
+        "Hotel nights before and after the climb (we can arrange)"
+      ],
+      "tips_note": "Crew tips are not included – we will advise you on the usual amounts.",
+      "image": "kilimanjaro.jpg",
+      "nights": 6,
+      "start_point": "Moshi",
+      "end_point": "Moshi",
+      "meals": "All meals on the mountain",
+      "transport": "Private transfers to and from the park gate"
+    },
+    {
+      "slug": "7-day-lemosho-route",
+      "category": "kilimanjaro",
+      "title": "7-Day Lemosho Route",
+      "subtitle": "Premium western route, one day shorter",
+      "badge": "",
+      "duration_days": 7,
+      "summary": "All the beauty of Lemosho – remote western start, the full Shira Plateau, Lava Tower and Barranco – in seven days.",
+      "why": "The scenic western route for fit hikers who are a little short on time.",
+      "overview": "The same quiet, beautiful route as our 8-day Lemosho, with one less day on the mountain. You still start in the remote western rainforest, cross the Shira Plateau and climb high to Lava Tower before sleeping low at Barranco.\n\nThe day you save comes on day five, when you go from Barranco straight to Barafu base camp via Karanga. It is a longer day, so this version suits fit hikers. If you want the very best acclimatization, choose the 8-day Lemosho.",
+      "highlights": [
+        "Remote western start in untouched rainforest",
+        "Cross the Shira Plateau",
+        "Lava Tower and the Barranco Wall",
+        "Summit at sunrise via Stella Point"
+      ],
+      "difficulty": "challenging",
+      "best_time": "January – mid March and June – October (the dry seasons). Climbs run all year.",
+      "max_altitude": "5,895m – Uhuru Peak",
+      "accommodation": "Mountain tents",
+      "best_for": "Fit hikers short on time who still want the scenic route",
+      "price_from": 1950,
+      "is_featured": false,
+      "sort_order": 50,
+      "destinations": [
+        "kilimanjaro",
+        "moshi"
+      ],
+      "price_tiers": [
+        {
+          "group_size": "1 person (private)",
+          "price": 2550,
+          "is_best": false
+        },
+        {
+          "group_size": "2 people",
+          "price": 2150,
+          "is_best": false
+        },
+        {
+          "group_size": "4–6 people",
+          "price": 1950,
+          "is_best": true
+        },
+        {
+          "group_size": "7+ people",
+          "price": 1850,
+          "is_best": false
+        }
+      ],
+      "itinerary": [
+        {
+          "day_label": "Day 1",
+          "title": "Londorossi Gate to Mti Mkubwa Camp",
+          "description": "Rainforest walk to 'Big Tree' Camp.",
+          "elevation": 2650,
+          "distance": "6 km",
+          "hike_time": "3–4 hours",
+          "habitat": "Rainforest"
+        },
+        {
+          "day_label": "Day 2",
+          "title": "Mti Mkubwa to Shira 1 Camp",
+          "description": "Through giant heather onto the Shira Ridge.",
+          "elevation": 3500,
+          "distance": "8 km",
+          "hike_time": "5–6 hours",
+          "habitat": "Heath & moorland"
+        },
+        {
+          "day_label": "Day 3",
+          "title": "Shira 1 to Shira 2 Camp",
+          "description": "An easy crossing of the Shira Plateau.",
+          "elevation": 3850,
+          "distance": "7 km",
+          "hike_time": "4–5 hours",
+          "habitat": "Heath & moorland"
+        },
+        {
+          "day_label": "Day 4",
+          "title": "Shira 2 to Barranco Camp via Lava Tower",
+          "description": "Up to Lava Tower (4,630m) for lunch, down to Barranco to sleep.",
+          "elevation": 3960,
+          "distance": "10 km",
+          "hike_time": "6–8 hours",
+          "habitat": "Alpine desert"
+        },
+        {
+          "day_label": "Day 5",
+          "title": "Barranco Camp to Barafu Camp via Karanga",
+          "description": "The Barranco Wall, lunch at Karanga and on to base camp – a long but rewarding day.",
+          "elevation": 4670,
+          "distance": "9 km",
+          "hike_time": "7–8 hours",
+          "habitat": "Alpine desert"
+        },
+        {
+          "day_label": "Day 6",
+          "title": "Barafu Camp to SUMMIT Uhuru Peak to Mweka Camp",
+          "description": "The big one. You wake around midnight, drink something hot and start up by headlamp, slow and steady – pole pole – with your guide setting the pace. Dawn breaks as you reach the crater rim, and Uhuru Peak, the highest point in Africa, comes a little later with the whole continent glowing below you. Photos, hugs, then a long descent to thicker air.",
+          "elevation": 5895,
+          "distance": "5 km up · 12 km down",
+          "hike_time": "12–16 hours",
+          "habitat": "Arctic summit"
+        },
+        {
+          "day_label": "Day 7",
+          "title": "Mweka Camp to Mweka Gate – return to Moshi/Arusha",
+          "description": "Final descent and transfer back.",
+          "elevation": 1640,
+          "distance": "10 km",
+          "hike_time": "3–4 hours",
+          "habitat": "Rainforest"
+        }
+      ],
+      "inclusions": [
+        "Tent and sleeping mattress (soft mattress)",
+        "All meals on the mountain – breakfast, lunch, dinner + snacks",
+        "Drinking water (3 litres per day)",
+        "All transport – go and return (Arusha/Moshi to the gate and back)",
+        "All park fees – entry, camping and rescue fees (KINAPA)",
+        "All safety equipment – emergency oxygen, first aid kit, pulse oximeter",
+        "Airport pickup – Kilimanjaro Airport (JRO) to Arusha / Moshi",
+        "Professional mountain crew – licensed guide, cook, porters",
+        "Government taxes"
+      ],
+      "exclusions": [
+        "Tips for the guide, cook and porters",
+        "International flights",
+        "Tanzania visa",
+        "Travel insurance (highly recommended)",
+        "Personal climbing gear (rental can be arranged)",
+        "Personal expenses (drinks at hotel, laundry)",
+        "Hotel nights before and after the climb (we can arrange)"
+      ],
+      "tips_note": "Crew tips are not included – we will advise you on the usual amounts.",
+      "image": "kili-2.jpg",
+      "nights": 6,
+      "start_point": "Moshi",
+      "end_point": "Moshi",
+      "meals": "All meals on the mountain",
+      "transport": "Private transfers to and from the park gate"
+    },
+    {
+      "slug": "5-day-marangu-route",
+      "category": "kilimanjaro",
+      "title": "5-Day Marangu Route",
+      "subtitle": "The Coca-Cola Route – fastest and cheapest",
+      "badge": "",
+      "duration_days": 5,
+      "summary": "The quickest hut route to Uhuru Peak. Beds and mattresses every night and the lowest price on the mountain.",
+      "why": "The fastest, most affordable way to the top – best if you are already acclimatized.",
+      "overview": "The classic Marangu hut route without the extra acclimatization day. You sleep in the Mandara, Horombo and Kibo huts and reach Uhuru Peak on the fourth night.\n\nFive days is a fast ascent, so this version is best if you are short on time or already used to altitude – for example after climbing Mount Meru. If this is your first time high up, we recommend the 6-day Marangu.",
+      "highlights": [
+        "Huts with beds and mattresses",
+        "The lowest price on Kilimanjaro",
+        "Great after a Mount Meru climb"
+      ],
+      "difficulty": "demanding",
+      "best_time": "January – mid March and June – October (the dry seasons). Climbs run all year.",
+      "max_altitude": "5,895m – Uhuru Peak",
+      "accommodation": "Mountain huts (beds & mattresses)",
+      "best_for": "Travellers short on time or already acclimatized",
+      "price_from": 1600,
+      "is_featured": false,
+      "sort_order": 60,
+      "destinations": [
+        "kilimanjaro",
+        "moshi"
+      ],
+      "price_tiers": [
+        {
+          "group_size": "1 person (private)",
+          "price": 2100,
+          "is_best": false
+        },
+        {
+          "group_size": "2 people",
+          "price": 1750,
+          "is_best": false
+        },
+        {
+          "group_size": "4–6 people",
+          "price": 1600,
+          "is_best": true
+        },
+        {
+          "group_size": "7+ people",
+          "price": 1500,
+          "is_best": false
+        }
+      ],
+      "itinerary": [
+        {
+          "day_label": "Day 1",
+          "title": "Marangu Gate to Mandara Hut",
+          "description": "Rainforest walk to the Mandara huts.",
+          "elevation": 2720,
+          "distance": "8 km",
+          "hike_time": "4–5 hours",
+          "habitat": "Rainforest"
+        },
+        {
+          "day_label": "Day 2",
+          "title": "Mandara Hut to Horombo Hut",
+          "description": "Through moorland with views of Kibo and Mawenzi.",
+          "elevation": 3720,
+          "distance": "12 km",
+          "hike_time": "6–8 hours",
+          "habitat": "Heath & moorland"
+        },
+        {
+          "day_label": "Day 3",
+          "title": "Horombo Hut to Kibo Hut",
+          "description": "Across the alpine desert Saddle to Kibo Hut.",
+          "elevation": 4700,
+          "distance": "10 km",
+          "hike_time": "6–7 hours",
+          "habitat": "Alpine desert"
+        },
+        {
+          "day_label": "Day 4",
+          "title": "Kibo Hut to SUMMIT Uhuru Peak to Horombo Hut",
+          "description": "The big one. You wake around midnight, drink something hot and start up by headlamp, slow and steady – pole pole – with your guide setting the pace. Dawn breaks as you reach the crater rim, and Uhuru Peak, the highest point in Africa, comes a little later with the whole continent glowing below you. Photos, hugs, then a long descent to thicker air.",
+          "elevation": 5895,
+          "distance": "6 km up · 15 km down",
+          "hike_time": "12–15 hours",
+          "habitat": "Arctic summit"
+        },
+        {
+          "day_label": "Day 5",
+          "title": "Horombo Hut to Marangu Gate – return to Moshi/Arusha",
+          "description": "Final descent and transfer back.",
+          "elevation": 1860,
+          "distance": "20 km",
+          "hike_time": "6–7 hours",
+          "habitat": "Rainforest"
+        }
+      ],
+      "inclusions": [
+        "Hut accommodation – Mandara, Horombo and Kibo huts (beds & mattresses)",
+        "All meals and drinking water",
+        "All transport – go and return",
+        "All park fees and safety equipment (oxygen, first aid)",
+        "Airport pickup – Arusha / Moshi",
+        "Professional guide, cook and porters"
+      ],
+      "exclusions": [
+        "Tips for the guide, cook and porters",
+        "International flights",
+        "Tanzania visa",
+        "Travel insurance",
+        "Personal gear"
+      ],
+      "tips_note": "Crew tips are not included – we will advise you on the usual amounts.",
+      "image": "kili-3.jpg",
+      "nights": 4,
+      "start_point": "Moshi",
+      "end_point": "Moshi",
+      "meals": "All meals on the mountain",
+      "transport": "Private transfers to and from the park gate"
+    },
+    {
+      "slug": "4-day-mount-meru",
+      "category": "mount-meru",
+      "title": "4-Day Mount Meru",
+      "subtitle": "Tanzania's 2nd highest peak – best acclimatization",
+      "badge": "Most popular",
+      "duration_days": 4,
+      "summary": "Socialist Peak (4,566m) in Arusha National Park. Wildlife on the trail, huts every night and far fewer people than Kilimanjaro.",
+      "why": "A real mountain adventure with wildlife on the trail – and the perfect warm-up for Kilimanjaro.",
+      "overview": "Mount Meru is Kilimanjaro's dramatic little sister – a steep volcanic cone rising out of Arusha National Park. Because the lower slopes are full of wildlife, an armed park ranger walks with your group, and it is normal to pass giraffes, buffalo, warthogs and colobus monkeys on the first day.\n\nYou sleep in comfortable mountain huts at Miriakamba and Saddle Hut. On day two there is time for an afternoon climb of Little Meru (3,820m), with Kilimanjaro on the horizon at sunset.\n\nSummit night follows a narrow, exciting ridge along the rim of Meru's huge collapsed crater, with the ash cone far below. You reach Socialist Peak as the sun comes up behind Kilimanjaro – one of the best sunrise views in Africa. Meru is also the ideal acclimatization climb before Kilimanjaro: see our Meru + Kilimanjaro combo.",
+      "highlights": [
+        "Walk among giraffes and buffalo with an armed ranger",
+        "Sleep in mountain huts",
+        "Optional sunset climb of Little Meru (3,820m)",
+        "Dramatic crater-rim ridge on summit night",
+        "Sunrise over Kilimanjaro from Socialist Peak"
+      ],
+      "difficulty": "moderate",
+      "best_time": "June – October and December – February (dry seasons).",
+      "max_altitude": "4,566m – Socialist Peak",
+      "accommodation": "Mountain huts",
+      "best_for": "Acclimatization before Kilimanjaro, wildlife lovers, quieter trails",
+      "price_from": 1100,
+      "is_featured": true,
+      "sort_order": 10,
+      "destinations": [
+        "mount-meru",
+        "arusha"
+      ],
+      "price_tiers": [
+        {
+          "group_size": "1 person (private)",
+          "price": 1400,
+          "is_best": false
+        },
+        {
+          "group_size": "2 people",
+          "price": 1200,
+          "is_best": false
+        },
+        {
+          "group_size": "4–6 people",
+          "price": 1100,
+          "is_best": true
+        }
+      ],
+      "itinerary": [
+        {
+          "day_label": "Day 1",
+          "title": "Momella Gate to Miriakamba Hut",
+          "description": "From Momella Gate (1,500m) your ranger leads you through open grassland and forest where giraffe, buffalo and warthog graze, past a giant fig-tree arch and a waterfall, to Miriakamba Hut.",
+          "elevation": 2514,
+          "distance": "10 km",
+          "hike_time": "4–5 hours",
+          "habitat": "Forest & grassland"
+        },
+        {
+          "day_label": "Day 2",
+          "title": "Miriakamba Hut to Saddle Hut",
+          "description": "A steep morning climb through beautiful forest hung with lichen to Saddle Hut. In the afternoon, an optional climb of Little Meru (3,820m) for sunset views of Kilimanjaro.",
+          "elevation": 3570,
+          "distance": "4 km",
+          "hike_time": "3–4 hours",
+          "habitat": "Heath & moorland"
+        },
+        {
+          "day_label": "Day 3",
+          "title": "Saddle Hut to SUMMIT Socialist Peak (4,566m) to Miriakamba Hut",
+          "description": "A 1am start up to Rhino Point and along the narrow crater rim, with the ash cone below you, to Socialist Peak at sunrise. Then descend all the way to Miriakamba Hut.",
+          "elevation": 4566,
+          "distance": "12 km",
+          "hike_time": "10–12 hours",
+          "habitat": "Alpine summit"
+        },
+        {
+          "day_label": "Day 4",
+          "title": "Miriakamba Hut to Momella Gate – return to Arusha",
+          "description": "An easy morning walk down to Momella Gate, often with more wildlife, and a short drive back to Arusha.",
+          "elevation": 1500,
+          "distance": "10 km",
+          "hike_time": "2–3 hours",
+          "habitat": "Forest & grassland"
+        }
+      ],
+      "inclusions": [
+        "Hut accommodation – Miriakamba & Saddle huts",
+        "All meals and drinking water",
+        "All transport – go and return (Arusha to the gate)",
+        "All park fees (Arusha National Park)",
+        "All safety equipment",
+        "Airport pickup",
+        "Professional guide, cook and porters",
+        "Armed ranger (required for wildlife protection)"
+      ],
+      "exclusions": [
+        "Tips for the guide, cook and porters",
+        "International flights",
+        "Tanzania visa",
+        "Travel insurance",
+        "Personal gear"
+      ],
+      "tips_note": "Crew tips are not included – we will advise you on the usual amounts.",
+      "image": "meru.jpg",
+      "nights": 3,
+      "start_point": "Arusha",
+      "end_point": "Arusha",
+      "meals": "All meals on the mountain",
+      "transport": "Private transfers to and from the park gate"
+    },
+    {
+      "slug": "3-day-mount-meru",
+      "category": "mount-meru",
+      "title": "3-Day Mount Meru",
+      "subtitle": "Fast trek to Socialist Peak",
+      "badge": "",
+      "duration_days": 3,
+      "summary": "A fast climb of Tanzania's 2nd highest peak for fit hikers who are short on time.",
+      "why": "The same summit and sunrise as the 4-day trek, in one day less.",
+      "overview": "The 3-day Meru trek follows the same trail to Socialist Peak as the 4-day version, but after the summit you descend all the way to Momella Gate in one long day.\n\nIt is a big summit day, so this trek suits fit hikers. If you are using Meru to acclimatize for Kilimanjaro, choose the 4-day version.",
+      "highlights": [
+        "Wildlife walk with an armed ranger",
+        "Crater-rim ridge and sunrise over Kilimanjaro",
+        "Done in three days"
+      ],
+      "difficulty": "challenging",
+      "best_time": "June – October and December – February (dry seasons).",
+      "max_altitude": "4,566m – Socialist Peak",
+      "accommodation": "Mountain huts",
+      "best_for": "Fit hikers short on time",
+      "price_from": 900,
+      "is_featured": false,
+      "sort_order": 20,
+      "destinations": [
+        "mount-meru",
+        "arusha"
+      ],
+      "price_tiers": [
+        {
+          "group_size": "1 person (private)",
+          "price": 1200,
+          "is_best": false
+        },
+        {
+          "group_size": "2 people",
+          "price": 1000,
+          "is_best": false
+        },
+        {
+          "group_size": "4–6 people",
+          "price": 900,
+          "is_best": true
+        }
+      ],
+      "itinerary": [
+        {
+          "day_label": "Day 1",
+          "title": "Momella Gate to Miriakamba Hut",
+          "description": "Forest and grassland walk with wildlife.",
+          "elevation": 2514,
+          "distance": "10 km",
+          "hike_time": "4–5 hours",
+          "habitat": "Forest & grassland"
+        },
+        {
+          "day_label": "Day 2",
+          "title": "Miriakamba Hut to Saddle Hut",
+          "description": "Climb to Saddle Hut. Optional walk up Little Meru.",
+          "elevation": 3570,
+          "distance": "4 km",
+          "hike_time": "3–4 hours",
+          "habitat": "Heath & moorland"
+        },
+        {
+          "day_label": "Day 3",
+          "title": "Saddle Hut to SUMMIT Socialist Peak to Momella Gate – return to Arusha",
+          "description": "Summit at sunrise along the crater rim, then a long descent all the way to Momella Gate.",
+          "elevation": 4566,
+          "distance": "22 km",
+          "hike_time": "12–14 hours",
+          "habitat": "Alpine summit"
+        }
+      ],
+      "inclusions": [
+        "Hut accommodation – Miriakamba & Saddle huts",
+        "All meals and drinking water",
+        "All transport – go and return (Arusha to the gate)",
+        "All park fees (Arusha National Park)",
+        "All safety equipment",
+        "Airport pickup",
+        "Professional guide, cook and porters",
+        "Armed ranger (required for wildlife protection)"
+      ],
+      "exclusions": [
+        "Tips for the guide, cook and porters",
+        "International flights",
+        "Tanzania visa",
+        "Travel insurance",
+        "Personal gear"
+      ],
+      "tips_note": "Crew tips are not included – we will advise you on the usual amounts.",
+      "image": "meru.jpg",
+      "nights": 2,
+      "start_point": "Arusha",
+      "end_point": "Arusha",
+      "meals": "All meals on the mountain",
+      "transport": "Private transfers to and from the park gate"
+    },
+    {
+      "slug": "11-day-meru-kilimanjaro-climb",
+      "category": "combined-tours",
+      "title": "11-Day Mount Meru + Kilimanjaro Climb",
+      "subtitle": "Mount Meru 4 Days + Machame Route 7 Days",
+      "badge": "Best acclimatization",
+      "duration_days": 11,
+      "summary": "Two mountains in one trip. Acclimatize on Meru, then climb Kilimanjaro by the Machame Route already adjusted to altitude.",
+      "why": "The best preparation for Kilimanjaro is another mountain – and you get a second summit.",
+      "overview": "This is the combination serious climbers choose. You start on Mount Meru: four days of wildlife, mountain huts and a summit at 4,566m. By the time you come down, your body has already spent nights above 3,500m and touched 4,500m.\n\nThen you start the 7-day Machame Route on Kilimanjaro. Already acclimatized, you feel stronger every day, and summit night to Uhuru Peak is noticeably easier.",
+      "highlights": [
+        "Two summits: Socialist Peak (4,566m) and Uhuru Peak (5,895m)",
+        "The best acclimatization you can get",
+        "Wildlife walks on Meru, five climate zones on Kilimanjaro"
+      ],
+      "difficulty": "demanding",
+      "best_time": "January – mid March and June – October (the dry seasons). Climbs run all year.",
+      "max_altitude": "5,895m – Uhuru Peak",
+      "accommodation": "Huts on Meru, tents on Kilimanjaro",
+      "best_for": "Climbers who want the best summit chance – and two summits",
+      "price_from": 2800,
+      "price_note": "per person · save $200",
+      "is_featured": true,
+      "sort_order": 10,
+      "destinations": [
+        "mount-meru",
+        "kilimanjaro",
+        "arusha",
+        "moshi"
+      ],
+      "price_tiers": [],
+      "itinerary": [
+        {
+          "day_label": "Day 1–4",
+          "title": "Mount Meru – Momella Gate to Socialist Peak and back",
+          "description": "Miriakamba Hut, Saddle Hut, summit of Socialist Peak (4,566m) at sunrise and back down to Momella Gate, with wildlife on the lower slopes.",
+          "elevation": 4566,
+          "distance": "",
+          "hike_time": "4 days",
+          "habitat": "Mount Meru"
+        },
+        {
+          "day_label": "Day 5–11",
+          "title": "Kilimanjaro – Machame Route",
+          "description": "Machame Camp, Shira, Lava Tower & Barranco, the Barranco Wall, Karanga, Barafu, Uhuru Peak (5,895m) at sunrise and down via Mweka.",
+          "elevation": 5895,
+          "distance": "",
+          "hike_time": "7 days",
+          "habitat": "Kilimanjaro"
+        }
+      ],
+      "inclusions": [
+        "Everything included in the Mount Meru 4 Days package",
+        "Everything included in the Machame Route 7 Days package"
+      ],
+      "exclusions": [
+        "Tips for the Meru and Kilimanjaro crews",
+        "International flights",
+        "Tanzania visa",
+        "Travel insurance",
+        "Personal gear (rental available)"
+      ],
+      "tips_note": "Crew tips are not included – we will advise you on the usual amounts.",
+      "image": "combo.jpg",
+      "nights": 10,
+      "start_point": "Arusha",
+      "end_point": "Arusha",
+      "meals": "All meals on the mountain",
+      "transport": "Private transfers to and from the park gate"
+    },
+    {
+      "slug": "3-day-tanzania-safari",
+      "category": "tanzania-safaris",
+      "title": "3-Day Tanzania Safari",
+      "subtitle": "Tarangire · Ngorongoro Crater · Lake Manyara",
+      "badge": "",
+      "duration_days": 3,
+      "summary": "Elephants in Tarangire, the Big Five in Ngorongoro Crater and flamingos at Lake Manyara – the best of northern Tanzania in three days.",
+      "why": "Three parks, three completely different landscapes, and a real chance of the Big Five.",
+      "overview": "Short on time, or looking for the perfect add-on after your climb? This safari packs three of northern Tanzania's best parks into three days, all within easy reach of Arusha.\n\nTarangire is elephant country: huge herds gather along the river beneath ancient baobab trees. Day two is the highlight – a full game drive on the floor of Ngorongoro Crater, a 600-metre-deep volcanic bowl where lions, elephants, buffalo, hippos and the rare black rhino all live together. On the way home you stop at Lake Manyara, famous for flamingos, baboon troops and lions that climb trees.",
+      "highlights": [
+        "Big elephant herds and baobabs in Tarangire",
+        "A full day inside Ngorongoro Crater – chance of the Big Five",
+        "Flamingos and tree-climbing lions at Lake Manyara",
+        "Perfect after a Kilimanjaro or Meru climb"
+      ],
+      "difficulty": "easy",
+      "best_time": "All year. June – October for classic dry-season game viewing; January – February for the calving season in the southern Serengeti.",
+      "max_altitude": "",
+      "accommodation": "Lodge / tented camp",
+      "best_for": "Short trips and add-ons after a climb",
+      "price_from": 800,
+      "is_featured": true,
+      "sort_order": 10,
+      "destinations": [
+        "tarangire",
+        "ngorongoro",
+        "lake-manyara",
+        "arusha"
+      ],
+      "price_tiers": [
+        {
+          "group_size": "1 person (private)",
+          "price": 1200,
+          "is_best": false
+        },
+        {
+          "group_size": "2 people",
+          "price": 900,
+          "is_best": false
+        },
+        {
+          "group_size": "4–6 people",
+          "price": 800,
+          "is_best": true
+        },
+        {
+          "group_size": "7+ people",
+          "price": 750,
+          "is_best": false
+        }
+      ],
+      "itinerary": [
+        {
+          "day_label": "Day 1",
+          "title": "Arusha to Tarangire National Park",
+          "description": "Pickup in Arusha and a drive to Tarangire. Afternoon game drive along the Tarangire River, where elephants, giraffes, zebras and lions come to drink beneath giant baobabs.",
+          "elevation": null,
+          "distance": "~120 km",
+          "hike_time": "2 hours drive",
+          "habitat": "Game drive"
+        },
+        {
+          "day_label": "Day 2",
+          "title": "Ngorongoro Crater",
+          "description": "An early descent 600 metres down into the crater for a full day of game viewing. Lunch by a hippo pool, then search for the black rhino before climbing back to the rim.",
+          "elevation": null,
+          "distance": "~150 km",
+          "hike_time": "Full day",
+          "habitat": "Game drive"
+        },
+        {
+          "day_label": "Day 3",
+          "title": "Lake Manyara – return to Arusha",
+          "description": "Morning game drive at Lake Manyara: groundwater forest, baboons, flamingos on the lake and, with luck, lions resting in the trees. Drive back to Arusha in the afternoon.",
+          "elevation": null,
+          "distance": "~130 km",
+          "hike_time": "Half-day drive",
+          "habitat": "Game drive"
+        }
+      ],
+      "inclusions": [
+        "4x4 safari jeep with pop-up roof",
+        "Professional English-speaking safari guide",
+        "All park fees – Serengeti, Ngorongoro, Tarangire, Manyara",
+        "Accommodation – lodge / tented camp",
+        "All meals – breakfast, lunch, dinner",
+        "Bottled water – 1.5L per day",
+        "All transport – go and return (Arusha to the parks)",
+        "Airport pickup (JRO to Arusha)"
+      ],
+      "exclusions": [
+        "Tips for your safari guide",
+        "Chef tips (camping safari only)",
+        "International flights",
+        "Tanzania visa",
+        "Travel insurance",
+        "Alcoholic drinks",
+        "Personal expenses"
+      ],
+      "tips_note": "Crew tips are not included – we will advise you on the usual amounts.",
+      "image": "safari-1.jpg",
+      "nights": 2,
+      "start_point": "Arusha",
+      "end_point": "Arusha",
+      "meals": "Full board on safari",
+      "transport": "Private 4x4 safari vehicle with pop-up roof"
+    },
+    {
+      "slug": "4-day-serengeti-ngorongoro-safari",
+      "category": "tanzania-safaris",
+      "title": "4-Day Tanzania Safari",
+      "subtitle": "Tarangire · Serengeti · Ngorongoro Crater",
+      "badge": "Bestseller",
+      "duration_days": 4,
+      "summary": "Our bestseller. Tarangire, a night in the endless plains of the Serengeti and a full game drive in Ngorongoro Crater.",
+      "why": "The sweet spot: enough time to reach the Serengeti and sleep there, with Tarangire and Ngorongoro on the way.",
+      "overview": "Four days is the sweet spot for a first safari. It gives you time to drive deep into the Serengeti and spend a night in the middle of the endless plains – falling asleep to the sound of lions is something you never forget.\n\nYou start in Tarangire with its elephants and baobabs, then cross the Ngorongoro highlands to the Central Serengeti, home to big cats all year round. The final day is spent on the floor of Ngorongoro Crater, looking for the Big Five, before driving back to Arusha.",
+      "highlights": [
+        "A night inside the Serengeti",
+        "Big cats on the Central Serengeti plains",
+        "Full game drive in Ngorongoro Crater",
+        "Elephants and baobabs in Tarangire"
+      ],
+      "difficulty": "easy",
+      "best_time": "All year. June – October for classic dry-season game viewing; January – February for the calving season in the southern Serengeti.",
+      "max_altitude": "",
+      "accommodation": "Lodge / tented camp",
+      "best_for": "First-time safari travellers",
+      "price_from": 1100,
+      "is_featured": true,
+      "sort_order": 20,
+      "destinations": [
+        "tarangire",
+        "serengeti",
+        "ngorongoro",
+        "arusha"
+      ],
+      "price_tiers": [
+        {
+          "group_size": "1 person (private)",
+          "price": 1600,
+          "is_best": false
+        },
+        {
+          "group_size": "2 people",
+          "price": 1250,
+          "is_best": false
+        },
+        {
+          "group_size": "4–6 people",
+          "price": 1100,
+          "is_best": true
+        },
+        {
+          "group_size": "7+ people",
+          "price": 1000,
+          "is_best": false
+        }
+      ],
+      "itinerary": [
+        {
+          "day_label": "Day 1",
+          "title": "Arusha to Tarangire National Park",
+          "description": "Drive to Tarangire for an afternoon game drive among elephants and baobabs.",
+          "elevation": null,
+          "distance": "~120 km",
+          "hike_time": "2 hours drive",
+          "habitat": "Game drive"
+        },
+        {
+          "day_label": "Day 2",
+          "title": "Tarangire to Central Serengeti",
+          "description": "Climb into the Ngorongoro highlands, stop at the crater viewpoint, then drop down onto the Serengeti plains with a game drive all the way to camp.",
+          "elevation": null,
+          "distance": "~330 km",
+          "hike_time": "Full day",
+          "habitat": "Game drive"
+        },
+        {
+          "day_label": "Day 3",
+          "title": "Serengeti to Ngorongoro",
+          "description": "Sunrise game drive in the Serengeti when the cats are most active, then drive to the crater rim.",
+          "elevation": null,
+          "distance": "~150 km",
+          "hike_time": "Full day",
+          "habitat": "Game drive"
+        },
+        {
+          "day_label": "Day 4",
+          "title": "Ngorongoro Crater – return to Arusha",
+          "description": "Descend into the crater for a game drive on its floor, then drive back to Arusha.",
+          "elevation": null,
+          "distance": "~190 km",
+          "hike_time": "Full day",
+          "habitat": "Game drive"
+        }
+      ],
+      "inclusions": [
+        "4x4 safari jeep with pop-up roof",
+        "Professional English-speaking safari guide",
+        "All park fees – Serengeti, Ngorongoro, Tarangire, Manyara",
+        "Accommodation – lodge / tented camp",
+        "All meals – breakfast, lunch, dinner",
+        "Bottled water – 1.5L per day",
+        "All transport – go and return (Arusha to the parks)",
+        "Airport pickup (JRO to Arusha)"
+      ],
+      "exclusions": [
+        "Tips for your safari guide",
+        "Chef tips (camping safari only)",
+        "International flights",
+        "Tanzania visa",
+        "Travel insurance",
+        "Alcoholic drinks",
+        "Personal expenses"
+      ],
+      "tips_note": "Crew tips are not included – we will advise you on the usual amounts.",
+      "image": "safari-2.jpg",
+      "nights": 3,
+      "start_point": "Arusha",
+      "end_point": "Arusha",
+      "meals": "Full board on safari",
+      "transport": "Private 4x4 safari vehicle with pop-up roof"
+    },
+    {
+      "slug": "5-day-tanzania-safari",
+      "category": "tanzania-safaris",
+      "title": "5-Day Tanzania Safari",
+      "subtitle": "Full experience – 2 full days in the Serengeti",
+      "badge": "Full experience",
+      "duration_days": 5,
+      "summary": "Tarangire, two full days in the Serengeti – with the chance to see the migration – Ngorongoro Crater and Lake Manyara.",
+      "why": "All four great parks of northern Tanzania, with time to really explore the Serengeti.",
+      "overview": "This is the full northern Tanzania experience. Two whole days in the Serengeti give you time to follow the herds and the predators that follow them, instead of passing through.\n\nThe Great Migration – over a million wildebeest with zebras and gazelles – moves around the Serengeti through the year. Your guide keeps track of where the herds are and plans your game drives to find them. Add Tarangire's elephants, a day in Ngorongoro Crater and the flamingos of Lake Manyara, and you have seen all four of the north's great parks.",
+      "highlights": [
+        "Two full days in the Serengeti",
+        "Follow the Great Migration (route planned to the season)",
+        "Ngorongoro Crater game drive",
+        "Tarangire and Lake Manyara too – all four great parks"
+      ],
+      "difficulty": "easy",
+      "best_time": "All year. June – October for classic dry-season game viewing; January – February for the calving season in the southern Serengeti.",
+      "max_altitude": "",
+      "accommodation": "Lodge / tented camp",
+      "best_for": "Wildlife lovers and photographers",
+      "price_from": 1400,
+      "is_featured": true,
+      "sort_order": 30,
+      "destinations": [
+        "tarangire",
+        "serengeti",
+        "ngorongoro",
+        "lake-manyara",
+        "arusha"
+      ],
+      "price_tiers": [
+        {
+          "group_size": "1 person (private)",
+          "price": 2000,
+          "is_best": false
+        },
+        {
+          "group_size": "2 people",
+          "price": 1600,
+          "is_best": false
+        },
+        {
+          "group_size": "4–6 people",
+          "price": 1400,
+          "is_best": true
+        },
+        {
+          "group_size": "7+ people",
+          "price": 1300,
+          "is_best": false
+        }
+      ],
+      "itinerary": [
+        {
+          "day_label": "Day 1",
+          "title": "Arusha to Tarangire National Park",
+          "description": "Afternoon game drive among elephants and baobabs.",
+          "elevation": null,
+          "distance": "~120 km",
+          "hike_time": "2 hours drive",
+          "habitat": "Game drive"
+        },
+        {
+          "day_label": "Day 2–3",
+          "title": "Serengeti – two full days",
+          "description": "Drive into the Serengeti and spend two days following the herds and big cats across the plains, with sunrise and sunset game drives.",
+          "elevation": null,
+          "distance": "",
+          "hike_time": "2 full days",
+          "habitat": "Game drive"
+        },
+        {
+          "day_label": "Day 4",
+          "title": "Ngorongoro Crater",
+          "description": "A game drive on the crater floor looking for the Big Five.",
+          "elevation": null,
+          "distance": "~150 km",
+          "hike_time": "Full day",
+          "habitat": "Game drive"
+        },
+        {
+          "day_label": "Day 5",
+          "title": "Lake Manyara – return to Arusha",
+          "description": "Morning game drive at Lake Manyara, then drive back to Arusha.",
+          "elevation": null,
+          "distance": "~130 km",
+          "hike_time": "Half-day drive",
+          "habitat": "Game drive"
+        }
+      ],
+      "inclusions": [
+        "4x4 safari jeep with pop-up roof",
+        "Professional English-speaking safari guide",
+        "All park fees – Serengeti, Ngorongoro, Tarangire, Manyara",
+        "Accommodation – lodge / tented camp",
+        "All meals – breakfast, lunch, dinner",
+        "Bottled water – 1.5L per day",
+        "All transport – go and return (Arusha to the parks)",
+        "Airport pickup (JRO to Arusha)"
+      ],
+      "exclusions": [
+        "Tips for your safari guide",
+        "Chef tips (camping safari only)",
+        "International flights",
+        "Tanzania visa",
+        "Travel insurance",
+        "Alcoholic drinks",
+        "Personal expenses"
+      ],
+      "tips_note": "Crew tips are not included – we will advise you on the usual amounts.",
+      "image": "safari-3.jpg",
+      "nights": 4,
+      "start_point": "Arusha",
+      "end_point": "Arusha",
+      "meals": "Full board on safari",
+      "transport": "Private 4x4 safari vehicle with pop-up roof"
+    }
+  ]
+}
