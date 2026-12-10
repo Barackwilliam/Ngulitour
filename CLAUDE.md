@@ -63,7 +63,7 @@ python manage.py migrate
 python manage.py import_content      # au: import_content content/<faili>.json [--refresh-images]
 python manage.py createsuperuser
 python manage.py runserver
-python manage.py test tours          # tests 8
+python manage.py test tours          # tests 9
 ```
 
 ## 🔑 Environment variables
@@ -99,13 +99,15 @@ Imekamilika:
 - Picha 79 za NGULI: zimewekwa kwenye hero, kadi, kanda za mlima, wanyama, ramani na gallery
 - Blog: `/blog/`, `/blog/category/<slug>/`, `/blog/<makala>/` (share, WhatsApp, tours zinazohusiana, schema), sehemu ya blog kwenye home, makala 1 ya mfano
 - `import_content` + `content-prompts/README.md` (prompts 5: tours, destinations, faqs, pages, blog)
+- Deploy: Render (ngulitour.onrender.com) + Supabase (database + bucket `nguli`), maudhui yameingizwa
 
 ## 🐛 Bugs zinazojulikana
+- Render free: site inalala baada ya dakika 15 bila wageni (ombi la kwanza ~30-50s).
 - Hakuna picha za Mount Meru wala Lake Manyara halisi (Meru inatumia picha ya muda).
 - Bei ni za mfano.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. Deploy: Supabase mpya + Render mpya, `import_content`, `createsuperuser`
+1. Kuingiza maudhui ya ChatGPT (JSON) kutoka CMD: `py manage.py import_content content\<faili>.json`
 2. Domain www.ngulitours.com (Render Custom Domains + DNS)
 3. Maudhui kwa JSON (ChatGPT): routes nyingine za Kilimanjaro (Umbwe, Shira, Northern Circuit), Meru 5, safaris, Zanzibar, day trips, destinations zilizobaki, Booking Conditions / Terms / Privacy, makala za blog
 4. Mteja: bei halisi, picha za Meru, social links, reviews halisi, SMTP ya email

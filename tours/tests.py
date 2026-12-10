@@ -74,3 +74,14 @@ class SiteTests(TestCase):
         prof = elevation_profile(list(Package.objects.get(slug="8-day-lemosho-route").itinerary.all()))
         self.assertEqual(prof["peak"]["elev"], 5895)
         self.assertEqual(PriceTier(group_size="4–6 people").size_range, (4, 6))
+
+    def test_static_images_exist(self):
+        """Every static image a template or showcase uses must exist (a missing one is a 500 in production)."""
+        import re
+        from pathlib import Path
+        from django.conf import settings
+        root = Path(settings.BASE_DIR)
+        files = list((root / "templates").rglob("*.html")) + list((root / "tours").glob("*.py"))
+        refs = {m for f in files for m in re.findall(r"img/[\w/.-]+\.(?:jpg|png|webp|svg)", f.read_text())}
+        missing = sorted(r for r in refs if not (root / "static" / r).exists())
+        self.assertEqual(missing, [])
