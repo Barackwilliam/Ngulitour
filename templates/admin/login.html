@@ -1,0 +1,98 @@
+{% load i18n static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Log in | NGULI Admin</title>
+  <link rel="icon" href="{% static 'img/favicon.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%}
+    body{font-family:Manrope,system-ui,sans-serif;color:#13201a;background:#0d2218;
+      display:grid;grid-template-columns:minmax(0,1.25fr) minmax(380px,1fr);min-height:100vh}
+    .photo{position:relative;overflow:hidden;background:#173a2a url("{% static 'img/slides/kilimanjaro.jpg' %}") center/cover}
+    .photo::after{content:"";position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(13,34,24,.15) 0%,rgba(13,34,24,.25) 45%,rgba(13,34,24,.92) 100%)}
+    .photo .cap{position:absolute;left:48px;right:48px;bottom:44px;z-index:1;color:#fff}
+    .cap .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f0d7ab;font-weight:700}
+    .cap h2{font-family:Fraunces,serif;font-weight:700;font-size:44px;line-height:1.05;margin:10px 0 12px;max-width:560px}
+    .cap p{margin:0;opacity:.85;max-width:480px;line-height:1.6}
+    .peaks{display:flex;gap:26px;margin-top:22px;font-size:13px;color:#f0d7ab}
+    .peaks b{display:block;font-family:Fraunces,serif;font-size:22px;color:#fff}
+    .panel{background:#fffcf6;display:flex;flex-direction:column;justify-content:center;padding:48px 56px;position:relative}
+    .panel::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;
+      background:linear-gradient(90deg,#173a2a 0 33%,#d4a054 33% 66%,#b5601e 66%)}
+    .brand{display:flex;align-items:center;gap:14px;margin-bottom:36px}
+    .brand img{width:64px;height:64px;border-radius:50%;box-shadow:0 6px 18px rgba(13,34,24,.25)}
+    .brand strong{display:block;font-family:Fraunces,serif;font-size:22px;color:#173a2a}
+    .brand span{font-size:13px;color:#5f675d}
+    h1{font-family:Fraunces,serif;font-weight:700;font-size:34px;margin:0 0 6px;color:#13201a}
+    .sub{margin:0 0 28px;color:#5f675d}
+    label{display:block;font-weight:700;font-size:13px;margin:0 0 6px;color:#173a2a}
+    .field{margin-bottom:18px}
+    input[type=text],input[type=password]{width:100%;font:inherit;font-size:15px;padding:13px 14px;border:1.5px solid #e4d9c1;
+      border-radius:10px;background:#fff;color:#13201a;transition:border-color .15s,box-shadow .15s}
+    input:focus{outline:none;border-color:#3f7a4e;box-shadow:0 0 0 4px rgba(63,122,78,.15)}
+    button{width:100%;margin-top:8px;font:inherit;font-weight:700;font-size:15px;padding:14px;border:0;border-radius:10px;cursor:pointer;
+      color:#fff;background:linear-gradient(135deg,#173a2a,#2c5a40);box-shadow:0 8px 20px rgba(23,58,42,.28);transition:transform .15s}
+    button:hover{transform:translateY(-1px)}
+    .err{background:#fbe9e2;border:1px solid #efc2b0;color:#8a3412;padding:12px 14px;border-radius:10px;margin-bottom:18px;font-size:14px}
+    .back{margin-top:26px;font-size:14px}
+    .back a{color:#b5601e;font-weight:700;text-decoration:none}
+    .foot{position:absolute;bottom:22px;left:56px;right:56px;font-size:12px;color:#8a8f86}
+    @media (max-width:860px){
+      body{grid-template-columns:1fr;grid-template-rows:240px auto}
+      .photo .cap{left:22px;right:22px;bottom:20px}
+      .cap h2{font-size:28px}.cap p,.peaks{display:none}
+      .panel{padding:34px 22px 70px}.foot{left:22px}
+    }
+  </style>
+</head>
+<body>
+  <div class="photo">
+    <div class="cap">
+      <div class="kicker">NGULI Treks &amp; Safari · Admin</div>
+      <h2>Karibu tena. Twende kazi.</h2>
+      <p>Update tours, prices, destinations, stories and photos – your changes go live on the website straight away.</p>
+      <div class="peaks"><div><b>5,895 m</b>Kilimanjaro</div><div><b>4,566 m</b>Mount Meru</div><div><b>14,763 km²</b>Serengeti</div></div>
+    </div>
+  </div>
+
+  <main class="panel">
+    <div class="brand">
+      <img src="{% static 'img/favicon.png' %}" alt="">
+      <div><strong>NGULI</strong><span>Treks &amp; Safari Ltd</span></div>
+    </div>
+
+    <h1>Log in</h1>
+    <p class="sub">Sign in to manage the website content.</p>
+
+    {% if form.errors or form.non_field_errors %}
+      <div class="err">
+        {% if user.is_authenticated %}You are signed in as {{ username }}, but this account cannot open the admin.
+        {% else %}Wrong username or password. Please try again (both are case-sensitive).{% endif %}
+      </div>
+    {% endif %}
+
+    <form action="{{ app_path }}" method="post" id="login-form">
+      {% csrf_token %}
+      <div class="field">
+        <label for="id_username">Username</label>
+        <input type="text" name="username" id="id_username" autocomplete="username" autocapitalize="none" autofocus required value="{{ form.username.value|default:'' }}">
+      </div>
+      <div class="field">
+        <label for="id_password">Password</label>
+        <input type="password" name="password" id="id_password" autocomplete="current-password" required>
+      </div>
+      <input type="hidden" name="next" value="{{ next|default:'/admin/' }}">
+      <button type="submit">Log in →</button>
+    </form>
+
+    <p class="back"><a href="/">← Back to the website</a></p>
+    <div class="foot">Kiusa, Moshi · Kilimanjaro, Tanzania</div>
+  </main>
+</body>
+</html>

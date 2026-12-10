@@ -1,0 +1,41 @@
+/* NGULI look for the admin (django-unfold). Loaded through UNFOLD["STYLES"]. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap");
+
+:root{--ng-forest:#173a2a;--ng-deep:#0d2218;--ng-gold:#d4a054;--ng-gold-soft:#f0d7ab;--ng-rust:#b5601e;--ng-sand:#f6f0e3;--ng-paper:#fffcf6;--ng-line:#e4d9c1}
+
+html:not(.dark) body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--ng-sand)}
+html:not(.dark) #main{background:var(--ng-sand)}
+h1,h2.font-semibold.text-\[15px\],#content h1,.ng-serif{font-family:Fraunces,Georgia,serif}
+
+/* Sidebar: forest green with gold accents */
+#nav-sidebar-inner{background:linear-gradient(180deg,var(--ng-forest) 0%,var(--ng-deep) 100%)!important;color:#dfe8e1}
+#nav-sidebar-inner h2{color:var(--ng-gold-soft)!important;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+#nav-sidebar-inner hr{border-color:rgba(255,255,255,.08)!important}
+#nav-sidebar-inner a{color:#dfe8e1}
+#nav-sidebar-inner li a:hover,#nav-sidebar-inner .group\/item:hover a{color:#fff!important;background:rgba(255,255,255,.06)}
+#nav-sidebar-inner li a.active{background:rgba(212,160,84,.16)!important;color:var(--ng-gold)!important;box-shadow:inset 3px 0 0 var(--ng-gold)}
+#nav-sidebar-inner #site-name,#nav-sidebar-inner #site-name *{color:#fff!important}
+#nav-sidebar-inner #site-name img{border-radius:50%;box-shadow:0 0 0 2px rgba(212,160,84,.6)}
+#nav-sidebar-inner input{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.12)!important;color:#fff}
+#nav-sidebar-inner input::placeholder{color:rgba(255,255,255,.55)}
+#nav-sidebar-inner > div:last-child{border-color:rgba(255,255,255,.08)!important;background:transparent!important}
+#nav-sidebar-inner > div:last-child *{color:#dfe8e1}
+#nav-sidebar-inner nav[x-show]{background:#fff}
+#nav-sidebar-inner nav[x-show] *{color:#13201a}
+
+/* Header bar */
+html:not(.dark) #header-inner{background:rgba(255,252,246,.9);border-color:var(--ng-line)!important}
+
+/* Cards, tables, fieldsets: warm paper instead of cold grey */
+html:not(.dark) #content .bg-white{background:var(--ng-paper)}
+html:not(.dark) #content .border-base-200{border-color:var(--ng-line)}
+html:not(.dark) #result_list thead th{background:#efe6d2}
+html:not(.dark) #result_list tbody tr:hover td{background:#fbf5ea}
+
+/* Primary buttons: deep forest, gold focus ring */
+.bg-primary-600{background-image:linear-gradient(135deg,var(--ng-forest),#2c5a40)}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(212,160,84,.35)!important}
+#nav-sidebar-inner > div:last-child [class*="bg-"]{background:rgba(212,160,84,.22)!important;border-color:transparent!important}
+#nav-sidebar-inner > div:last-child [class*="bg-"] *{color:#f0d7ab!important}
+/* Switches in NGULI green */
+html:not(.dark) input[type=checkbox].peer:checked + *,html:not(.dark) .bg-green-500{background-color:#3f7a4e!important}

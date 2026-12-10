@@ -59,6 +59,7 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
 
 INSTALLED_APPS = [
+    "unfold",                     # modern admin theme (must come before django.contrib.admin)
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -200,4 +201,58 @@ LOGGING = {
     "disable_existing_loggers": False,
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "root": {"handlers": ["console"], "level": "WARNING"},
+}
+
+
+# Admin theme (django-unfold): NGULI colours, sidebar with icons, dashboard with counts.
+from django.templatetags.static import static  # noqa: E402
+from django.urls import reverse_lazy  # noqa: E402
+
+
+def _nav(title, icon, model):
+    return {"title": title, "icon": icon, "link": reverse_lazy(f"admin:tours_{model}_changelist")}
+
+
+UNFOLD = {
+    "SITE_TITLE": "NGULI Admin",
+    "SITE_HEADER": "NGULI Treks & Safari",
+    "SITE_SUBHEADER": "Website content",
+    "SITE_URL": "/",
+    "SITE_ICON": lambda request: static("img/favicon.png"),
+    "SITE_FAVICONS": [{"rel": "icon", "type": "image/png", "href": lambda request: static("img/favicon.png")}],
+    "SHOW_VIEW_ON_SITE": True,
+    "STYLES": [lambda request: static("css/admin.css")],
+    "DASHBOARD_CALLBACK": "tours.admin.dashboard_callback",
+    "BORDER_RADIUS": "8px",
+    "COLORS": {
+        "primary": {
+            "50": "oklch(97.6% .018 158)", "100": "oklch(94.6% .036 158)", "200": "oklch(89.5% .062 158)",
+            "300": "oklch(81.5% .092 158)", "400": "oklch(70.5% .112 158)", "500": "oklch(59% .112 158)",
+            "600": "oklch(50% .098 158)", "700": "oklch(43% .083 158)", "800": "oklch(36% .068 158)",
+            "900": "oklch(30.5% .055 158)", "950": "oklch(22% .042 158)",
+        },
+    },
+    "SIDEBAR": {
+        "show_search": True,
+        "show_all_applications": False,
+        "navigation": [
+            {"title": "Overview", "items": [
+                {"title": "Dashboard", "icon": "space_dashboard", "link": reverse_lazy("admin:index")},
+            ]},
+            {"title": "Trips", "separator": True, "items": [
+                _nav("Tours & prices", "landscape", "package"),
+                _nav("Destinations", "map", "destination"),
+                _nav("FAQs", "help", "faq"),
+            ]},
+            {"title": "Content", "separator": True, "items": [
+                _nav("Blog posts", "article", "blogpost"),
+                _nav("Blog categories", "label", "blogcategory"),
+                _nav("Pages", "description", "page"),
+                _nav("Gallery", "photo_library", "galleryphoto"),
+            ]},
+            {"title": "Account", "separator": True, "items": [
+                {"title": "Users", "icon": "group", "link": reverse_lazy("admin:auth_user_changelist")},
+            ]},
+        ],
+    },
 }

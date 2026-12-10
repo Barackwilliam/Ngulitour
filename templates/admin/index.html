@@ -1,0 +1,127 @@
+{% extends "admin/base.html" %}
+{% load i18n static humanize unfold %}
+
+{% block title %}Dashboard | {{ site_title }}{% endblock %}
+
+{% block branding %}
+  {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+<style>
+  .ng-hero{position:relative;overflow:hidden;border-radius:18px;padding:34px 36px;margin-bottom:22px;color:#fff;min-height:210px;
+    display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    background:linear-gradient(95deg,rgba(13,34,24,.95) 0%,rgba(23,58,42,.82) 42%,rgba(23,58,42,.15) 100%),
+    url("{% static 'img/slides/kilimanjaro.jpg' %}") center 35%/cover;box-shadow:0 18px 40px -18px rgba(13,34,24,.55)}
+  .ng-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;
+    background:linear-gradient(90deg,#173a2a 0 33%,#d4a054 33% 66%,#b5601e 66%)}
+  .ng-kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#f0d7ab;font-weight:700}
+  .ng-hero h1{font-family:Fraunces,Georgia,serif;font-size:36px;font-weight:700;margin:8px 0 8px;color:#fff;line-height:1.1}
+  .ng-hero p{margin:0;opacity:.88;max-width:520px;line-height:1.6}
+  .ng-hero .ng-acts{display:flex;gap:10px;flex-wrap:wrap}
+  .ng-btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:11px 16px;border-radius:10px}
+  .ng-btn.gold{background:#d4a054;color:#13201a}.ng-btn.gold:hover{background:#e0b46c}
+  .ng-btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28)}
+  .ng-btn.ghost:hover{background:rgba(255,255,255,.18)}
+
+  .ng-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:22px}
+  .ng-stat{border-radius:14px!important;transition:transform .15s,box-shadow .15s}
+  .ng-stat:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(13,34,24,.35)!important}
+  .ng-ico{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:14px;color:#fff}
+  .ng-ico.c0{background:linear-gradient(135deg,#173a2a,#3f7a4e)}
+  .ng-ico.c1{background:linear-gradient(135deg,#964c14,#d07a35)}
+  .ng-ico.c2{background:linear-gradient(135deg,#a77a2c,#d4a054)}
+  .ng-ico.c3{background:linear-gradient(135deg,#1f4f63,#3f8aa1)}
+  .ng-num{font-family:Fraunces,Georgia,serif;font-size:32px;font-weight:700;line-height:1}
+  .ng-lbl{font-weight:700;margin-top:4px}
+  .ng-note{font-size:12px;opacity:.65;margin-top:2px}
+  .ng-note.warn{color:#b5601e;opacity:1;font-weight:600}
+
+  .ng-h{font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:700;margin:6px 0 12px}
+  .ng-tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:24px}
+  .ng-tile{position:relative;overflow:hidden;border-radius:14px;min-height:130px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;
+    color:#fff;background-size:cover;background-position:center;transition:transform .2s,box-shadow .2s}
+  .ng-tile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,34,24,.05) 0%,rgba(13,34,24,.85) 100%)}
+  .ng-tile:hover{transform:translateY(-3px);box-shadow:0 16px 30px -14px rgba(13,34,24,.6)}
+  .ng-tile>*{position:relative}
+  .ng-tile .material-symbols-outlined{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#d4a054;color:#13201a;margin-bottom:10px}
+  .ng-tile b{font-size:16px}
+  .ng-tile small{opacity:.8}
+
+  .ng-two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+  .ng-row{display:flex;align-items:center;gap:12px;padding:10px 6px;margin:0 -6px;border-radius:10px;border-bottom:1px solid rgba(127,127,127,.12)}
+  .ng-row:hover{background:rgba(212,160,84,.1)}
+  .ng-row:last-child{border-bottom:0}
+  .ng-row img,.ng-row .ng-ph{width:58px;height:44px;border-radius:9px;object-fit:cover;flex:none;background:rgba(127,127,127,.15)}
+  .ng-row .ng-t{font-weight:700}
+  .ng-row .ng-s{font-size:12px;opacity:.65}
+  .ng-price{margin-left:auto;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:16px;white-space:nowrap;color:#173a2a}
+  .dark .ng-price{color:#d4a054}
+  .ng-tag{margin-left:auto;font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;background:#f0d7ab;color:#7a4a0c;white-space:nowrap}
+  @media (max-width:640px){.ng-hero{padding:24px 20px 28px}.ng-hero h1{font-size:28px}}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="ng-hero">
+  <div>
+    <div class="ng-kick">NGULI Treks &amp; Safari · {% now "l, j F" %}</div>
+    <h1>Karibu, {{ request.user.first_name|default:request.user.username|capfirst }}</h1>
+    <p>Everything on the website lives here: tours and prices, destinations, blog stories and photos. Save a change and it is live straight away.</p>
+  </div>
+  <div class="ng-acts">
+    <a class="ng-btn gold" href="{% url 'admin:tours_package_add' %}"><span class="material-symbols-outlined">add</span> New tour</a>
+    <a class="ng-btn ghost" href="/" target="_blank"><span class="material-symbols-outlined">open_in_new</span> View website</a>
+  </div>
+</section>
+
+<div class="ng-grid">
+  {% for s in stats %}
+    {% component "unfold/components/card.html" with href=s.link size="md" class="ng-stat" %}
+      <div style="display:flex;gap:14px;align-items:center">
+        <div class="ng-ico c{{ forloop.counter0 }}"><span class="material-symbols-outlined">{{ s.icon }}</span></div>
+        <div>
+          <div class="ng-num text-important">{{ s.value }}</div>
+          <div class="ng-lbl text-important">{{ s.label }}</div>
+          <div class="ng-note{% if s.warn %} warn{% endif %}">{{ s.note }}</div>
+        </div>
+      </div>
+    {% endcomponent %}
+  {% endfor %}
+</div>
+
+<h2 class="ng-h text-important">What would you like to do?</h2>
+<div class="ng-tiles">
+  {% for a in shortcuts %}
+    <a class="ng-tile" href="{{ a.link }}" style="background-image:url('{% static a.image %}')">
+      <span class="material-symbols-outlined">{{ a.icon }}</span>
+      <b>{{ a.label }}</b>
+      <small>{{ a.note }}</small>
+    </a>
+  {% endfor %}
+</div>
+
+<div class="ng-two">
+  {% component "unfold/components/card.html" with title="Latest tours" title_icon="landscape" %}
+    {% for t in recent_tours %}
+      <a class="ng-row" href="{% url 'admin:tours_package_change' t.pk %}">
+        {% if t.image %}<img src="{{ t.image.url }}" alt="">{% else %}<span class="ng-ph"></span>{% endif %}
+        <div><div class="ng-t text-important">{{ t.title }}</div><div class="ng-s">{{ t.get_category_display }} · {{ t.duration_days }} day{{ t.duration_days|pluralize }}</div></div>
+        {% if t.price_from %}<span class="ng-price">${{ t.price_from|intcomma }}</span>{% else %}<span class="ng-tag">Add price</span>{% endif %}
+      </a>
+    {% endfor %}
+  {% endcomponent %}
+
+  {% component "unfold/components/card.html" with title="Latest blog posts" title_icon="article" %}
+    {% for p in recent_posts %}
+      <a class="ng-row" href="{% url 'admin:tours_blogpost_change' p.pk %}">
+        {% if p.image %}<img src="{{ p.image.url }}" alt="">{% else %}<span class="ng-ph"></span>{% endif %}
+        <div><div class="ng-t text-important">{{ p.title }}</div><div class="ng-s">{{ p.published|date:"j M Y" }}{% if p.category %} · {{ p.category }}{% endif %}</div></div>
+        {% if not p.is_published %}<span class="ng-tag">Draft</span>{% endif %}
+      </a>
+    {% empty %}
+      <p class="ng-s">No posts yet. <a href="{% url 'admin:tours_blogpost_add' %}">Write the first one</a>.</p>
+    {% endfor %}
+  {% endcomponent %}
+</div>
+{% endblock %}
