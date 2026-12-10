@@ -98,7 +98,7 @@ Imekamilika:
 - Maudhui ya mwanzo: tours 15 (Kilimanjaro 6, Meru 2, safari 3, combo 1, Zanzibar 1, day trip 1, culture 1), destinations 8, FAQ 19, ukurasa 1 (packing list)
 - Picha 79 za NGULI: zimewekwa kwenye hero, kadi, kanda za mlima, wanyama, ramani na gallery
 - Blog: `/blog/`, `/blog/category/<slug>/`, `/blog/<makala>/` (share, WhatsApp, tours zinazohusiana, schema), sehemu ya blog kwenye home, makala 1 ya mfano
-- `import_content` + `content-prompts/README.md` (prompts 5: tours, destinations, faqs, pages, blog)
+- `import_content` + `content-prompts/README.md` (prompts 5 + maombi tayari: T1–T8 tours, D1–D5 destinations, F1–F2 FAQs, P1–P3 pages, B1–B4 blog)
 - Deploy: Render (ngulitour.onrender.com) + Supabase (database + bucket `nguli`), maudhui yameingizwa
 
 ## 🐛 Bugs zinazojulikana
@@ -107,7 +107,7 @@ Imekamilika:
 - Bei ni za mfano.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. Kuingiza maudhui ya ChatGPT (JSON) kutoka CMD: `py manage.py import_content content\<faili>.json`
+1. Kuingiza maudhui ya ChatGPT kwa mpangilio wa maombi tayari (T1…B4) kutoka CMD: `py manage.py import_content content\<faili>.json`
 2. Domain www.ngulitours.com (Render Custom Domains + DNS)
 3. Maudhui kwa JSON (ChatGPT): routes nyingine za Kilimanjaro (Umbwe, Shira, Northern Circuit), Meru 5, safaris, Zanzibar, day trips, destinations zilizobaki, Booking Conditions / Terms / Privacy, makala za blog
 4. Mteja: bei halisi, picha za Meru, social links, reviews halisi, SMTP ya email

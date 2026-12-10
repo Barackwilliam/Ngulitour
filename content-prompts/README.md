@@ -10,7 +10,7 @@ Ili kuongeza maudhui mapya:
 5. Ingiza kwenye website:
 
 ```
-python manage.py import_content content/kilimanjaro-routes.json
+py manage.py import_content content\tours-t1.json
 ```
 
 Command hiyo:
@@ -18,7 +18,9 @@ Command hiyo:
 - Haifuti chochote, kwa hiyo unaweza kuiendesha mara nyingi bila tatizo.
 - Picha zilizopakiwa kwenye admin hazibadilishwi, isipokuwa ukiongeza `--refresh-images`.
 
-Kwenye Render, endesha command hiyo kwenye **Shell** ya service.
+Endesha kutoka CMD ya kompyuta yako, `.env` ikiwa inaelekeza Supabase. Site inaonyesha mabadiliko ndani ya dakika 10 (cache).
+
+Kila sehemu hapa chini ina **maombi tayari** (T1, D1, F1, P1, B1 …): huhitaji kuandika orodha mwenyewe. Kama mteja ametuma bei au itinerary yake, iongeze mwisho wa ombi: `Extra information from the client: ...`
 
 Mifano kamili iko tayari kwenye `content/tours.json`, `content/destinations.json`, `content/faqs.json` na `content/samples.json`. Ukitaka ChatGPT aige mtindo, mpe moja wapo kama mfano.
 
@@ -87,9 +89,82 @@ Create tour itineraries as JSON in exactly this structure:
   }
 ]}
 
-Write these tours: [ORODHESHA HAPA, mfano: 6-Day Umbwe Route, 8-Day Shira Route, 9-Day Northern Circuit,
-6-Day Great Migration Safari, 10-Day Safari + Zanzibar ...]
-Extra information from the client: [BANDIKA HAPA bei, itinerary, malazi n.k.]
+```
+
+### Maombi tayari ya Tours
+
+Nakili prompt hapo juu (pamoja na **Kanuni za jumla**), kisha ongeza ombi **moja** kati ya haya mwishoni. Ombi moja kwa wakati ili ChatGPT asikatishe jibu. Hifadhi kila jibu kwa jina lililoandikwa.
+
+**T1 – Kilimanjaro (1)** → hifadhi kama `content\tours-t1.json`
+
+```
+Write these tours (category kilimanjaro): 6-Day Umbwe Route, 8-Day Shira Route.
+Leave price_from null and price_tiers [] – the client will add prices.
+Tour slugs that already exist (do NOT reuse them): 7-day-machame-route, 8-day-lemosho-route, 7-day-lemosho-route, 6-day-marangu-route, 5-day-marangu-route, 7-day-rongai-route, 4-day-mount-meru, 3-day-mount-meru, 11-day-meru-kilimanjaro-climb, 3-day-tanzania-safari, 4-day-serengeti-ngorongoro-safari, 5-day-tanzania-safari, 4-day-zanzibar-beach-holiday, materuni-waterfalls-coffee-tour, maasai-village-cultural-day
+Destination slugs you may use in "destinations": kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi (plus any slug you create in a destinations batch).
+```
+
+**T2 – Kilimanjaro (2)** → hifadhi kama `content\tours-t2.json`
+
+```
+Write these tours (category kilimanjaro): 9-Day Northern Circuit Route, 6-Day Machame Route.
+Leave price_from null and price_tiers [].
+Tour slugs that already exist (do NOT reuse them): 7-day-machame-route, 8-day-lemosho-route, 7-day-lemosho-route, 6-day-marangu-route, 5-day-marangu-route, 7-day-rongai-route, 4-day-mount-meru, 3-day-mount-meru, 11-day-meru-kilimanjaro-climb, 3-day-tanzania-safari, 4-day-serengeti-ngorongoro-safari, 5-day-tanzania-safari, 4-day-zanzibar-beach-holiday, materuni-waterfalls-coffee-tour, maasai-village-cultural-day
+Destination slugs you may use in "destinations": kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi (plus any slug you create in a destinations batch).
+```
+
+**T3 – Meru na day trips** → hifadhi kama `content\tours-t3.json`
+
+```
+Write these tours: 5-Day Mount Meru Trek with Little Meru (category mount-meru), Kilimanjaro Day Hike to Mandara Hut (category day-trips), Chemka Hot Springs Day Trip from Moshi (category day-trips), Arusha National Park Day Trip with canoeing on Momella Lakes (category day-trips).
+Leave prices null.
+Tour slugs that already exist (do NOT reuse them): 7-day-machame-route, 8-day-lemosho-route, 7-day-lemosho-route, 6-day-marangu-route, 5-day-marangu-route, 7-day-rongai-route, 4-day-mount-meru, 3-day-mount-meru, 11-day-meru-kilimanjaro-climb, 3-day-tanzania-safari, 4-day-serengeti-ngorongoro-safari, 5-day-tanzania-safari, 4-day-zanzibar-beach-holiday, materuni-waterfalls-coffee-tour, maasai-village-cultural-day
+Destination slugs you may use in "destinations": kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi (plus any slug you create in a destinations batch).
+```
+
+**T4 – Safaris (1)** → hifadhi kama `content\tours-t4.json`
+
+```
+Write these tours (category tanzania-safaris): 2-Day Tarangire & Ngorongoro Safari, 6-Day Great Migration Safari (explain how the camp location follows the herds by season).
+Leave prices null.
+Tour slugs that already exist (do NOT reuse them): 7-day-machame-route, 8-day-lemosho-route, 7-day-lemosho-route, 6-day-marangu-route, 5-day-marangu-route, 7-day-rongai-route, 4-day-mount-meru, 3-day-mount-meru, 11-day-meru-kilimanjaro-climb, 3-day-tanzania-safari, 4-day-serengeti-ngorongoro-safari, 5-day-tanzania-safari, 4-day-zanzibar-beach-holiday, materuni-waterfalls-coffee-tour, maasai-village-cultural-day
+Destination slugs you may use in "destinations": kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi (plus any slug you create in a destinations batch).
+```
+
+**T5 – Safaris (2)** → hifadhi kama `content\tours-t5.json`
+
+```
+Write these tours (category tanzania-safaris): 7-Day Northern Circuit Safari (Tarangire, Lake Manyara, Serengeti, Ngorongoro), 4-Day Nyerere (Selous) & Mikumi Safari from Dar es Salaam.
+Leave prices null.
+Tour slugs that already exist (do NOT reuse them): 7-day-machame-route, 8-day-lemosho-route, 7-day-lemosho-route, 6-day-marangu-route, 5-day-marangu-route, 7-day-rongai-route, 4-day-mount-meru, 3-day-mount-meru, 11-day-meru-kilimanjaro-climb, 3-day-tanzania-safari, 4-day-serengeti-ngorongoro-safari, 5-day-tanzania-safari, 4-day-zanzibar-beach-holiday, materuni-waterfalls-coffee-tour, maasai-village-cultural-day
+Destination slugs you may use in "destinations": kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi (plus any slug you create in a destinations batch).
+```
+
+**T6 – Combined tours** → hifadhi kama `content\tours-t6.json`
+
+```
+Write these tours (category combined-tours): 10-Day Safari & Zanzibar Beach, 14-Day Kilimanjaro (Machame), Safari & Zanzibar.
+Leave prices null.
+Tour slugs that already exist (do NOT reuse them): 7-day-machame-route, 8-day-lemosho-route, 7-day-lemosho-route, 6-day-marangu-route, 5-day-marangu-route, 7-day-rongai-route, 4-day-mount-meru, 3-day-mount-meru, 11-day-meru-kilimanjaro-climb, 3-day-tanzania-safari, 4-day-serengeti-ngorongoro-safari, 5-day-tanzania-safari, 4-day-zanzibar-beach-holiday, materuni-waterfalls-coffee-tour, maasai-village-cultural-day
+Destination slugs you may use in "destinations": kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi (plus any slug you create in a destinations batch).
+```
+
+**T7 – Zanzibar** → hifadhi kama `content\tours-t7.json`
+
+```
+Write these tours (category zanzibar): Stone Town & Spice Farm Day Tour, Safari Blue Day Trip (Menai Bay), 7-Day Zanzibar Honeymoon.
+Leave prices null.
+Tour slugs that already exist (do NOT reuse them): 7-day-machame-route, 8-day-lemosho-route, 7-day-lemosho-route, 6-day-marangu-route, 5-day-marangu-route, 7-day-rongai-route, 4-day-mount-meru, 3-day-mount-meru, 11-day-meru-kilimanjaro-climb, 3-day-tanzania-safari, 4-day-serengeti-ngorongoro-safari, 5-day-tanzania-safari, 4-day-zanzibar-beach-holiday, materuni-waterfalls-coffee-tour, maasai-village-cultural-day
+Destination slugs you may use in "destinations": kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi (plus any slug you create in a destinations batch).
+```
+
+**T8 – Culture** → hifadhi kama `content\tours-t8.json`
+
+```
+Write these tours (category cultural-tours): Mto wa Mbu Village Walk & Cultural Lunch, 2-Day Lake Eyasi Hadzabe & Datoga Experience, Chagga Living Museum & Marangu Village Tour.
+Leave prices null.
+Tour slugs that already exist (do NOT reuse them): 7-day-machame-route, 8-day-lemosho-route, 7-day-lemosho-route, 6-day-marangu-route, 5-day-marangu-route, 7-day-rongai-route, 4-day-mount-meru, 3-day-mount-meru, 11-day-meru-kilimanjaro-climb, 3-day-tanzania-safari, 4-day-serengeti-ngorongoro-safari, 5-day-tanzania-safari, 4-day-zanzibar-beach-holiday, materuni-waterfalls-coffee-tour, maasai-village-cultural-day
+Destination slugs you may use in "destinations": kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi (plus any slug you create in a destinations batch).
 ```
 
 ---
@@ -121,9 +196,50 @@ Create destination pages as JSON in exactly this structure:
   }
 ]}
 
-Write these destinations: [ORODHESHA HAPA, mfano: Ruaha, Nyerere, Mikumi, Katavi, Gombe, Mahale, Udzungwa,
-Saadani, Mkomazi, Saa Nane, Ol Doinyo Lengai, Usambara Mountains, Pare Mountains, Stone Town, Nungwi, Kendwa,
-Paje, Jambiani, Matemwe, Kizimkazi, Mafia Island, Tanga & Pangani, Lake Victoria, Lake Tanganyika]
+```
+
+### Maombi tayari ya Destinations
+
+Nakili prompt hapo juu (pamoja na **Kanuni za jumla**), kisha ongeza ombi **moja** kati ya haya mwishoni. Ombi moja kwa wakati ili ChatGPT asikatishe jibu. Hifadhi kila jibu kwa jina lililoandikwa.
+
+**D1 – Southern & western parks** → hifadhi kama `content\dest-d1.json`
+
+```
+Write these destinations: Ruaha National Park, Nyerere National Park (Selous), Mikumi National Park, Katavi National Park.
+Destination slugs that already exist (do NOT reuse them): kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi.
+Use "image": "" – we will add photos later.
+```
+
+**D2 – Chimps & coast parks** → hifadhi kama `content\dest-d2.json`
+
+```
+Write these destinations: Gombe Stream National Park, Mahale Mountains National Park, Udzungwa Mountains National Park, Saadani National Park.
+Destination slugs that already exist (do NOT reuse them): kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi.
+Use "image": "" – we will add photos later.
+```
+
+**D3 – North beyond the classics** → hifadhi kama `content\dest-d3.json`
+
+```
+Write these destinations: Arusha National Park, Lake Natron & Ol Doinyo Lengai, Lake Eyasi, Mkomazi National Park.
+Destination slugs that already exist (do NOT reuse them): kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi.
+Use "image": "" – we will add photos later.
+```
+
+**D4 – Zanzibar** → hifadhi kama `content\dest-d4.json`
+
+```
+Write these destinations (kind zanzibar): Stone Town, Nungwi & Kendwa, Paje & Jambiani, Pemba Island.
+Destination slugs that already exist (do NOT reuse them): kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi.
+Use "image": "" – we will add photos later.
+```
+
+**D5 – Others** → hifadhi kama `content\dest-d5.json`
+
+```
+Write these destinations: Usambara Mountains (Lushoto), Lake Chala, Mafia Island, Rubondo Island & Lake Victoria.
+Destination slugs that already exist (do NOT reuse them): kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi.
+Use "image": "" – we will add photos later.
 ```
 
 ---
@@ -140,7 +256,24 @@ Create FAQs as JSON in exactly this structure:
    "sort_order": 10}
 ]}
 
-Write 6–8 FAQs for each of these categories: [mfano: zanzibar, day-trips, cultural-tours]
+```
+
+### Maombi tayari ya FAQs
+
+Nakili prompt hapo juu (pamoja na **Kanuni za jumla**), kisha ongeza ombi **moja** kati ya haya mwishoni. Ombi moja kwa wakati ili ChatGPT asikatishe jibu. Hifadhi kila jibu kwa jina lililoandikwa.
+
+**F1** → hifadhi kama `content\faqs-f1.json`
+
+```
+Write 7 FAQs for each of these categories: zanzibar, day-trips, cultural-tours.
+Cover: visas and entry, best season, what to wear, safety, tipping, payments, how to book, children, dress code in villages and Stone Town.
+```
+
+**F2** → hifadhi kama `content\faqs-f2.json`
+
+```
+Write 5 FAQs for combined-tours and 4 more for mount-meru.
+We already have FAQs on: Kilimanjaro difficulty, routes, altitude, gear, guides, tips; safari season, vehicles, park fees; Meru difficulty. Do not repeat those topics.
 ```
 
 ---
@@ -167,9 +300,33 @@ Create website pages as JSON in exactly this structure:
   }
 ]}
 
-Write these pages: [mfano: Booking Conditions, Terms & Conditions, Privacy Policy, Tailor-Made Trips]
-Use these facts from the client: [BANDIKA HAPA: deposit %, balance deadline, cancellation scale, payment methods ...]
-For legal pages follow Tanzanian law and add a final line: "These terms were last reviewed on [date]."
+```
+
+### Maombi tayari ya Pages
+
+Nakili prompt hapo juu (pamoja na **Kanuni za jumla**), kisha ongeza ombi **moja** kati ya haya mwishoni. Ombi moja kwa wakati ili ChatGPT asikatishe jibu. Hifadhi kila jibu kwa jina lililoandikwa.
+
+**P1 – Booking Conditions** → hifadhi kama `content\pages-p1.json`
+
+```
+Write this page: Booking Conditions (slug booking-conditions, show_in_footer true).
+Use these facts (DRAFT – the client will confirm): 30% deposit to confirm a booking; balance due 60 days before arrival; bookings made less than 60 days before arrival pay in full; payment by bank transfer or card (card fees paid by the guest); cancellation by the guest: more than 60 days before arrival – deposit kept, 59–30 days – 50% of the total, 29–8 days – 75%, 7 days or less / no-show – 100%; park fees already paid are non-refundable; travel insurance with medical evacuation is compulsory; prices may change if government park fees or taxes change.
+Add a final line: "These conditions were last reviewed on 2026-12-10."
+```
+
+**P2 – Terms & Privacy** → hifadhi kama `content\pages-p2.json`
+
+```
+Write these pages (show_in_footer true): Terms & Conditions (slug terms-and-conditions), Privacy Policy (slug privacy-policy).
+The website collects no accounts and no online payments; guests contact us by WhatsApp, phone and email; we keep enquiry details only to plan and run trips and never sell them. Governing law: United Republic of Tanzania.
+Add a final line on each page: "Last reviewed on 2026-12-10."
+```
+
+**P3 – Travel info** → hifadhi kama `content\pages-p3.json`
+
+```
+Write these pages (show_in_footer true): Tanzania Visa & Entry Requirements (slug tanzania-visa-entry), Health & Vaccinations for Tanzania (slug health-and-vaccinations), Tipping Guide (slug tipping-guide).
+Give guidance in general terms, tell readers to check the official Tanzania e-visa site and their doctor, and do not state exact visa fees or tip amounts as fixed facts – give typical ranges and say they can change.
 ```
 
 > ⚠️ Kurasa za kisheria (Booking Conditions, Terms, Privacy) zipitiwe na mteja au mwanasheria kabla ya kwenda hewani.
@@ -206,9 +363,58 @@ Write blog articles as JSON in exactly this structure:
   }
 ]}
 
-Write these articles: [ORODHESHA HAPA, mfano: "Kilimanjaro packing tips", "Great Migration month by month",
-"Zanzibar beaches compared", "Tanzania safari costs explained" ...]
-Existing tour slugs you can link to: [BANDIKA orodha ya slugs kutoka /tours/ au content/tours.json]
+```
+
+### Maombi tayari ya Blog
+
+Nakili prompt hapo juu (pamoja na **Kanuni za jumla**), kisha ongeza ombi **moja** kati ya haya mwishoni. Ombi moja kwa wakati ili ChatGPT asikatishe jibu. Hifadhi kila jibu kwa jina lililoandikwa.
+
+**B1 – Kilimanjaro** → hifadhi kama `content\blog-b1.json`
+
+```
+Write these articles (published dates 2026-12-12, 2026-12-19, 2026-12-26):
+1. "Kilimanjaro Routes Compared: Which One Is Right for You?" (category Kilimanjaro)
+2. "How to Train for Kilimanjaro: Fitness, Altitude & Mindset" (category Kilimanjaro)
+3. "What Does It Really Cost to Climb Kilimanjaro?" (category Kilimanjaro) – explain the cost parts (park fees, crew, food, equipment, tips) without exact company prices.
+Images: kilimanjaro.jpg, kili-2.jpg, kili-3.jpg
+Existing tour slugs you can link to and use in related_tours: 7-day-machame-route, 8-day-lemosho-route, 7-day-lemosho-route, 6-day-marangu-route, 5-day-marangu-route, 7-day-rongai-route, 4-day-mount-meru, 3-day-mount-meru, 11-day-meru-kilimanjaro-climb, 3-day-tanzania-safari, 4-day-serengeti-ngorongoro-safari, 5-day-tanzania-safari, 4-day-zanzibar-beach-holiday, materuni-waterfalls-coffee-tour, maasai-village-cultural-day
+Destination pages: /destinations/<slug>/ for kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi
+```
+
+**B2 – Safari** → hifadhi kama `content\blog-b2.json`
+
+```
+Write these articles (published 2027-01-02, 2027-01-09, 2027-01-16):
+1. "The Great Migration Month by Month" (category Wildlife)
+2. "Tanzania Safari Costs Explained" (category Safari Guide)
+3. "Where to See the Big Five in Tanzania" (category Wildlife)
+Images: safari-1.jpg, safari-2.jpg, safari-3.jpg
+Existing tour slugs you can link to and use in related_tours: 7-day-machame-route, 8-day-lemosho-route, 7-day-lemosho-route, 6-day-marangu-route, 5-day-marangu-route, 7-day-rongai-route, 4-day-mount-meru, 3-day-mount-meru, 11-day-meru-kilimanjaro-climb, 3-day-tanzania-safari, 4-day-serengeti-ngorongoro-safari, 5-day-tanzania-safari, 4-day-zanzibar-beach-holiday, materuni-waterfalls-coffee-tour, maasai-village-cultural-day
+Destination pages: /destinations/<slug>/ for kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi
+```
+
+**B3 – Zanzibar & honeymoon** → hifadhi kama `content\blog-b3.json`
+
+```
+Write these articles (published 2027-01-23, 2027-01-30, 2027-02-06):
+1. "Zanzibar Beaches Compared: Nungwi, Kendwa, Paje and More" (category Zanzibar)
+2. "Things to Do in Stone Town" (category Zanzibar)
+3. "Planning a Safari and Beach Honeymoon in Tanzania" (category Honeymoon)
+Images: zanzibar.jpg, combo.jpg, gallery/nguli-40.jpg
+Existing tour slugs you can link to and use in related_tours: 7-day-machame-route, 8-day-lemosho-route, 7-day-lemosho-route, 6-day-marangu-route, 5-day-marangu-route, 7-day-rongai-route, 4-day-mount-meru, 3-day-mount-meru, 11-day-meru-kilimanjaro-climb, 3-day-tanzania-safari, 4-day-serengeti-ngorongoro-safari, 5-day-tanzania-safari, 4-day-zanzibar-beach-holiday, materuni-waterfalls-coffee-tour, maasai-village-cultural-day
+Destination pages: /destinations/<slug>/ for kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi
+```
+
+**B4 – Meru & culture** → hifadhi kama `content\blog-b4.json`
+
+```
+Write these articles (published 2027-02-13, 2027-02-20, 2027-02-27):
+1. "Mount Meru vs Kilimanjaro: Which Should You Climb?" (category Mount Meru)
+2. "Materuni Waterfalls and Chagga Coffee: A Perfect Day from Moshi" (category Culture)
+3. "Visiting a Maasai Village Respectfully" (category Responsible Tourism)
+Images: meru.jpg, day-trip.jpg, culture.jpg
+Existing tour slugs you can link to and use in related_tours: 7-day-machame-route, 8-day-lemosho-route, 7-day-lemosho-route, 6-day-marangu-route, 5-day-marangu-route, 7-day-rongai-route, 4-day-mount-meru, 3-day-mount-meru, 11-day-meru-kilimanjaro-climb, 3-day-tanzania-safari, 4-day-serengeti-ngorongoro-safari, 5-day-tanzania-safari, 4-day-zanzibar-beach-holiday, materuni-waterfalls-coffee-tour, maasai-village-cultural-day
+Destination pages: /destinations/<slug>/ for kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi
 ```
 
 ## Kukagua JSON kabla ya kuingiza
@@ -217,5 +423,7 @@ Kama command italeta kosa kama `unknown section` au `category must be one of`, r
 Kukagua kama JSON iko sawa:
 
 ```
-python -m json.tool content/jina-la-faili.json > /dev/null && echo sawa
+py -m json.tool content\tours-t1.json > nul && echo sawa
 ```
+
+Picha: tours na destinations mpya zitatumia picha ya muda hadi uweke picha kwenye admin (au ndani ya `content\photos\` kisha `--refresh-images`).
