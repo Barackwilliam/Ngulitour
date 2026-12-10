@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils.html import format_html
 
-from .models import BlogCategory, BlogPost, FAQ, Destination, GalleryPhoto, Inclusion, ItineraryDay, Package, PriceTier
+from .models import BlogCategory, BlogPost, FAQ, Destination, GalleryPhoto, Inclusion, ItineraryDay, Package, Page, PriceTier
 
 admin.site.site_header = "NGULI Treks & Safari – Admin"
 admin.site.site_title = "NGULI Treks & Safari"
@@ -138,3 +138,22 @@ class BlogPostAdmin(admin.ModelAdmin):
     @admin.display(description="")
     def preview(self, obj):
         return thumb(obj.image, 44)
+
+
+@admin.register(Page)
+class PageAdmin(admin.ModelAdmin):
+    list_display = ("title", "slug", "show_in_footer", "is_active", "sort_order", "updated_at")
+    list_editable = ("show_in_footer", "is_active", "sort_order")
+    search_fields = ("title", "body")
+    prepopulated_fields = {"slug": ("title",)}
+    fieldsets = (
+        (None, {"fields": ("title", "slug", "subtitle", "is_active", "show_in_footer", "sort_order")}),
+        ("Text", {"fields": ("body",), "description": "Simple Markdown: ## Heading, - list item, **bold**, [link](/contact/)."}),
+        ("Photo & SEO", {"fields": ("image", "seo_title", "seo_description")}),
+    )
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if db_field.name == "slug":
+            field.help_text = "The page address, e.g. booking-conditions → /booking-conditions/"
+        return field
