@@ -34,7 +34,7 @@ Website ya **NGULI TREKS & SAFARI LTD**, DMC ya Kitanzania (Kiusa, Moshi, Kilima
 
 ## 🛠️ Tech stack
 - **Lugha:** Python 3.12, Django templates, CSS na JS za kawaida (hakuna build step)
-- **Backend:** Django 5.2 (app moja: `tours`)
+- **Backend:** Django 5.2 (app moja: `tours`); admin ni `django-unfold` yenye design ya NGULI
 - **Database:** Supabase Postgres (`DATABASE_URL`); SQLite local
 - **Picha:** Supabase Storage (S3 API, `django-storages`); `media/` local
 - **Hosting:** Render (`build.sh`, `gunicorn config.wsgi`), static kupitia WhiteNoise
@@ -52,7 +52,8 @@ tours/management/commands/import_content.py   # kuingiza JSON (tours, destinatio
 content/                # JSON za maudhui + content/photos/ (picha za tours, destinations, gallery)
 content-prompts/README.md   # maelekezo ya ChatGPT + muundo wa JSON
 templates/              # base.html (header, sidebar, footer), tours/ (kurasa + partials _hero_*, _cta, _summit, _wild, _map)
-static/                 # css/site.css, js/site.js, img/ (logo, hero, slides, zones, wild, map, why)
+templates/admin/        # login.html (login maalum ya NGULI), index.html (dashboard); data yake: dashboard_callback kwenye tours/admin.py
+static/                 # css/site.css, css/admin.css (sura ya admin), js/site.js, img/ (logo, hero, slides, zones, wild, map, why)
 ```
 
 ## ▶️ Jinsi ya ku-run
@@ -84,6 +85,7 @@ python manage.py test tours          # tests 9
 - Reviews ni za kweli tu; hakuna review za kubuni.
 - Menu ya kompyuta ni fupi (familia + Blog + About + Contact); sidebar inaanza chini ya 1240px.
 - Makala za blog zinaandikwa na ChatGPT/mteja; categories zinaundwa zenyewe wakati wa import.
+- Admin ni django-unfold (sidebar na menu kwenye `UNFOLD` ya settings.py) yenye rangi/fonts za NGULI, ili mteja ahariri kwa urahisi na kwa muonekano mzuri.
 
 ## 📐 Conventions
 - **Naming:** snake_case (Python), kebab-case CSS, `data-*` kwa JS
@@ -100,6 +102,7 @@ Imekamilika:
 - Blog: `/blog/`, `/blog/category/<slug>/`, `/blog/<makala>/` (share, WhatsApp, tours zinazohusiana, schema), sehemu ya blog kwenye home, makala 1 ya mfano
 - `import_content` + `content-prompts/README.md` (prompts 5 + maombi tayari: T1–T8 tours, D1–D5 destinations, F1–F2 FAQs, P1–P3 pages, B1–B4 blog)
 - Deploy: Render (ngulitour.onrender.com) + Supabase (database + bucket `nguli`), maudhui yameingizwa
+- Admin ya NGULI: login yenye picha, dashboard (takwimu, tiles za vitendo, tours/makala za karibuni), sidebar ya makundi, kuhariri kwa tabs, Pages zinahaririwa
 
 ## 🐛 Bugs zinazojulikana
 - Render free: site inalala baada ya dakika 15 bila wageni (ombi la kwanza ~30-50s).
