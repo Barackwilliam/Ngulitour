@@ -85,7 +85,7 @@ python manage.py test tours          # tests 9
 - Reviews ni za kweli tu; hakuna review za kubuni.
 - Menu ya kompyuta ni fupi (familia + Blog + About + Contact); sidebar inaanza chini ya 1240px.
 - Makala za blog zinaandikwa na ChatGPT/mteja; categories zinaundwa zenyewe wakati wa import.
-- Admin ni django-unfold (sidebar na menu kwenye `UNFOLD` ya settings.py) yenye rangi/fonts za NGULI, ili mteja ahariri kwa urahisi na kwa muonekano mzuri.
+- Admin ni django-unfold (sidebar na menu kwenye `UNFOLD` ya settings.py) yenye rangi/fonts za NGULI, ili mteja ahariri kwa urahisi na kwa muonekano mzuri. Render ni Python 3.12: unfold imefungwa kwenye 0.110.1 (0.111+ inahitaji Python 3.13).
 
 ## 📐 Conventions
 - **Naming:** snake_case (Python), kebab-case CSS, `data-*` kwa JS
