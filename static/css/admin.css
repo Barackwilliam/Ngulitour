@@ -39,3 +39,24 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(212,160,84,.35
 #nav-sidebar-inner > div:last-child [class*="bg-"] *{color:#f0d7ab!important}
 /* Switches in NGULI green */
 html:not(.dark) input[type=checkbox].peer:checked + *,html:not(.dark) .bg-green-500{background-color:#3f7a4e!important}
+
+/* ---------- Phones & tablets ---------- */
+.kw-bnav{display:none}
+@media (max-width:1023px){
+  .kw-bnav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:repeat(5,1fr);
+    align-items:end;padding:6px 6px 7px;border-radius:20px;background:linear-gradient(180deg,var(--ng-forest),var(--ng-deep));
+    border:1px solid rgba(212,160,84,.35);box-shadow:0 14px 30px -12px rgba(13,34,24,.6)}
+  .kw-bnav a,.kw-bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 2px;border:0;background:none;
+    color:rgba(223,232,225,.75);font:600 10.5px/1.1 Manrope,system-ui,sans-serif;letter-spacing:.02em;border-radius:14px;cursor:pointer}
+  .kw-bnav .material-symbols-outlined{font-size:23px}
+  .kw-bnav .on{color:var(--ng-gold)}
+  .kw-bnav .on .material-symbols-outlined{font-variation-settings:"FILL" 1}
+  .kw-bnav .fab .material-symbols-outlined{width:50px;height:50px;margin-top:-26px;display:grid;place-items:center;border-radius:50%;font-size:28px;
+    background:linear-gradient(135deg,#e0b46c,var(--ng-gold));color:#13201a;box-shadow:0 8px 18px -6px rgba(212,160,84,.75);border:3px solid var(--ng-deep)}
+  .kw-bnav .fab{color:var(--ng-gold-soft)}
+  html.kw-has-bnav #main{padding-bottom:96px}
+  /* sidebar drawer: roomier rows, easier to tap */
+  #nav-sidebar-inner li a{padding-top:10px!important;padding-bottom:10px!important}
+}
+/* photo thumbnails in lists never collapse */
+#result_list .field-preview{min-width:72px}

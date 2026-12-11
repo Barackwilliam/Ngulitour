@@ -53,7 +53,7 @@ content/                # JSON za maudhui + content/photos/ (picha za tours, des
 content-prompts/README.md   # maelekezo ya ChatGPT + muundo wa JSON
 templates/              # base.html (header, sidebar, footer), tours/ (kurasa + partials _hero_*, _cta, _summit, _wild, _map)
 templates/admin/        # login.html (login maalum ya NGULI), index.html (dashboard); data yake: dashboard_callback kwenye tours/admin.py
-static/                 # css/site.css, css/admin.css (sura ya admin), js/site.js, img/ (logo, hero, slides, zones, wild, map, why)
+static/                 # css/site.css, css/admin.css (sura ya admin), js/site.js, js/admin.js (bottom bar ya admin kwenye simu), img/ (logo, hero, slides, zones, wild, map, why)
 ```
 
 ## ▶️ Jinsi ya ku-run

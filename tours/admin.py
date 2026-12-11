@@ -15,7 +15,8 @@ admin.site.index_title = "Dashboard"
 def thumb(image, size=60):
     if not image:
         return "—"
-    return format_html('<img src="{}" style="height:{}px;width:auto;max-width:{}px;border-radius:8px;object-fit:cover">', image.url, size, size * 2)
+    return format_html('<img src="{}" alt="" class="kw-thumb" style="width:{}px;height:{}px;min-width:{}px;'
+                       'border-radius:8px;object-fit:cover;display:block">', image.url, round(size * 1.4), size, round(size * 1.4))
 
 
 class PriceTierInline(TabularInline):
