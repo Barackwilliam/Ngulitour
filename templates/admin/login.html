@@ -4,94 +4,211 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0d2218">
   <title>Log in | NGULI Admin</title>
   <link rel="icon" href="{% static 'img/favicon.png' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <style>
+    :root{--forest:#173a2a;--deep:#0d2218;--gold:#d4a054;--gold-soft:#f0d7ab;--rust:#b5601e;--paper:#fffcf6;--line:#e8dcc4;--ink:#13201a;--muted:#5f675d}
     *{box-sizing:border-box}
     html,body{margin:0;height:100%}
-    body{font-family:Manrope,system-ui,sans-serif;color:#13201a;background:#0d2218;
-      display:grid;grid-template-columns:minmax(0,1.25fr) minmax(380px,1fr);min-height:100vh}
-    .photo{position:relative;overflow:hidden;background:#173a2a url("{% static 'img/slides/kilimanjaro.jpg' %}") center/cover}
-    .photo::after{content:"";position:absolute;inset:0;
-      background:linear-gradient(180deg,rgba(13,34,24,.15) 0%,rgba(13,34,24,.25) 45%,rgba(13,34,24,.92) 100%)}
-    .photo .cap{position:absolute;left:48px;right:48px;bottom:44px;z-index:1;color:#fff}
-    .cap .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f0d7ab;font-weight:700}
-    .cap h2{font-family:Fraunces,serif;font-weight:700;font-size:44px;line-height:1.05;margin:10px 0 12px;max-width:560px}
-    .cap p{margin:0;opacity:.85;max-width:480px;line-height:1.6}
-    .peaks{display:flex;gap:26px;margin-top:22px;font-size:13px;color:#f0d7ab}
-    .peaks b{display:block;font-family:Fraunces,serif;font-size:22px;color:#fff}
-    .panel{background:#fffcf6;display:flex;flex-direction:column;justify-content:center;padding:48px 56px;position:relative}
-    .panel::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;
-      background:linear-gradient(90deg,#173a2a 0 33%,#d4a054 33% 66%,#b5601e 66%)}
-    .brand{display:flex;align-items:center;gap:14px;margin-bottom:36px}
-    .brand img{width:64px;height:64px;border-radius:50%;box-shadow:0 6px 18px rgba(13,34,24,.25)}
-    .brand strong{display:block;font-family:Fraunces,serif;font-size:22px;color:#173a2a}
-    .brand span{font-size:13px;color:#5f675d}
-    h1{font-family:Fraunces,serif;font-weight:700;font-size:34px;margin:0 0 6px;color:#13201a}
-    .sub{margin:0 0 28px;color:#5f675d}
-    label{display:block;font-weight:700;font-size:13px;margin:0 0 6px;color:#173a2a}
-    .field{margin-bottom:18px}
-    input[type=text],input[type=password]{width:100%;font:inherit;font-size:15px;padding:13px 14px;border:1.5px solid #e4d9c1;
-      border-radius:10px;background:#fff;color:#13201a;transition:border-color .15s,box-shadow .15s}
-    input:focus{outline:none;border-color:#3f7a4e;box-shadow:0 0 0 4px rgba(63,122,78,.15)}
-    button{width:100%;margin-top:8px;font:inherit;font-weight:700;font-size:15px;padding:14px;border:0;border-radius:10px;cursor:pointer;
-      color:#fff;background:linear-gradient(135deg,#173a2a,#2c5a40);box-shadow:0 8px 20px rgba(23,58,42,.28);transition:transform .15s}
-    button:hover{transform:translateY(-1px)}
-    .err{background:#fbe9e2;border:1px solid #efc2b0;color:#8a3412;padding:12px 14px;border-radius:10px;margin-bottom:18px;font-size:14px}
-    .back{margin-top:26px;font-size:14px}
-    .back a{color:#b5601e;font-weight:700;text-decoration:none}
-    .foot{position:absolute;bottom:22px;left:56px;right:56px;font-size:12px;color:#8a8f86}
+    body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--deep);
+      display:grid;grid-template-columns:minmax(0,1.3fr) minmax(420px,1fr);min-height:100vh}
+
+    /* ---------- Photo side ---------- */
+    .photo{position:relative;overflow:hidden;background:var(--forest)}
+    .photo .img{position:absolute;inset:0;background:url("{% static 'img/slides/kilimanjaro.jpg' %}") center/cover;
+      transform:scale(1.04);animation:drift 28s ease-in-out infinite alternate}
+    @keyframes drift{to{transform:scale(1.12) translate(-1.5%,-1%)}}
+    .photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(180deg,rgba(13,34,24,.55) 0%,rgba(13,34,24,0) 22%,rgba(13,34,24,0) 48%,rgba(13,34,24,.94) 100%)}
+    .photo .top{position:absolute;top:34px;left:48px;right:48px;z-index:1;display:flex;justify-content:space-between;align-items:center;
+      color:var(--gold-soft);font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+    .photo .top .live{display:flex;align-items:center;gap:8px}
+    .photo .top .live i{width:7px;height:7px;border-radius:50%;background:#6fd08c;box-shadow:0 0 0 0 rgba(111,208,140,.6);animation:pulse 2.4s infinite}
+    @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(111,208,140,0)}100%{box-shadow:0 0 0 0 rgba(111,208,140,0)}}
+    .cap{position:absolute;left:48px;right:48px;bottom:46px;z-index:1;color:#fff}
+    .kicker{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
+    .kicker::before{content:"";width:34px;height:1px;background:var(--gold)}
+    .cap h2{font-family:Fraunces,serif;font-weight:500;font-size:clamp(30px,3.2vw,46px);line-height:1.08;margin:14px 0 14px;max-width:560px;letter-spacing:-.01em}
+    .cap h2 em{font-style:italic;color:var(--gold-soft)}
+    .cap p{margin:0;color:rgba(255,255,255,.82);max-width:470px;line-height:1.65;font-size:15px}
+    .peaks{display:flex;margin-top:28px;padding-top:22px;border-top:1px solid rgba(240,215,171,.25);max-width:520px}
+    .peaks div{flex:1;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-soft);padding-right:18px}
+    .peaks div+div{padding-left:20px;border-left:1px solid rgba(240,215,171,.25)}
+    .peaks b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:26px;color:#fff;letter-spacing:0;text-transform:none;margin-bottom:2px}
+
+    /* ---------- Form side ---------- */
+    .panel{position:relative;background:var(--paper);display:flex;flex-direction:column;padding:40px 56px 30px;
+      border-left:1px solid rgba(212,160,84,.55);overflow:hidden}
+    .panel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520' fill='none' stroke='%23d4a054' stroke-opacity='.18'%3E%3Cpath d='M-20 400c80-60 160-40 230-90s120-150 220-140 120 60 120 60'/%3E%3Cpath d='M-20 430c90-55 170-35 245-85s125-140 215-128 110 55 110 55'/%3E%3Cpath d='M-20 460c100-50 180-30 260-80s130-130 210-116 100 50 100 50'/%3E%3Cpath d='M-20 490c110-45 190-25 275-75s135-120 205-104 90 45 90 45'/%3E%3C/svg%3E") right bottom/520px no-repeat}
+    .inner{position:relative;width:100%;max-width:400px;margin:auto}
+    .brand{display:flex;align-items:center;gap:14px;margin-bottom:44px}
+    .brand img{width:58px;height:58px;border-radius:50%;padding:3px;background:#fff;border:1px solid var(--gold)}
+    .brand strong{display:block;font-family:Fraunces,serif;font-size:22px;color:var(--forest);line-height:1.1}
+    .brand span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    h1{font-family:Fraunces,serif;font-weight:700;font-size:40px;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink)}
+    .sub{margin:0 0 30px;color:var(--muted);font-size:15px}
+
+    .err{display:flex;gap:10px;background:#fbede6;border:1px solid #efc2b0;color:#8a3412;padding:12px 14px;border-radius:12px;margin-bottom:20px;font-size:14px;line-height:1.5}
+    label{display:block;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px;color:var(--forest)}
+    .field{margin-bottom:20px}
+    .ctrl{position:relative}
+    .ctrl svg.ic{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#a39a86;pointer-events:none;transition:color .2s}
+    input[type=text],input[type=password]{width:100%;font:inherit;font-size:15px;padding:15px 46px 15px 46px;border:1px solid var(--line);
+      border-radius:12px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+    input::placeholder{color:#b5ad9c}
+    input:hover{border-color:#d9c9a8}
+    input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,160,84,.18)}
+    .ctrl:focus-within svg.ic{color:var(--forest)}
+    /* Chrome autofill: keep the white field instead of pale blue */
+    input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #fff inset;-webkit-text-fill-color:var(--ink);caret-color:var(--ink)}
+    input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 60px #fff inset,0 0 0 4px rgba(212,160,84,.18)}
+    .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:8px;background:none;
+      color:#8a8f86;cursor:pointer;display:grid;place-items:center}
+    .eye:hover{color:var(--forest);background:#f6efe1}
+    .eye svg{width:18px;height:18px}
+    .eye .off{display:none}.eye[aria-pressed=true] .on{display:none}.eye[aria-pressed=true] .off{display:block}
+    .caps{display:none;margin-top:8px;font-size:12px;color:var(--rust);font-weight:600}
+    .caps.show{display:block}
+
+    .go{position:relative;overflow:hidden;width:100%;margin-top:10px;font:inherit;font-weight:700;font-size:15px;letter-spacing:.02em;
+      padding:16px;border:0;border-radius:12px;cursor:pointer;color:#fff;
+      background:linear-gradient(135deg,var(--forest) 0%,#2c5a40 100%);box-shadow:0 10px 24px -10px rgba(23,58,42,.6);
+      display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .2s,box-shadow .2s}
+    .go::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+      background:linear-gradient(100deg,transparent,rgba(240,215,171,.28),transparent);transform:skewX(-20deg);transition:left .7s}
+    .go:hover{transform:translateY(-1px);box-shadow:0 14px 28px -10px rgba(23,58,42,.7)}
+    .go:hover::after{left:130%}
+    .go .arr{transition:transform .2s}.go:hover .arr{transform:translateX(4px)}
+    .go .spin{display:none;width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+    .go.busy{pointer-events:none;opacity:.92}.go.busy .spin{display:block}.go.busy .arr{display:none}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .back{display:inline-flex;align-items:center;gap:6px;margin-top:26px;font-size:14px;color:var(--rust);font-weight:700;text-decoration:none}
+    .back:hover{text-decoration:underline;text-underline-offset:3px}
+    .foot{position:relative;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:18px;
+      border-top:1px solid var(--line);font-size:12px;color:#8a8f86}
+    .foot span{display:inline-flex;align-items:center;gap:6px}
+    .foot svg{width:13px;height:13px;color:var(--forest)}
+
+    /* entrance */
+    .rise{opacity:0;transform:translateY(12px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+    .d1{animation-delay:.05s}.d2{animation-delay:.12s}.d3{animation-delay:.19s}.d4{animation-delay:.26s}.d5{animation-delay:.33s}
+    @keyframes rise{to{opacity:1;transform:none}}
+
     @media (max-width:860px){
-      body{grid-template-columns:1fr;grid-template-rows:240px auto}
-      .photo .cap{left:22px;right:22px;bottom:20px}
-      .cap h2{font-size:28px}.cap p,.peaks{display:none}
-      .panel{padding:34px 22px 70px}.foot{left:22px}
+      body{grid-template-columns:1fr;grid-template-rows:230px auto}
+      .photo .top{top:18px;left:22px;right:22px}
+      .photo .top .coords{display:none}
+      .cap{left:22px;right:22px;bottom:20px}
+      .cap h2{font-size:26px;margin-bottom:0}.cap p,.peaks{display:none}
+      .panel{padding:30px 22px 22px;border-left:0;border-top:1px solid rgba(212,160,84,.55)}
+      .brand{margin-bottom:30px}
+      h1{font-size:34px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .photo .img,.photo .top .live i{animation:none}
+      .rise{animation:none;opacity:1;transform:none}
+      .go::after{display:none}
     }
   </style>
 </head>
 <body>
   <div class="photo">
+    <div class="img" role="img" aria-label="Climbers on the trail to Kilimanjaro"></div>
+    <div class="top">
+      <span class="live"><i></i>Admin · Online</span>
+      <span class="coords">3°04′S · 37°21′E</span>
+    </div>
     <div class="cap">
-      <div class="kicker">NGULI Treks &amp; Safari · Admin</div>
+      <div class="kicker">NGULI Treks &amp; Safari</div>
+      <h2>Every trip begins <em>here.</em></h2>
       <p>Update tours, prices, destinations, stories and photos – your changes go live on the website straight away.</p>
-      <div class="peaks"><div><b>5,895 m</b>Kilimanjaro</div><div><b>4,566 m</b>Mount Meru</div><div><b>14,763 km²</b>Serengeti</div></div>
+      <div class="peaks">
+        <div><b>5,895 m</b>Kilimanjaro</div>
+        <div><b>4,566 m</b>Mount Meru</div>
+        <div><b>14,763 km²</b>Serengeti</div>
+      </div>
     </div>
   </div>
 
   <main class="panel">
-    <div class="brand">
-      <img src="{% static 'img/favicon.png' %}" alt="">
-      <div><strong>NGULI</strong><span>Treks &amp; Safari Ltd</span></div>
+    <div class="inner">
+      <div class="brand rise d1">
+        <img src="{% static 'img/favicon.png' %}" alt="">
+        <div><strong>NGULI</strong><span>Treks &amp; Safari Ltd</span></div>
+      </div>
+
+      <h1 class="rise d2">Log in</h1>
+      <p class="sub rise d2">Sign in to manage the website content.</p>
+
+      {% if form.errors or form.non_field_errors %}
+        <div class="err" role="alert">
+          {% if user.is_authenticated %}You are signed in as {{ username }}, but this account cannot open the admin.
+          {% else %}Wrong username or password. Please try again – both are case-sensitive.{% endif %}
+        </div>
+      {% endif %}
+
+      <form action="{{ app_path }}" method="post" id="login-form" class="rise d3">
+        {% csrf_token %}
+        <div class="field">
+          <label for="id_username">Username</label>
+          <div class="ctrl">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+            <input type="text" name="username" id="id_username" placeholder="Your username" autocomplete="username" autocapitalize="none" spellcheck="false" autofocus required value="{{ form.username.value|default:'' }}">
+          </div>
+        </div>
+        <div class="field">
+          <label for="id_password">Password</label>
+          <div class="ctrl">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <input type="password" name="password" id="id_password" placeholder="••••••••" autocomplete="current-password" required>
+            <button type="button" class="eye" aria-label="Show password" aria-pressed="false" data-eye>
+              <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.3 2 12 2 12s3.5 7 10 7c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+            </button>
+          </div>
+          <div class="caps" data-caps>Caps Lock is on</div>
+        </div>
+        <input type="hidden" name="next" value="{{ next|default:'/admin/' }}">
+        <button type="submit" class="go" data-go><span class="spin"></span><span data-label>Log in</span><span class="arr">→</span></button>
+      </form>
+
+      <a class="back rise d4" href="/">← Back to the website</a>
+
+      <div class="foot rise d5">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure admin area</span>
+        <span>Kiusa, Moshi · Tanzania</span>
+      </div>
     </div>
-
-    <h1>Log in</h1>
-    <p class="sub">Sign in to manage the website content.</p>
-
-    {% if form.errors or form.non_field_errors %}
-      <div class="err">
-        {% if user.is_authenticated %}You are signed in as {{ username }}, but this account cannot open the admin.
-        {% else %}Wrong username or password. Please try again (both are case-sensitive).{% endif %}
-      </div>
-    {% endif %}
-
-    <form action="{{ app_path }}" method="post" id="login-form">
-      {% csrf_token %}
-      <div class="field">
-        <label for="id_username">Username</label>
-        <input type="text" name="username" id="id_username" autocomplete="username" autocapitalize="none" autofocus required value="{{ form.username.value|default:'' }}">
-      </div>
-      <div class="field">
-        <label for="id_password">Password</label>
-        <input type="password" name="password" id="id_password" autocomplete="current-password" required>
-      </div>
-      <input type="hidden" name="next" value="{{ next|default:'/admin/' }}">
-      <button type="submit">Log in →</button>
-    </form>
-
-    <p class="back"><a href="/">← Back to the website</a></p>
-    <div class="foot">Kiusa, Moshi · Kilimanjaro, Tanzania</div>
   </main>
+
+  <script>
+    (function () {
+      var pw = document.getElementById('id_password'), eye = document.querySelector('[data-eye]'),
+          caps = document.querySelector('[data-caps]'), form = document.getElementById('login-form'),
+          go = document.querySelector('[data-go]');
+      eye.addEventListener('click', function () {
+        var show = pw.type === 'password';
+        pw.type = show ? 'text' : 'password';
+        eye.setAttribute('aria-pressed', show);
+        eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        pw.focus();
+      });
+      ['keydown', 'keyup'].forEach(function (ev) {
+        pw.addEventListener(ev, function (e) {
+          if (e.getModifierState) caps.classList.toggle('show', e.getModifierState('CapsLock'));
+        });
+      });
+      pw.addEventListener('blur', function () { caps.classList.remove('show'); });
+      form.addEventListener('submit', function () {
+        go.classList.add('busy');
+        go.querySelector('[data-label]').textContent = 'Signing in…';
+      });
+    })();
+  </script>
 </body>
 </html>
