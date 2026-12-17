@@ -12,6 +12,17 @@ def wa_link(message=""):
 
 
 @register.filter
+def hub_url(category):
+    """Address of a trip family's hub page (/kilimanjaro-climbing/), or its automatic page until the hub exists."""
+    from tours.models import Page
+    from tours.redirects import CATEGORY_HUBS
+    hub = CATEGORY_HUBS.get(category, category)
+    if Page.objects.filter(slug=hub, is_active=True).exists():
+        return f"/{hub}/"
+    return f"/{category}/"
+
+
+@register.filter
 def usd(value):
     if value in (None, ""):
         return ""
@@ -64,3 +75,8 @@ def md(text):
         para.append(line)
     flush()
     return mark_safe("\n".join(out))
+
+
+@register.filter
+def split(value, sep=","):
+    return [v.strip() for v in str(value).split(sep) if v.strip()]

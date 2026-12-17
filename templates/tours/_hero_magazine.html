@@ -5,7 +5,7 @@
   <div class="mag-head">
     <h1 class="mag-mast" style="--n: {{ short|length }}">{{ short }}</h1>
     <div class="mag-issue">
-      <span>{{ dest.swahili }}</span>
+      <span>{{ dest.get_region_display|default:dest.get_kind_display }}</span>
       <a href="{% url 'tours:destinations' %}">All destinations</a>
     </div>
   </div>

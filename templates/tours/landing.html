@@ -1,0 +1,107 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}{{ page.seo_title|default:page.title }}{% if not page.seo_title %} | NGULI TREKS{% endif %}{% endblock %}
+{% block description %}{{ page.seo_description|default:page.subtitle|default:page.intro|truncatechars:158 }}{% endblock %}
+{% block og_title %}{{ page.seo_title|default:page.title }}{% endblock %}
+{% block og_image %}{% if page.image %}{{ page.image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block head %}{% include "tours/_crumbs_schema.html" %}{% endblock %}
+{% block content %}
+{% if page.hero == "expedition" %}{% include "tours/_hero_expedition.html" %}
+{% elif page.hero == "binocular" %}{% include "tours/_hero_binocular.html" %}
+{% elif page.hero == "topo" %}{% include "tours/_hero_topo.html" %}
+{% elif page.image %}{% include "tours/_page_hero.html" with image=page.image.url title=page.title lead=page.subtitle crumb=page.label eyebrow=page.eyebrow tall=True %}
+{% else %}{% static 'img/hero.jpg' as fallback %}{% include "tours/_page_hero.html" with image=fallback title=page.title lead=page.subtitle crumb=page.label eyebrow=page.eyebrow tall=True %}{% endif %}
+
+<section class="section lp-intro">
+  <div class="container lp-intro-grid">
+    <div class="lp-text reveal">
+      {% for para in page.intro_paragraphs %}<p{% if forloop.first %} class="intro"{% endif %}>{{ para }}</p>{% endfor %}
+      {% if siblings %}
+      <nav class="lp-siblings" aria-label="More in this section">
+        {% for s in siblings %}<a href="{{ s.get_absolute_url }}">{{ s.label }}</a>{% endfor %}
+      </nav>
+      {% endif %}
+    </div>
+    <aside class="lp-aside reveal">
+      <p class="eyebrow">Plan with a local team</p>
+      <p><strong>Price on request.</strong> Every trip is quoted for your dates, group size and accommodation – with all inclusions stated clearly.</p>
+      <a class="btn btn-primary btn-block" href="#enquiry">Request a quote</a>
+      <a class="btn btn-wa btn-block" href="{% wa_link 'Hello NGULI! I am interested in: '|add:page.title %}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} Chat with Our Team</a>
+      <ul class="lp-points">
+        <li>{% include "tours/_icon.html" with name="team" %} 100% locally owned, based in Moshi</li>
+        <li>{% include "tours/_icon.html" with name="compass" %} Guides with over 15 years of experience</li>
+        <li>{% include "tours/_icon.html" with name="phone" %} 24/7 local support</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+{% if children %}
+<section class="section section-tight">
+  <div class="container">
+    <div class="section-head reveal"><div><p class="eyebrow">{{ page.label }}</p><h2>Explore {{ page.label }}</h2></div></div>
+    <div class="lp-children">
+      {% for c in children %}
+      <a class="lp-child reveal" href="{{ c.get_absolute_url }}">
+        <span class="lp-child-media">{% if c.image %}<img src="{{ c.image.url }}" alt="" loading="lazy" decoding="async">{% elif page.image %}<img src="{{ page.image.url }}" alt="" loading="lazy" decoding="async">{% endif %}</span>
+        <span class="lp-child-body">
+          {% if c.eyebrow %}<span class="eyebrow">{{ c.eyebrow }}</span>{% endif %}
+          <strong>{{ c.label }}</strong>
+          <small>{{ c.subtitle|default:c.intro|truncatechars:110 }}</small>
+          <em>Read more {% include "tours/_icon.html" with name="arrow" %}</em>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section{% if children %} band-paper{% else %} section-tight{% endif %}" id="trips">
+  <div class="container">
+    <div class="section-head reveal"><div><p class="eyebrow">Itineraries</p><h2>{% if tours %}Day-by-day itineraries{% else %}Your itinerary, planned with you{% endif %}</h2></div></div>
+    {% if tours %}
+    <div class="grid grid-3">{% for p in tours %}{% include "tours/_card.html" %}{% endfor %}</div>
+    {% else %}
+    <div class="lp-empty reveal">
+      <p>We plan this trip around your dates, group size and interests. Send us a short enquiry and we will reply with a proposed day-by-day itinerary and a clear quotation.</p>
+      <a class="btn btn-primary" href="#enquiry">Ask for an itinerary</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if page.body %}
+<section class="section section-tight">
+  <div class="container prose-page reveal">{{ page.body|md }}</div>
+</section>
+{% endif %}
+
+{% if destinations %}
+<section class="section section-tight">
+  <div class="container">
+    <div class="section-head reveal"><div><p class="eyebrow">Destinations</p><h2>Where you can go</h2></div>
+      <a class="link-arrow" href="{% url 'tours:destinations' %}">All destinations {% include "tours/_icon.html" with name="arrow" %}</a></div>
+    <div class="dest-grid">{% for d in destinations %}{% include "tours/_dest_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if faqs %}
+<section class="section band-paper">
+  <div class="container faq-wrap">
+    <div class="reveal">
+      <p class="eyebrow">Good to know</p>
+      <h2>Frequently asked questions</h2>
+      <p class="muted">Can't find your answer? Our team is happy to help.</p>
+      <a class="btn btn-outline" href="{% url 'tours:faqs' %}">All FAQs</a>
+    </div>
+    <div class="faq reveal">
+      {% for f in faqs %}<details {% if forloop.first %}open{% endif %}><summary>{{ f.question }}</summary><p>{{ f.answer }}</p></details>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include "tours/_enquiry_form.html" with kind=page.form|default:"traveller" form_title=page.cta_title|default:"Request a tailor-made quote" tour_name=page.title %}
+{% include "tours/_cta.html" %}
+{% endblock %}

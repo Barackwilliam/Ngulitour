@@ -8,7 +8,7 @@
 <section class="section{% if not forloop.first %} section-tight{% endif %}" id="{{ cat.value }}">
   <div class="container">
     <div class="section-head reveal"><div><p class="eyebrow">{{ packages|length }} tour{{ packages|length|pluralize }}</p><h2>{{ cat.label }}</h2></div>
-      <a class="link-arrow" href="{% url 'tours:category' cat.value %}">More about {{ cat.label }} {% include "tours/_icon.html" with name="arrow" %}</a></div>
+      <a class="link-arrow" href="{{ cat.value|hub_url }}">More about {{ cat.label }} {% include "tours/_icon.html" with name="arrow" %}</a></div>
     <div class="grid grid-3">{% for p in packages %}{% include "tours/_card.html" %}{% endfor %}</div>
   </div>
 </section>

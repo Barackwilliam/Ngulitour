@@ -1,0 +1,14 @@
+{% comment %}Cards for a list of Pages. Pass: pages, fallback (image URL, optional), small (bool).{% endcomment %}
+<div class="lp-children{% if small %} lp-children-sm{% endif %}">
+  {% for c in pages %}
+  <a class="lp-child reveal" href="{{ c.get_absolute_url }}">
+    <span class="lp-child-media">{% if c.image %}<img src="{{ c.image.url }}" alt="" loading="lazy" decoding="async">{% elif fallback %}<img src="{{ fallback }}" alt="" loading="lazy" decoding="async">{% endif %}</span>
+    <span class="lp-child-body">
+      {% if c.subtitle and not small %}<span class="eyebrow">{{ c.subtitle|truncatechars:48 }}</span>{% endif %}
+      <strong>{{ c.label }}</strong>
+      {% if not small %}<small>{{ c.intro|truncatechars:120 }}</small>{% endif %}
+      <em>Explore {% include "tours/_icon.html" with name="arrow" %}</em>
+    </span>
+  </a>
+  {% endfor %}
+</div>

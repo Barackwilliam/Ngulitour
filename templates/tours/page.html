@@ -1,14 +1,18 @@
-{% extends "base.html" %}{% load static tours_extras %}
-{% block title %}{{ page.seo_title|default:page.title }} | {{ SITE_NAME }}{% endblock %}
-{% block description %}{{ page.seo_description|default:page.subtitle|default:page.title }}{% endblock %}
+{% extends "base.html" %}{% load static %}
+{% block title %}{{ page.seo_title|default:page.title }}{% if not page.seo_title %} | NGULI TREKS{% endif %}{% endblock %}
+{% block description %}{{ page.seo_description|default:page.subtitle|default:page.intro|truncatechars:158 }}{% endblock %}
+{% block head %}{% include "tours/_crumbs_schema.html" %}{% endblock %}
 {% block content %}
-{% if page.image %}{% include "tours/_page_hero.html" with image=page.image.url title=page.title lead=page.subtitle %}
-{% else %}{% static 'img/hero.jpg' as hero %}{% include "tours/_page_hero.html" with image=hero title=page.title lead=page.subtitle %}{% endif %}
+{% if page.image %}{% include "tours/_page_hero.html" with image=page.image.url title=page.title lead=page.subtitle eyebrow=page.eyebrow crumb=page.label %}
+{% else %}{% static 'img/hero.jpg' as hero %}{% include "tours/_page_hero.html" with image=hero title=page.title lead=page.subtitle eyebrow=page.eyebrow crumb=page.label %}{% endif %}
 <section class="section">
   <div class="container prose-page">
+    {% for para in page.intro_paragraphs %}<p class="intro">{{ para }}</p>{% endfor %}
     {{ page.body|md }}
-    <p class="page-updated">Last updated {{ page.updated_at|date:"j F Y" }}</p>
+    {% if siblings %}<nav class="lp-siblings" aria-label="More in this section">{% for s in siblings %}<a href="{{ s.get_absolute_url }}">{{ s.label }}</a>{% endfor %}</nav>{% endif %}
+    {% if page.layout == "text" and not page.form and page.show_in_footer %}<p class="page-updated">Last updated {{ page.updated_at|date:"j F Y" }}</p>{% endif %}
   </div>
 </section>
+{% if page.form %}{% include "tours/_enquiry_form.html" with kind=page.form form_title=page.cta_title|default:"Tell us what you need" tour_name=page.title %}{% endif %}
 {% include "tours/_cta.html" %}
 {% endblock %}

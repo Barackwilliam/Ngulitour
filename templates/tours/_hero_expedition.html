@@ -15,13 +15,13 @@
       </div>
     </div>
     <div class="exp-copy">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'tours:home' %}">Home</a> <span>/</span> Kilimanjaro</nav>
-      <span class="exp-kicker">Expedition Kilimanjaro</span>
-      <h1>Mission:<br>Uhuru Peak</h1>
-      <p>{{ info.intro }}</p>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'tours:home' %}">Home</a> <span>/</span> {% if page %}{% for label, url in crumbs %}<a href="{{ url }}">{{ label }}</a> <span>/</span> {% endfor %}{{ page.label }}{% else %}Kilimanjaro{% endif %}</nav>
+      <span class="exp-kicker">{% if page %}{{ page.eyebrow|default:"Expedition Kilimanjaro" }}{% else %}Expedition Kilimanjaro{% endif %}</span>
+      <h1{% if page %} class="h1-long"{% endif %}>{% if page %}{{ page.title }}{% else %}Mission:<br>Uhuru Peak{% endif %}</h1>
+      <p>{% if page %}{{ page.subtitle }}{% else %}{{ info.intro }}{% endif %}</p>
       <div class="xh-actions">
-        <a class="btn btn-gold btn-lg" href="#trips">See the routes {% include "tours/_icon.html" with name="arrow" %}</a>
-        <a class="btn btn-ghost btn-lg" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} Ask a guide</a>
+        <a class="btn btn-gold btn-lg" href="#trips">Compare the routes {% include "tours/_icon.html" with name="arrow" %}</a>
+        <a class="btn btn-ghost btn-lg" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} Chat with Our Team</a>
       </div>
     </div>
   </div>

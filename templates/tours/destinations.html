@@ -14,7 +14,7 @@
       <a class="dest reveal" href="{{ d.get_absolute_url }}">
         {% if d.image %}<img src="{{ d.image.url }}" alt="" loading="lazy" decoding="async">{% endif %}
         <div class="dest-body">
-          <span class="hand">{{ d.swahili }}</span>
+          {% if d.region %}<span class="dest-region">{{ d.get_region_display }}</span>{% endif %}
           <h3>{{ d.name }}</h3>
           <p>{{ d.tagline }}</p>
         </div>

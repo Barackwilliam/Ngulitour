@@ -43,15 +43,16 @@ Website ya **NGULI TREKS & SAFARI LTD**, DMC ya Kitanzania (Kiusa, Moshi, Kilima
 ## 📁 Muundo wa project
 ```
 config/settings.py      # env vars, brand (SITE_NAME, BRAND_MAIN, mawasiliano), storage, cache, email
-tours/models.py         # Category (familia 7 za safari = URL), Package, PriceTier, ItineraryDay, Inclusion, Destination, FAQ, GalleryPhoto, Page, BlogCategory, BlogPost
-tours/views.py          # kurasa; /<slug>/ = category au Page; DECK_SLUGS = kadi za hero ya home; WHY_US
+tours/models.py         # Category (familia 8), Package (+ pages M2M), Destination (+ region), FAQ, Page (slug ya ngazi: hub/child), Enquiry, Review, Blog
+tours/views.py          # home, page_router (catch-all: Page → category → redirect → 404), render_page (landing/text), enquiry, faqs
+tours/redirects.py      # PATH_REDIRECTS (URL za zamani → 301), CATEGORY_HUBS (familia → ukurasa hub), PAGE_ALIASES
 tours/showcase.py       # data ya home: ramani inayoongea, summit story (ZONES), WILDLIFE
-tours/context_processors.py   # menu (NAV_NOTES/NAV_SHORT/NAV_THUMBS), mawasiliano, footer_pages
-tours/templatetags/tours_extras.py   # usd, wa_link, md (Markdown salama ya kurasa)
+tours/context_processors.py   # MENU (mega-menu kutoka Pages za DB), mawasiliano, SHOW_PRICES, GA4
+tours/templatetags/tours_extras.py   # builtins: usd, wa_link, md, hub_url, split
 tours/management/commands/import_content.py   # kuingiza JSON (tours, destinations, faqs, pages, gallery, blog)
 content/                # JSON za maudhui + content/photos/ (picha za tours, destinations, gallery)
 content-prompts/README.md   # maelekezo ya ChatGPT + muundo wa JSON
-templates/              # base.html (header, sidebar, footer), tours/ (kurasa + partials _hero_*, _cta, _summit, _wild, _map)
+templates/              # base.html (mega-menu, drawer accordion, footer, cookie bar), tours/landing.html (hub/child pages), page.html (maandishi), _enquiry_form.html (traveller/B2B), _lang.html
 templates/admin/        # login.html (login maalum ya NGULI), index.html (dashboard); data yake: dashboard_callback kwenye tours/admin.py
 static/                 # css/site.css, css/admin.css (sura ya admin), js/site.js, js/admin.js (bottom bar ya admin kwenye simu), img/ (logo, hero, slides, zones, wild, map, why)
 ```
@@ -64,7 +65,7 @@ python manage.py migrate
 python manage.py import_content      # au: import_content content/<faili>.json [--refresh-images]
 python manage.py createsuperuser
 python manage.py runserver
-python manage.py test tours          # tests 9
+python manage.py test tours          # tests 13
 ```
 
 ## 🔑 Environment variables
@@ -74,46 +75,50 @@ python manage.py test tours          # tests 9
 - `SITE_NAME`, `BRAND_MAIN`, `BRAND_SUB`, `SITE_TAGLINE`, `LOCATION`
 - `WHATSAPP_NUMBER`, `CONTACT_PHONE`, `OFFICE_PHONE`, `CONTACT_EMAIL`, `INSTAGRAM_URL`, `FACEBOOK_URL`, `TRIPADVISOR_URL` (social zikiwa tupu hazionekani)
 - `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`, `DEFAULT_FROM_EMAIL`, `ENQUIRY_EMAIL` (hiari)
+- `OFFICE_PHONE_2`, `SHOW_PRICES` (default False = "Price on request"), `SITE_URL` (canonical/sitemap), `GA4_ID`, `GOOGLE_SITE_VERIFICATION`
 - `CACHE_DIR` (hiari)
 
 ## 🧭 Maamuzi muhimu
 - Design ni ile ile ya Kili Wild (hero ya kadi za kuteleza, summit story, ramani, hero za kila ukurasa), kwa sababu mteja aliipenda.
-- Hakuna picha wala data maalum za Kili Wild; maelezo ya njia/hifadhi tuliyoyatunga sisi yamehamishwa, bei ni za mfano (mteja atabadilisha).
+- Hakuna picha wala data maalum za Kili Wild.
+- Maandishi ya mteja (documents mbili: content + blueprint) ndiyo chanzo; URL zinafuata blueprint, za zamani zinapelekwa kwa 301 (`redirects.py`).
+- Bei hazionyeshwi (`SHOW_PRICES=False`): kila safari ni "Price on request"; data ya bei imebaki kwenye DB.
+- Hakuna Kiswahili kwenye site ya umma (mteja aliomba); language switcher ya Google Translate inapakiwa tu mgeni akichagua lugha.
+- Booking Conditions: 30% deposit, salio wiki 3 kabla au cash USD ukifika (utangulizi wa doc); kifungu 4 kinapingana, mteja athibitishe.
 - Maudhui yanaingizwa kwa JSON (`import_content`) yaliyoandikwa na ChatGPT, ili kuokoa token za Claude.
-- Familia za safari ni `Category` na thamani yake ni URL (`/kilimanjaro/`, `/tanzania-safaris/` …); kurasa nyingine ni `Page` kwenye `/<slug>/`.
-- Hatufuati document ya mteja neno kwa neno (mf. homepage ya sehemu 21, mega-menu kubwa): tunachagua kinachopendeza na kufanya kazi.
+- Kurasa zote za maudhui ni `Page` (slug ya ngazi, mf. `kilimanjaro-climbing/machame-route`) kwenye catch-all `<path:path>/`; `layout` landing = hub/child yenye tours, destinations, FAQ, fomu; text = legal/maandishi. Familia (`Category`) ina-redirect kwenye hub yake.
+- Tours zinaonekana kwenye ukurasa kupitia `Package.pages` au familia ya hub.
+- Fomu (traveller/B2B) zinahifadhiwa kama `Enquiry` (admin → Enquiries) na kutumwa email ikiwa SMTP ipo; `csrf_exempt` + honeypot kwa sababu kurasa zina cache.
+- GA4 inapakiwa tu baada ya mgeni kukubali cookies.
 - Reviews ni za kweli tu; hakuna review za kubuni.
-- Menu ya kompyuta ni fupi (familia + Blog + About + Contact); sidebar inaanza chini ya 1240px.
+- Mega-menu (sehemu 8) inajengwa kutoka Pages zilizopo; ukurasa usiokuwepo haujitokezi. Sidebar (accordion) inaanza chini ya 1240px.
 - Makala za blog zinaandikwa na ChatGPT/mteja; categories zinaundwa zenyewe wakati wa import.
 - Admin ni django-unfold (sidebar na menu kwenye `UNFOLD` ya settings.py) yenye rangi/fonts za NGULI, ili mteja ahariri kwa urahisi na kwa muonekano mzuri. Render ni Python 3.12: unfold imefungwa kwenye 0.110.1 (0.111+ inahitaji Python 3.13).
 
 ## 📐 Conventions
 - **Naming:** snake_case (Python), kebab-case CSS, `data-*` kwa JS
-- **Lugha ya UI:** Kiingereza, lafudhi za Kiswahili (Karibu, Twende, majina ya wanyama)
-- **Git workflow:** kazi kwenye `main` ya repo hii (Render inadeploy kutoka `main`); tests zipite kabla ya commit
+- **Lugha ya UI:** Kiingereza tu (hakuna Kiswahili kwenye site ya umma)
+- **Git workflow:** Render inadeploy kutoka `main`; kazi kubwa kwenye branch (sasa `nguli-v2`) hadi mwenye project aidhinishe; tests zipite kabla ya commit
 - **Epuka:** kugusa repo ya `kiliwild`; picha au maandishi ya Kili Wild; siri kwenye code; herufi za outline zisizosomeka; blur nzito juu ya picha
 
 ## ✅ Hali ilivyo sasa
-Imekamilika:
-- Branding ya NGULI (logo, jina, mawasiliano, footer, schema.org); code ya Kili Wild imenakiliwa bila picha zake
-- Familia 7 za safari, kurasa za category, tour, destination, gallery, about, contact, `/tours/`, kurasa za `Page`
-- Maudhui ya mwanzo: tours 15 (Kilimanjaro 6, Meru 2, safari 3, combo 1, Zanzibar 1, day trip 1, culture 1), destinations 8, FAQ 19, ukurasa 1 (packing list)
-- Picha 79 za NGULI: zimewekwa kwenye hero, kadi, kanda za mlima, wanyama, ramani na gallery
-- Blog: `/blog/`, `/blog/category/<slug>/`, `/blog/<makala>/` (share, WhatsApp, tours zinazohusiana, schema), sehemu ya blog kwenye home, makala 1 ya mfano
-- `import_content` + `content-prompts/README.md` (prompts 5 + maombi tayari: T1–T8 tours, D1–D5 destinations, F1–F2 FAQs, P1–P3 pages, B1–B4 blog)
-- Deploy: Render (ngulitour.onrender.com) + Supabase (database + bucket `nguli`), maudhui yameingizwa
-- Admin ya NGULI: login yenye picha, dashboard (takwimu, tiles za vitendo, tours/makala za karibuni), sidebar ya makundi, kuhariri kwa tabs, Pages zinahaririwa
+Imekamilika (v2 kwenye branch `nguli-v2`, bado haijaingia `main`):
+- Maandishi ya mteja kila mahali: home mpya (H1, quick enquiry, sehemu 17), about (founders), contact, FAQ 29, kurasa 4 za legal, makala 6
+- Pages 70 (hubs 11 + children: routes 6 za Kili, safaris 10, hikes, Zanzibar, day trips, culture, DMC 8, conservation, beyond tourism), destinations 23 (north/south/west/coast)
+- Mega-menu, drawer accordion, footer mpya, language switcher, cookie bar + GA4, canonical/schema/sitemap ya Pages, redirects 301
+- Fomu za traveller na B2B → Enquiry (admin) + email; ukurasa wa thank-you
+- Deploy ya v1: Render (ngulitour.onrender.com) + Supabase
 
 ## 🐛 Bugs zinazojulikana
 - Render free: site inalala baada ya dakika 15 bila wageni (ombi la kwanza ~30-50s).
 - Hakuna picha za Mount Meru wala Lake Manyara halisi (Meru inatumia picha ya muda).
-- Bei ni za mfano.
+- Kurasa nyingi za routes/safaris bado hazina tours zake (zinasubiri JSON za V1–V7).
+- Mteja hajatoa: email/website/anwani ya posta (tunatumia info@ngulitours.com), reviews halisi, maudhui ya Beyond Tourism.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. Kuingiza maudhui ya ChatGPT kwa mpangilio wa maombi tayari (T1…B4) kutoka CMD: `py manage.py import_content content\<faili>.json`
-2. Domain www.ngulitours.com (Render Custom Domains + DNS)
-3. Maudhui kwa JSON (ChatGPT): routes nyingine za Kilimanjaro (Umbwe, Shira, Northern Circuit), Meru 5, safaris, Zanzibar, day trips, destinations zilizobaki, Booking Conditions / Terms / Privacy, makala za blog
-4. Mteja: bei halisi, picha za Meru, social links, reviews halisi, SMTP ya email
-5. Baadaye (zimeahirishwa): kurasa za DMC/B2B, tailor-made, accommodation, transport, mega-menu, filters, search, fomu ya quote
+1. Mwenye project aidhinishe `nguli-v2` → merge `main`; kisha CMD: `py manage.py migrate` na `py manage.py import_content`
+2. Tours za V1–V7 kwa ChatGPT (`content-prompts/README.md`), kisha `import_content content\tours-v1.json` …
+3. Mteja: athibitishe deposit (kifungu 4), email/anwani, reviews halisi, picha za Meru, SMTP
+4. Domain www.ngulitours.com + `SITE_URL`, Search Console (`GOOGLE_SITE_VERIFICATION`), `GA4_ID`
 
-Ilisasishwa mwisho: 2026-12-10
+Ilisasishwa mwisho: 2026-12-17

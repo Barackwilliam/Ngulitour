@@ -3,12 +3,12 @@
   <div class="container arch-grid">
     <div class="arch-copy">
       <nav class="crumbs crumbs-dark" aria-label="Breadcrumb"><a href="{% url 'tours:home' %}">Home</a> <span>/</span> About</nav>
-      <p class="eyebrow">About us</p>
-      <h1>Your local <em>Tanzania DMC</em></h1>
-      <p class="lead">100% Tanzanian owned and based in Moshi, Kilimanjaro – from Kilimanjaro to the Serengeti, Zanzibar and beyond.</p>
+      <p class="eyebrow">About NGULI</p>
+      <h1>Tanzania is our home. <em>Let us show you.</em></h1>
+      <p class="lead">{{ SITE_TAGLINE }} A locally owned tour operator and Destination Management Company in Moshi, Kilimanjaro.</p>
       <div class="xh-actions">
         <a class="btn btn-primary btn-lg" href="#story">Our story {% include "tours/_icon.html" with name="arrow" %}</a>
-        <a class="btn btn-outline btn-lg" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} Talk to us</a>
+        <a class="btn btn-outline btn-lg" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} Chat with Our Team</a>
       </div>
     </div>
     <div class="arch-visual">

@@ -6,12 +6,13 @@
 <section class="deck-hero" data-hero aria-label="Where to first?">
   <div class="container dh-grid">
     <div class="dh-copy" data-hero-content>
-      <span class="hand">Twende wapi kwanza?</span>
-      <h1>Where to <em>first?</em></h1>
-      <p class="lead">Swipe through our most loved trips. Like one? Tap the green button and book it on WhatsApp with a local team from Moshi, Kilimanjaro.</p>
+      <span class="hand">{{ SITE_TAGLINE }}</span>
+      <h1>Discover Tanzania with <em>Local Experts</em></h1>
+      <p class="lead">From the summit of Mount Kilimanjaro to the endless plains of the Serengeti and the beaches of Zanzibar, experience Tanzania with a team that calls this country home.</p>
       <div class="dh-actions">
-        <a class="btn btn-dark btn-lg" href="{% url 'tours:category' 'kilimanjaro' %}">Climb Kilimanjaro {% include "tours/_icon.html" with name="arrow" %}</a>
-        <a class="btn btn-outline btn-lg" href="{% url 'tours:category' 'tanzania-safaris' %}">Safaris</a>
+        <a class="btn btn-dark btn-lg" href="#explore">Explore Tanzania {% include "tours/_icon.html" with name="arrow" %}</a>
+        <a class="btn btn-primary btn-lg" href="/plan-your-trip/">Plan Your Trip</a>
+        <a class="btn btn-outline btn-lg" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} Chat with Our Team</a>
       </div>
     </div>
 
@@ -19,11 +20,11 @@
       <div class="deck" data-deck tabindex="0" aria-label="Trips – swipe or use the buttons below">
         {% for p in deck %}
         <article class="sw-card" data-card data-url="{{ p.get_absolute_url }}"
-                 data-wa="https://wa.me/{{ WHATSAPP_NUMBER }}?text={{ 'Hello NGULI Treks & Safari! I would like to book: '|urlencode }}{{ p.title|urlencode }}">
+                 data-wa="https://wa.me/{{ WHATSAPP_NUMBER }}?text={{ 'Hello NGULI Treks & Safari! I would like a quote for: '|urlencode }}{{ p.title|urlencode }}">
           <img src="{{ p.image.url }}" alt="" {% if forloop.counter > 3 %}loading="lazy"{% elif forloop.first %}fetchpriority="high"{% endif %} decoding="async" draggable="false">
-          <span class="sw-stamp sw-yes" aria-hidden="true">Twende!</span>
-          <span class="sw-stamp sw-no" aria-hidden="true">Baadaye</span>
-          <span class="sw-price">{% if p.price_from %}from {{ p.price_from|usd }}{% else %}Ask us{% endif %}</span>
+          <span class="sw-stamp sw-yes" aria-hidden="true">Enquire</span>
+          <span class="sw-stamp sw-no" aria-hidden="true">Next</span>
+          <span class="sw-price">{% if SHOW_PRICES and p.price_from %}from {{ p.price_from|usd }}{% else %}Price on request{% endif %}</span>
           <div class="sw-info">
             <small>{{ p.category_label }} · {{ p.duration_days }} days</small>
             <h2><a href="{{ p.get_absolute_url }}" draggable="false">{{ p.title }}</a></h2>
@@ -34,125 +35,75 @@
       </div>
       <div class="sw-buttons">
         <button type="button" class="sw-btn sw-btn-no" data-deck-no aria-label="Next trip">{% include "tours/_icon.html" with name="x" %}</button>
-        <button type="button" class="sw-btn sw-btn-yes" data-deck-yes aria-label="Book this trip on WhatsApp">{% include "tours/_icon.html" with name="whatsapp" %}</button>
+        <button type="button" class="sw-btn sw-btn-yes" data-deck-yes aria-label="Ask about this trip on WhatsApp">{% include "tours/_icon.html" with name="whatsapp" %}</button>
         <button type="button" class="sw-btn sw-btn-info" data-deck-info aria-label="See trip details">{% include "tours/_icon.html" with name="info" %}</button>
       </div>
-      <p class="sw-hint">← telezesha · swipe →</p>
+      <p class="sw-hint">← swipe →</p>
     </div>
   </div>
+</section>
+
+<section class="quick-band" aria-label="Quick enquiry">
+  <form class="container quick-form" method="get" action="/plan-your-trip/#enquiry">
+    <label class="qf"><span>Destination</span>
+      <select name="interest">
+        <option value="">Anywhere in Tanzania</option>
+        <option>Kilimanjaro</option><option>Safari</option><option>Mount Meru &amp; hikes</option>
+        <option>Zanzibar &amp; beach</option><option>Day trips</option><option>Culture &amp; community</option>
+      </select></label>
+    <label class="qf"><span>Travel dates</span><input type="text" name="dates" placeholder="e.g. August 2027"></label>
+    <label class="qf qf-sm"><span>Travellers</span><input type="number" name="adults" min="1" max="200" value="2"></label>
+    <button class="btn btn-primary" type="submit">Plan my trip {% include "tours/_icon.html" with name="arrow" %}</button>
+  </form>
 </section>
 
 <div class="stats-band">
   <dl class="container stats">
     <div><dt><span data-count="5895">5,895</span>m</dt><dd>Uhuru Peak, the Roof of Africa</dd></div>
-    <div><dt><span data-count="4">4</span> routes</dt><dd>to the top of Kilimanjaro</dd></div>
-    <div><dt><span data-count="4">4</span> parks</dt><dd>Serengeti, Ngorongoro, Tarangire, Manyara</dd></div>
-    <div><dt><span data-count="1">1</span> tree</dt><dd>planted for every climber</dd></div>
+    <div><dt><span data-count="6">6</span> routes</dt><dd>to the summit of Kilimanjaro</dd></div>
+    <div><dt><span data-count="15">15</span>+ years</dt><dd>of guiding experience</dd></div>
+    <div><dt>24/7</dt><dd>local support in Tanzania</dd></div>
   </dl>
 </div>
 
-{% if kili %}
-<section class="section" id="routes">
+{% include "tours/_why.html" %}
+
+<section class="section" id="explore">
   <div class="container">
     <div class="section-head reveal">
       <div>
-        <p class="eyebrow">Kilimanjaro</p>
-        <h2>Choose your route to Uhuru Peak</h2>
-        <p class="muted">Every climb includes park fees, a licensed guide, cook and porters, emergency oxygen and airport pickup. No technical climbing – just one step after another, pole pole.</p>
+        <p class="eyebrow">Kilimanjaro climbing</p>
+        <h2>Six routes to Uhuru Peak</h2>
+        <p class="muted">Choose from Machame, Lemosho, Marangu, Rongai, the Northern Circuit and Umbwe. Compare duration, scenery, acclimatisation profiles and accommodation before choosing your climb – as a private climb or by joining a group.</p>
       </div>
-      <a class="link-arrow" href="{% url 'tours:category' 'kilimanjaro' %}">All Kilimanjaro climbs {% include "tours/_icon.html" with name="arrow" %}</a>
+      {% if kili_hub %}<a class="link-arrow" href="{{ kili_hub.get_absolute_url }}">Kilimanjaro climbing {% include "tours/_icon.html" with name="arrow" %}</a>{% endif %}
     </div>
-    <div class="grid grid-4">
-      {% for p in kili %}{% include "tours/_card.html" %}{% endfor %}
-    </div>
+    {% include "tours/_page_cards.html" with pages=kili_routes %}
+    {% if kili_more %}<nav class="lp-siblings home-more">{% for c in kili_more %}<a href="{{ c.get_absolute_url }}">{{ c.label }}</a>{% endfor %}</nav>{% endif %}
   </div>
 </section>
-{% endif %}
 
 {% include "tours/_summit.html" %}
 
-{% include "tours/_why.html" %}
-
-{% include "tours/_marquee.html" %}
-
-{% include "tours/_letters.html" %}
-
-{% if safaris %}
-<section class="section">
-  <div class="container">
-    <div class="section-head reveal">
-      <div>
-        <p class="eyebrow">Safari</p>
-        <h2>Serengeti, Ngorongoro & beyond</h2>
-        <p class="muted">4x4 pop-up roof jeeps, lodges or tented camps, all meals and every park fee – from a quick 3-day escape to the full 5-day experience.</p>
-      </div>
-      <a class="link-arrow" href="{% url 'tours:category' 'tanzania-safaris' %}">All safaris {% include "tours/_icon.html" with name="arrow" %}</a>
-    </div>
-    <div class="grid grid-3">
-      {% for p in safaris %}{% include "tours/_card.html" %}{% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-{% if zanzibar %}
 <section class="section band-paper">
   <div class="container">
     <div class="section-head reveal">
-      <div><p class="eyebrow">Zanzibar</p><h2>From the savannah to the Indian Ocean</h2>
-        <p class="muted">Beach holidays, Stone Town and island extensions after your safari or climb.</p></div>
-      <a class="link-arrow" href="{% url 'tours:category' 'zanzibar' %}">All Zanzibar trips {% include "tours/_icon.html" with name="arrow" %}</a>
+      <div>
+        <p class="eyebrow">Tanzania safaris</p>
+        <h2>Northern, southern and western circuits</h2>
+        <p class="muted">Discover Serengeti, Ngorongoro, Tarangire, Lake Manyara and destinations farther south and west. Ask about private safaris, available joining departures, lodge safaris and camping adventures.</p>
+      </div>
+      {% if safari_hub %}<a class="link-arrow" href="{{ safari_hub.get_absolute_url }}">Tanzania safaris {% include "tours/_icon.html" with name="arrow" %}</a>{% endif %}
     </div>
-    <div class="grid grid-3">{% for p in zanzibar %}{% include "tours/_card.html" %}{% endfor %}</div>
+    {% include "tours/_page_cards.html" with pages=safari_pages|slice:":3" %}
+    {% if safari_pages|length > 3 %}<nav class="lp-siblings home-more">{% for c in safari_pages|slice:"3:" %}<a href="{{ c.get_absolute_url }}">{{ c.label }}</a>{% endfor %}</nav>{% endif %}
+    {% if safaris %}<div class="grid grid-3 home-tours">{% for p in safaris %}{% include "tours/_card.html" %}{% endfor %}</div>{% endif %}
   </div>
 </section>
-{% endif %}
-
-{% if experiences %}
-<section class="section">
-  <div class="container">
-    <div class="section-head reveal">
-      <div><p class="eyebrow">Day trips &amp; culture</p><h2>Short adventures, real connections</h2>
-        <p class="muted">Waterfalls, coffee farms and village visits around Moshi and Arusha.</p></div>
-      <a class="link-arrow" href="{% url 'tours:category' 'day-trips' %}">All day trips {% include "tours/_icon.html" with name="arrow" %}</a>
-    </div>
-    <div class="grid grid-3">{% for p in experiences %}{% include "tours/_card.html" %}{% endfor %}</div>
-  </div>
-</section>
-{% endif %}
 
 {% include "tours/_wild.html" %}
 
 {% include "tours/_map.html" %}
-
-{% if meru or combo %}
-<section class="section section-tight">
-  <div class="container grid grid-2">
-    {% for p in meru %}
-    <a class="feature reveal" href="{{ p.get_absolute_url }}">
-      <img src="{% if p.image %}{{ p.image.url }}{% else %}{% static 'img/hero.jpg' %}{% endif %}" alt="" loading="lazy" decoding="async">
-      <div class="feature-body">
-        <p class="eyebrow eyebrow-light">Mount Meru · 4,566m</p>
-        <h3>Tanzania's second-highest peak</h3>
-        <p>Wildlife on the trail, huts every night and far fewer people. The perfect warm-up for Kilimanjaro.</p>
-        <span class="feature-price">3 or 4 days · from {{ p.price_from|usd }} {% include "tours/_icon.html" with name="arrow" %}</span>
-      </div>
-    </a>
-    {% endfor %}
-    {% for p in combo %}
-    <a class="feature feature-rust reveal" href="{{ p.get_absolute_url }}">
-      <img src="{% if p.image %}{{ p.image.url }}{% else %}{% static 'img/hero.jpg' %}{% endif %}" alt="" loading="lazy" decoding="async">
-      <div class="feature-body">
-        <p class="eyebrow eyebrow-light">Combo offer · {{ p.badge }}</p>
-        <h3>{{ p.title }}</h3>
-        <p>{{ p.subtitle }}. Acclimatize on Meru, then summit Kilimanjaro stronger.</p>
-        <span class="feature-price">{{ p.duration_days }} days · {{ p.price_from|usd }} per person {% include "tours/_icon.html" with name="arrow" %}</span>
-      </div>
-    </a>
-    {% endfor %}
-  </div>
-</section>
-{% endif %}
 
 {% if destinations %}
 <section class="section band-paper">
@@ -160,21 +111,107 @@
     <div class="section-head reveal">
       <div>
         <p class="eyebrow">Destinations</p>
-        <h2>The great parks of northern Tanzania</h2>
-        <p class="muted">Four parks, four completely different worlds – all within a few hours of Arusha.</p>
+        <h2>From the Serengeti to Lake Tanganyika</h2>
+        <p class="muted">The famous parks of the north, the wild south and the remote west – each a completely different world.</p>
       </div>
       <a class="link-arrow" href="{% url 'tours:destinations' %}">All destinations {% include "tours/_icon.html" with name="arrow" %}</a>
     </div>
     <div class="dest-grid">
       {% for d in destinations %}
-      <a class="dest reveal" href="{{ d.get_absolute_url }}">
-        {% if d.image %}<img src="{{ d.image.url }}" alt="" loading="lazy" decoding="async">{% endif %}
-        <div class="dest-body">
-          <span class="hand">{{ d.swahili }}</span>
-          <h3>{{ d.name }}</h3>
-          <p>{{ d.tagline }}</p>
-        </div>
-      </a>
+      {% include "tours/_dest_card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if mountain_pages %}
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">Mount Meru &amp; other adventures</p><h2>Tanzania's other mountains</h2>
+        <p class="muted">Explore Mount Meru, Oldonyo Lengai and the landscapes of the Pare and Usambara Mountains.</p></div>
+      {% if hikes_hub %}<a class="link-arrow" href="{{ hikes_hub.get_absolute_url }}">Mountain hikes {% include "tours/_icon.html" with name="arrow" %}</a>{% endif %}
+    </div>
+    {% include "tours/_page_cards.html" with pages=mountain_pages small=True %}
+  </div>
+</section>
+{% endif %}
+
+{% if zanzibar_pages %}
+<section class="section band-paper">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">Zanzibar &amp; combined holidays</p><h2>From the savannah to the Indian Ocean</h2>
+        <p class="muted">Add Stone Town, spice experiences, beaches and island activities to your safari or mountain adventure – Safari + Zanzibar, Kilimanjaro + Safari, or a complete Tanzania journey.</p></div>
+      {% if zanzibar_hub %}<a class="link-arrow" href="{{ zanzibar_hub.get_absolute_url }}">Zanzibar holidays {% include "tours/_icon.html" with name="arrow" %}</a>{% endif %}
+    </div>
+    {% include "tours/_page_cards.html" with pages=zanzibar_pages small=True %}
+  </div>
+</section>
+{% endif %}
+
+{% if day_pages %}
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">Day trips &amp; culture</p><h2>Northern Tanzania beyond the main routes</h2>
+        <p class="muted">Materuni Waterfalls, Marangu Village, coffee traditions, Chemka Hot Springs, Lake Chala, Lake Jipe and respectful community experiences.</p></div>
+      {% if day_hub %}<a class="link-arrow" href="{{ day_hub.get_absolute_url }}">Day trips {% include "tours/_icon.html" with name="arrow" %}</a>{% endif %}
+    </div>
+    {% include "tours/_page_cards.html" with pages=day_pages|slice:":4" small=True %}
+    {% if day_pages|length > 4 %}<nav class="lp-siblings home-more">{% for c in day_pages|slice:"4:" %}<a href="{{ c.get_absolute_url }}">{{ c.label }}</a>{% endfor %}{% if culture_hub %}<a href="{{ culture_hub.get_absolute_url }}">All cultural tours</a>{% endif %}</nav>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if dmc %}
+<section class="section dmc-band">
+  <div class="container dmc-grid">
+    <div class="reveal">
+      <p class="eyebrow eyebrow-light">DMC &amp; travel trade</p>
+      <h2>A local DMC for travellers and travel partners</h2>
+      <p>NGULI TREKS &amp; SAFARI also coordinates destination services for international travel companies and groups. Depending on the programme, services may include itinerary planning, ground handling, guides, safari vehicles, accommodation coordination, airport transfers, domestic travel arrangements and local experience planning.</p>
+      <div class="xh-actions">
+        <a class="btn btn-gold" href="/travel-agency-partners/#enquiry">Request B2B rates</a>
+        <a class="btn btn-ghost" href="{{ dmc.get_absolute_url }}">DMC services</a>
+      </div>
+    </div>
+    <ul class="dmc-list reveal">
+      {% for c in dmc_pages %}<li><a href="{{ c.get_absolute_url }}">{% include "tours/_icon.html" with name="check" %} {{ c.label }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% if conservation %}
+<section class="section">
+  <div class="container about-split">
+    <div class="about-photos reveal">
+      {% if conservation.image %}<img src="{{ conservation.image.url }}" alt="Community project near Moshi" loading="lazy" decoding="async">{% endif %}
+      <img src="{% static 'img/why/tree.jpg' %}" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Conservation &amp; community</p>
+      <h2>{{ conservation.title }}</h2>
+      {% for para in conservation.intro_paragraphs %}<p>{{ para }}</p>{% endfor %}
+      {% if conservation_pages %}<nav class="lp-siblings">{% for c in conservation_pages %}<a href="{{ c.get_absolute_url }}">{{ c.label }}</a>{% endfor %}</nav>{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if reviews %}
+<section class="section band-paper">
+  <div class="container">
+    <div class="section-head section-head-center reveal"><p class="eyebrow">Guest reviews</p><h2>What our guests say</h2></div>
+    <div class="reviews">
+      {% for r in reviews %}
+      <figure class="review reveal">
+        <div class="review-stars" aria-label="{{ r.rating }} out of 5">{% for i in "12345" %}<span{% if forloop.counter > r.rating %} class="off"{% endif %}>★</span>{% endfor %}</div>
+        <blockquote>{{ r.text }}</blockquote>
+        <figcaption><strong>{{ r.name }}</strong>{% if r.trip %}<span>{{ r.trip }}</span>{% endif %}{% if r.source %}<small>{% if r.source_url %}<a href="{{ r.source_url }}" target="_blank" rel="noopener">{{ r.source }}</a>{% else %}{{ r.source }}{% endif %}</small>{% endif %}</figcaption>
+      </figure>
       {% endfor %}
     </div>
   </div>
@@ -186,13 +223,13 @@
     <div class="about-photos reveal">
       <img src="{% static 'img/summit-team.jpg' %}" alt="Our climbers celebrating at Uhuru Peak" loading="lazy" decoding="async">
       <img src="{% static 'img/team-gate.jpg' %}" alt="Travellers with their NGULI guide" loading="lazy" decoding="async">
-      <span class="stamp">Pole pole, step by step<small>Our guides' motto on every climb</small></span>
+      <span class="stamp">Over 15 years<small>of guiding in Tanzania</small></span>
     </div>
     <div class="reveal">
       <p class="eyebrow">About us</p>
-      <h2>Your local Tanzania DMC</h2>
-      <p>{{ SITE_NAME }} is a 100% Tanzanian-owned Destination Management Company based in Moshi, Kilimanjaro. We plan complete journeys – safaris, Kilimanjaro, Zanzibar, transfers and accommodation – for travellers and overseas travel agencies.</p>
-      <p>From Kilimanjaro to the Serengeti, Zanzibar and beyond: one local team, from the airport to the summit.</p>
+      <h2>Tanzania is our home. Let us show you.</h2>
+      <p>NGULI TREKS &amp; SAFARI is a 100% locally owned Tanzania tour operator and Destination Management Company based in Moshi. We create professionally organised Kilimanjaro climbs, wildlife safaris, cultural experiences and tailor-made holidays, supported by local knowledge and personal service.</p>
+      <p>NGULI is a Swahili word for expert, master or professional – authentic experiences with professional local guides born and raised in the shadow of Mount Kilimanjaro.</p>
       <a class="btn btn-outline" href="{% url 'tours:about' %}">Our story</a>
     </div>
   </div>
@@ -203,7 +240,7 @@
   <div class="container">
     <div class="section-head reveal">
       <div>
-        <p class="eyebrow">Gallery · Picha</p>
+        <p class="eyebrow">Gallery</p>
         <h2>Postcards from the trail</h2>
       </div>
       <a class="link-arrow" href="{% url 'tours:gallery' %}">See all photos {% include "tours/_icon.html" with name="arrow" %}</a>
@@ -222,7 +259,7 @@
 <section class="section band-paper">
   <div class="container">
     <div class="section-head reveal">
-      <div><p class="eyebrow">Travel inspiration</p><h2>From our blog</h2></div>
+      <div><p class="eyebrow">Travel guide</p><h2>Plan with our Tanzania travel guides</h2></div>
       <a class="link-arrow" href="{% url 'tours:blog' %}">All articles {% include "tours/_icon.html" with name="arrow" %}</a>
     </div>
     <div class="grid grid-3">{% for post in posts %}{% include "tours/_post_card.html" %}{% endfor %}</div>

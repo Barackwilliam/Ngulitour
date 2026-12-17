@@ -1,9 +1,9 @@
 {% extends "base.html" %}{% load static %}
-{% block title %}Contact | {{ SITE_NAME }}{% endblock %}
+{% block title %}{{ page.seo_title|default:"Contact NGULI TREKS | Tanzania Safari & Kilimanjaro Quotes" }}{% endblock %}
 {% block description %}Plan your Tanzania safari, Kilimanjaro climb or Zanzibar holiday with {{ SITE_NAME }}. WhatsApp {{ CONTACT_PHONE }} · Office {{ OFFICE_PHONE }} · {{ CONTACT_EMAIL }} · Moshi, Kilimanjaro.{% endblock %}
 {% block content %}
 {% static 'img/hero.jpg' as hero %}
-{% include "tours/_page_hero.html" with image=hero title="Let's plan your adventure" lead="The fastest way to reach us is WhatsApp – a real person from our team replies quickly." eyebrow="Contact" %}
+{% include "tours/_page_hero.html" with image=hero title="Let's Plan Your Tanzania Journey" lead="Our Moshi-based team will review your enquiry and respond with questions or a proposed itinerary." eyebrow="Contact" crumb="Contact" %}
 
 <section class="section">
   <div class="container contact-layout">
@@ -18,8 +18,12 @@
       </a>
       <a class="contact-card" href="tel:{{ OFFICE_PHONE|cut:' ' }}">
         {% include "tours/_icon.html" with name="phone" %}
-        <span><small>Office</small>{{ OFFICE_PHONE }}</span>
+        <span><small>Telephone</small>{{ OFFICE_PHONE }}</span>
       </a>
+      {% if OFFICE_PHONE_2 %}<a class="contact-card" href="tel:{{ OFFICE_PHONE_2|cut:' ' }}">
+        {% include "tours/_icon.html" with name="phone" %}
+        <span><small>Telephone</small>{{ OFFICE_PHONE_2 }}</span>
+      </a>{% endif %}
       {% if INSTAGRAM_URL %}<a class="contact-card" href="{{ INSTAGRAM_URL }}" target="_blank" rel="noopener">
         {% include "tours/_icon.html" with name="instagram" %}<span><small>Instagram</small>{{ BRAND_MAIN }}</span></a>{% endif %}
       {% if FACEBOOK_URL %}<a class="contact-card" href="{{ FACEBOOK_URL }}" target="_blank" rel="noopener">
@@ -30,31 +34,12 @@
       </div>
     </div>
 
-    <form class="book-card reveal" data-book-form data-number="{{ WHATSAPP_NUMBER }}"
-          action="https://wa.me/{{ WHATSAPP_NUMBER }}" method="get" target="_blank">
-      <h2>Send us your trip details</h2>
-      <label>Your name <input type="text" name="name" autocomplete="name" required></label>
-      <label>Trip
-        <select name="trip" data-trip>
-          <option value="">Not sure yet – help me choose</option>
-          {% regroup packages by category_label as groups %}
-          {% for g in groups %}
-          <optgroup label="{{ g.grouper }}">
-            {% for p in g.list %}<option>{{ p.title }}</option>{% endfor %}
-          </optgroup>
-          {% endfor %}
-        </select>
-      </label>
-      <div class="row-2">
-        <label>Travel date <input type="date" name="date"></label>
-        <label>People <input type="number" name="people" min="1" max="40" value="2"></label>
-      </div>
-      <label>Message <span class="optional">(optional)</span>
-        <textarea name="message" rows="4" placeholder="Tell us what you have in mind…"></textarea>
-      </label>
-      <input type="hidden" name="text" value="Hello NGULI Treks & Safari! I'd like to plan a trip.">
-      <button class="btn btn-wa btn-block btn-lg" type="submit">{% include "tours/_icon.html" with name="whatsapp" %} Send on WhatsApp</button>
-    </form>
+    <div class="contact-intro reveal">
+      {% if page %}{% for para in page.intro_paragraphs %}<p class="intro">{{ para }}</p>{% endfor %}{% endif %}
+      <p>Travel agency or tour operator? <a href="?type=partner#enquiry">Switch to the B2B form</a> to request partner rates.</p>
+      <p class="muted">NGULI TREKS &amp; SAFARI LTD · {{ LOCATION }}</p>
+    </div>
   </div>
 </section>
+{% if kind == "partner" %}{% include "tours/_enquiry_form.html" with kind="partner" form_title="Request B2B rates" %}{% else %}{% include "tours/_enquiry_form.html" with kind="traveller" form_title="Plan your trip with us" %}{% endif %}
 {% endblock %}

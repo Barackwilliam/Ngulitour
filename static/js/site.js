@@ -732,3 +732,124 @@
     setTimeout(function () { var c = top(); c.classList.add("is-nudge"); setTimeout(function () { c.classList.remove("is-nudge"); }, 1300); }, 1600);
   }
 })();
+
+(function () {
+  "use strict";
+  // ---- language: Google Translate, loaded only when a visitor chooses another language
+  var host = location.hostname.replace(/^www\./, "");
+  function getLang() {
+    var m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]+\/([^;]+)/);
+    return m ? decodeURIComponent(m[1]) : "en";
+  }
+  function setCookie(value) {
+    var exp = value ? "" : "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+    document.cookie = "googtrans=" + value + "; path=/" + exp;
+    document.cookie = "googtrans=" + value + "; path=/; domain=." + host + exp;
+  }
+  var lang = getLang();
+  document.querySelectorAll("[data-lang-current]").forEach(function (el) {
+    el.textContent = lang === "zh-CN" ? "中文" : lang.slice(0, 2).toUpperCase();
+  });
+  if (lang !== "en") {
+    window.googleTranslateInit = function () {
+      new window.google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "gt-holder");
+    };
+    var holder = document.createElement("div");
+    holder.id = "gt-holder"; holder.hidden = true;
+    document.body.appendChild(holder);
+    var s = document.createElement("script");
+    s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateInit";
+    s.async = true;
+    document.body.appendChild(s);
+  }
+  document.querySelectorAll("[data-lang]").forEach(function (box) {
+    var btn = box.querySelector("[data-lang-toggle]");
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = box.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    box.querySelectorAll("[data-lang-set]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var to = b.getAttribute("data-lang-set");
+        setCookie(to === "en" ? "" : "/en/" + to);
+        location.reload();
+      });
+    });
+  });
+  document.addEventListener("click", function () {
+    document.querySelectorAll("[data-lang].is-open").forEach(function (box) {
+      box.classList.remove("is-open");
+      box.querySelector("[data-lang-toggle]").setAttribute("aria-expanded", "false");
+    });
+  });
+})();
+
+(function () {
+  "use strict";
+  // ---- cookie consent; Google Analytics 4 loads only after "Accept"
+  var bar = document.querySelector("[data-cookie-bar]");
+  var idEl = document.getElementById("ga4-id");
+  var KEY = "nguli-cookies";
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) { /* private mode */ } }
+  function loadGA() {
+    if (!idEl || window.gtag) return;
+    var id = JSON.parse(idEl.textContent);
+    var s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", id, { anonymize_ip: true });
+    // conversions: WhatsApp clicks and enquiry forms
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+      if (a) window.gtag("event", "whatsapp_click", { link_url: a.href });
+    });
+    document.addEventListener("submit", function (e) {
+      if (e.target.matches("[data-enquiry]")) window.gtag("event", "generate_lead", { form: e.target.getAttribute("data-enquiry") });
+    });
+  }
+  var choice = read();
+  if (choice === "yes") loadGA();
+  if (bar && !choice) bar.hidden = false;
+  if (bar) {
+    bar.querySelectorAll("[data-cookie-choice]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-cookie-choice");
+        save(v);
+        bar.hidden = true;
+        if (v === "yes") loadGA();
+      });
+    });
+  }
+  document.querySelectorAll("[data-cookie-settings]").forEach(function (b) {
+    b.addEventListener("click", function () { if (bar) bar.hidden = false; });
+  });
+})();
+
+(function () {
+  "use strict";
+  // ---- share buttons (tour and blog pages): native share sheet on phones, copy link elsewhere
+  document.querySelectorAll("[data-share]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var data = { title: document.title, url: btn.getAttribute("data-share") || location.href };
+      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(data.url).then(function () {
+          var old = btn.innerHTML; btn.textContent = "Link copied";
+          setTimeout(function () { btn.innerHTML = old; }, 1800);
+        });
+      }
+    });
+  });
+  // ---- enquiry forms: keep the "flexible dates" note in sync and stop double submits
+  document.querySelectorAll("[data-enquiry]").forEach(function (form) {
+    form.addEventListener("submit", function () {
+      var b = form.querySelector("[type=submit]");
+      if (b) { b.disabled = true; b.textContent = "Sending…"; }
+    });
+  });
+})();

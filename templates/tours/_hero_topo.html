@@ -18,13 +18,13 @@
   <div class="topo-orb o2" aria-hidden="true"><img src="{% static 'img/wild/twiga.jpg' %}" alt="" decoding="async"></div>
   <div class="topo-orb o3" aria-hidden="true"><img src="{% static 'img/zones/moorland.jpg' %}" alt="" decoding="async"></div>
   <div class="container topo-copy">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'tours:home' %}">Home</a> <span>/</span> Mount Meru</nav>
-    <span class="hand">Mlima Meru</span>
-    <h1>Every line leads to <em>Socialist Peak</em></h1>
-    <p>{{ info.intro }}</p>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'tours:home' %}">Home</a> <span>/</span> {% if page %}{% for label, url in crumbs %}<a href="{{ url }}">{{ label }}</a> <span>/</span> {% endfor %}{{ page.label }}{% else %}Mount Meru{% endif %}</nav>
+    <span class="hand">Arusha National Park</span>
+    <h1{% if page %} class="h1-long"{% endif %}>{% if page %}{{ page.title }}{% else %}Every line leads to <em>Socialist Peak</em>{% endif %}</h1>
+    <p>{% if page %}{{ page.subtitle }}{% else %}{{ info.intro }}{% endif %}</p>
     <div class="xh-actions">
       <a class="btn btn-gold btn-lg" href="#trips">See the treks {% include "tours/_icon.html" with name="arrow" %}</a>
-      <a class="btn btn-ghost btn-lg" href="{% url 'tours:category' 'combined-tours' %}">Meru + Kilimanjaro</a>
+      <a class="btn btn-ghost btn-lg" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} Chat with Our Team</a>
     </div>
   </div>
 </section>

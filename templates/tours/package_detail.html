@@ -1,17 +1,18 @@
 {% extends "base.html" %}{% load static tours_extras %}
 {% block title %}{{ package.title }} – {{ package.category_label }} | {{ SITE_NAME }}{% endblock %}
-{% block description %}{{ package.summary }}{% if package.price_from %} From {{ package.price_from|usd }} {{ package.price_note }}.{% endif %}{% endblock %}
+{% block description %}{{ package.seo_description|default:package.summary|truncatechars:158 }}{% endblock %}
 {% block og_title %}{{ package.title }} – {{ SITE_NAME }}{% endblock %}
 {% block og_description %}{{ package.summary }}{% endblock %}
 {% block og_image %}{% if package.image %}{{ package.image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block body_class %}has-book-bar{% endblock %}
+{% block head %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristTrip","name":"{{ package.title|escapejs }}","description":"{{ package.summary|escapejs }}","url":"{{ SITE_URL }}{{ request.path }}",{% if package.image %}"image":"{{ package.image.url }}",{% endif %}"provider":{"@type":"TravelAgency","name":"{{ SITE_NAME|escapejs }}","url":"{{ SITE_URL }}/"}}</script>{% endblock %}
 {% block content %}
 <section class="page-hero page-hero-tall">
   {% if package.image %}<div class="page-hero-bg" aria-hidden="true"><img src="{{ package.image.url }}" alt="" fetchpriority="high" decoding="async"></div>{% endif %}
   <div class="container">
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="{% url 'tours:home' %}">Home</a> <span>/</span>
-      <a href="{% url 'tours:category' package.category %}">{{ package.category_label }}</a> <span>/</span>
+      <a href="{{ package.category|hub_url }}">{{ package.category_label }}</a> <span>/</span>
       {{ package.title }}
     </nav>
     {% if package.badge %}<span class="badge" style="margin-bottom:18px">{{ package.badge }}</span>{% endif %}
@@ -21,7 +22,12 @@
       <span>{% include "tours/_icon.html" with name="clock" %} {{ package.duration_days }} days</span>
       {% if package.max_altitude %}<span>{% include "tours/_icon.html" with name="mountain" %} {{ package.max_altitude }}</span>{% endif %}
       {% if package.difficulty %}<span>{% include "tours/_icon.html" with name="target" %} {{ package.get_difficulty_display }}</span>{% endif %}
-      {% if package.price_from %}<span>{% include "tours/_icon.html" with name="tag" %} From {{ package.price_from|usd }}</span>{% endif %}
+      {% if SHOW_PRICES and package.price_from %}<span>{% include "tours/_icon.html" with name="tag" %} From {{ package.price_from|usd }}</span>{% else %}<span>{% include "tours/_icon.html" with name="tag" %} Price on request</span>{% endif %}
+    </div>
+    <div class="xh-actions hero-book">
+      <a class="btn btn-gold btn-lg" href="#enquiry">Book Now</a>
+      <a class="btn btn-ghost btn-lg" href="{% wa_link 'Hello NGULI! I would like a quote for: '|add:package.title %}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} Chat with Our Team</a>
+      <button class="btn btn-ghost btn-lg" type="button" data-share>Share</button>
     </div>
   </div>
 </section>
@@ -30,11 +36,11 @@
   <ul class="container">
     <li><a href="#overview">Overview</a></li>
     {% if days %}<li><a href="#itinerary">Itinerary</a></li>{% endif %}
-    {% if tiers %}<li><a href="#prices">Prices</a></li>{% endif %}
+    {% if tiers and SHOW_PRICES %}<li><a href="#prices">Prices</a></li>{% endif %}
     {% if included or excluded %}<li><a href="#included">What's included</a></li>{% endif %}
     {% if destinations %}<li><a href="#places">Places</a></li>{% endif %}
     {% if faqs %}<li><a href="#faq">FAQ</a></li>{% endif %}
-    <li><a href="#book">Book</a></li>
+    <li><a href="#enquiry">Book</a></li>
   </ul>
 </nav>
 
@@ -123,7 +129,7 @@
     </section>
     {% endif %}
 
-    {% if tiers %}
+    {% if tiers and SHOW_PRICES %}
     <section class="block" id="prices">
       <div class="block-head"><h2>Group prices</h2><span class="muted">USD per person</span></div>
       <table class="price-table reveal">
@@ -201,6 +207,8 @@
   </aside>
 </div>
 
+{% include "tours/_enquiry_form.html" with kind="traveller" form_title="Book "|add:package.title tour_name=package.title %}
+
 {% if related %}
 <section class="section section-tight">
   <div class="container">
@@ -217,11 +225,12 @@
 
 {% block after_footer %}
 <div class="book-bar" data-book-bar>
-  {% if package.price_from %}
+  {% if SHOW_PRICES and package.price_from %}
     <span class="price"><span>From</span><strong>{{ package.price_from|usd }}</strong><small>{{ package.price_note }}</small></span>
   {% else %}
     <span class="price"><span>Price</span><strong>On request</strong></span>
   {% endif %}
-  <a class="btn btn-wa" href="#book">{% include "tours/_icon.html" with name="whatsapp" %} Book now</a>
+  <button class="btn btn-outline btn-sm book-share" type="button" data-share aria-label="Share this trip">Share</button>
+  <a class="btn btn-primary" href="#enquiry">Book Now</a>
 </div>
 {% endblock %}

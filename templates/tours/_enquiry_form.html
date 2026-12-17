@@ -1,0 +1,85 @@
+{% comment %}Trip (traveller) or travel-trade (partner) enquiry form. Pass: kind, form_title, tour_name (optional).{% endcomment %}
+<section class="section enquiry-band" id="enquiry">
+  <div class="container enquiry-grid">
+    <div class="enquiry-intro reveal">
+      <p class="eyebrow">{% if kind == "partner" %}Travel trade{% else %}Plan your trip{% endif %}</p>
+      <h2>{{ form_title|default:"Request a tailor-made quote" }}</h2>
+      {% if kind == "partner" %}
+      <p>Send us your agency profile, client market and expected programme. B2B rates, payment schedules, cancellation terms and service standards are shared in a written partner proposal.</p>
+      {% else %}
+      <p>Tell us your preferred travel dates, number of travellers, destinations, interests, accommodation preferences and approximate budget. Our Moshi-based team will review your enquiry and respond with questions or a proposed itinerary.</p>
+      {% endif %}
+      <ul class="enquiry-contacts">
+        <li><a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} WhatsApp {{ CONTACT_PHONE }}</a></li>
+        <li><a href="tel:{{ OFFICE_PHONE|cut:' ' }}">{% include "tours/_icon.html" with name="phone" %} {{ OFFICE_PHONE }}</a></li>
+        <li><a href="mailto:{{ CONTACT_EMAIL }}">{% include "tours/_icon.html" with name="mail" %} {{ CONTACT_EMAIL }}</a></li>
+      </ul>
+      {% if kind != "partner" %}<p class="enquiry-switch">Travel agency or tour operator? <a href="/travel-agency-partners/#enquiry">Use our B2B form</a></p>{% endif %}
+    </div>
+
+    <form class="enquiry-form reveal" method="post" action="{% url 'tours:enquiry' %}" data-enquiry="{{ kind }}">
+      <input type="hidden" name="kind" value="{{ kind }}">
+      <input type="hidden" name="page" value="{{ request.path }}">
+      <div class="hp" aria-hidden="true"><label>Website URL <input type="text" name="website_url" tabindex="-1" autocomplete="off"></label></div>
+      {% if request.GET.missing %}<p class="form-error" role="alert">Please add your name and an email address or phone number.</p>{% endif %}
+
+      {% if kind == "partner" %}
+      <div class="f-row">
+        <label class="f">Agency / company name *<input type="text" name="company" required maxlength="120" autocomplete="organization"></label>
+        <label class="f">Country *<input type="text" name="country" required maxlength="80" autocomplete="country-name"></label>
+      </div>
+      <div class="f-row">
+        <label class="f">Website<input type="url" name="website" maxlength="160" placeholder="https://"></label>
+        <label class="f">Contact person *<input type="text" name="name" required maxlength="120" autocomplete="name"></label>
+      </div>
+      <div class="f-row">
+        <label class="f">Email *<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+        <label class="f">WhatsApp / phone (with country code)<input type="tel" name="phone" maxlength="40" autocomplete="tel" placeholder="+44 …"></label>
+      </div>
+      <div class="f-row">
+        <label class="f">Client market<input type="text" name="market" maxlength="120" placeholder="e.g. UK families, German FIT"></label>
+        <label class="f">Expected group size / volume<input type="text" name="volume" maxlength="120" placeholder="e.g. 10 groups a year"></label>
+      </div>
+      <fieldset class="f f-checks"><legend>Services requested</legend>
+        {% for s in "Kilimanjaro climbs,Safaris,Zanzibar & beach,Ground handling,Transfers & transport,Accommodation & flights,Groups & MICE,Filming & photography,Educational travel"|split:"," %}
+        <label><input type="checkbox" name="services" value="{{ s }}"> {{ s }}</label>{% endfor %}
+      </fieldset>
+      {% else %}
+      <div class="f-row">
+        <label class="f">Full name *<input type="text" name="name" required maxlength="120" autocomplete="name"></label>
+        <label class="f">Email *<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+      </div>
+      <div class="f-row">
+        <label class="f">WhatsApp / phone (with country code)<input type="tel" name="phone" maxlength="40" autocomplete="tel" placeholder="+1 …"></label>
+        <label class="f">Country<input type="text" name="country" maxlength="80" autocomplete="country-name"></label>
+      </div>
+      <div class="f-row">
+        <label class="f">Travel dates<input type="text" name="travel_date" maxlength="80" placeholder="e.g. 10–20 August 2027" value="{{ request.GET.dates }}"></label>
+        <label class="f f-inline"><input type="checkbox" name="flexible_dates" value="1"> My dates are flexible</label>
+      </div>
+      <div class="f-row f-row-3">
+        <label class="f">Adults<input type="number" name="adults" min="1" max="200" value="{{ request.GET.adults|default:2 }}"></label>
+        <label class="f">Children and ages<input type="text" name="children" maxlength="80" placeholder="e.g. 2 (8 and 12)"></label>
+        <label class="f">Trip duration<input type="text" name="duration" maxlength="40" placeholder="e.g. 10 days"></label>
+      </div>
+      <fieldset class="f f-checks"><legend>Destinations / interests</legend>
+        {% for s in "Kilimanjaro,Safari,Mount Meru & hikes,Zanzibar & beach,Day trips,Culture & community,Honeymoon,Family trip,Photography"|split:"," %}
+        <label><input type="checkbox" name="interests" value="{{ s }}"{% if request.GET.interest == s %} checked{% endif %}> {{ s }}</label>{% endfor %}
+      </fieldset>
+      <div class="f-row f-row-3">
+        <label class="f">Accommodation
+          <select name="accommodation"><option value="">Not sure yet</option><option>Budget / camping</option><option>Mid-range</option><option>Luxury</option></select></label>
+        <label class="f">Budget per person
+          <select name="budget"><option value="">Prefer to discuss</option><option>Under US$ 1,500</option><option>US$ 1,500 – 3,000</option><option>US$ 3,000 – 5,000</option><option>Over US$ 5,000</option></select></label>
+        <label class="f">Private or joining group
+          <select name="travel_style"><option value="">Either</option><option>Private</option><option>Joining group</option></select></label>
+      </div>
+      <label class="f">Trip or page<input type="text" name="tour" maxlength="160" value="{% firstof tour_name request.GET.tour %}"></label>
+      {% endif %}
+      <label class="f">Message<textarea name="message" rows="4" maxlength="4000" placeholder="{% if kind == 'partner' %}Tell us about your programme and requirements{% else %}Anything we should know – occasion, fitness, special requests{% endif %}"></textarea></label>
+      <label class="f-inline f-privacy"><input type="checkbox" name="privacy_ok" value="1" required> <span>I have read the <a href="/privacy-policy/" target="_blank">Privacy Policy</a> and agree that NGULI may use these details to answer my enquiry.</span></label>
+      <button class="btn btn-primary btn-lg" type="submit">{% if kind == "partner" %}Request B2B rates{% else %}Send my enquiry{% endif %}</button>
+      <p class="form-note">Prefer chatting? <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">WhatsApp us</a>.</p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,391 @@
+{
+  "destinations": [
+    {
+      "slug": "arusha-national-park",
+      "name": "Arusha National Park",
+      "kind": "park",
+      "region": "north",
+      "sort_order": 45,
+      "image": "gallery/nguli-36.jpg",
+      "tagline": "Mount Meru, Momella Lakes and black-and-white colobus monkeys.",
+      "intro": "Arusha National Park lies between Arusha town and Mount Meru. In a small area it holds montane forest, the Ngurdoto Crater, the alkaline Momella Lakes and the slopes of Meru – ideal for a half-day or full-day safari, canoeing and walking safaris with an armed ranger.",
+      "highlights": [
+        "Game drives, walking safaris and canoeing",
+        "Ngurdoto Crater viewpoints",
+        "Momella Lakes and flamingos",
+        "Gateway to Mount Meru"
+      ],
+      "wildlife": [
+        "Giraffe",
+        "Buffalo",
+        "Zebra",
+        "Black-and-white colobus",
+        "Blue monkey",
+        "Flamingo"
+      ],
+      "best_time": "All year; clearest views of Meru and Kilimanjaro from June to February.",
+      "known_for": "Mount Meru and colobus monkeys",
+      "size": "552 km²",
+      "swahili": "",
+      "seo_title": "Arusha National Park Safari | Day Trips & Walking",
+      "seo_description": "Plan a day safari, walking safari or canoe trip in Arusha National Park with a local guide."
+    },
+    {
+      "slug": "mkomazi-national-park",
+      "name": "Mkomazi National Park",
+      "kind": "park",
+      "region": "north",
+      "sort_order": 47,
+      "image": "gallery/nguli-16.jpg",
+      "tagline": "Wild, quiet savannah and a black rhino sanctuary near Kilimanjaro.",
+      "intro": "Mkomazi stretches along the Kenyan border between Kilimanjaro and the Usambara Mountains. Dry bush, baobabs and big skies make it a quiet alternative to the busy parks, and it is home to a protected black rhino and African wild dog programme.",
+      "highlights": [
+        "Few vehicles and wide landscapes",
+        "Rhino sanctuary (visits by arrangement)",
+        "Views of Kilimanjaro and the Pare Mountains"
+      ],
+      "wildlife": [
+        "Giraffe",
+        "Eland",
+        "Gerenuk",
+        "Lesser kudu",
+        "Elephant",
+        "Black rhino"
+      ],
+      "best_time": "June to October and January to February.",
+      "known_for": "Black rhino and wild dog conservation",
+      "size": "",
+      "swahili": ""
+    },
+    {
+      "slug": "tanga-and-pangani",
+      "name": "Tanga & Pangani",
+      "kind": "zanzibar",
+      "region": "coast",
+      "sort_order": 60,
+      "image": "gallery/nguli-20.jpg",
+      "tagline": "Quiet coastline, history and the Amboni Caves.",
+      "intro": "Tanga and Pangani on the northern coast are relaxed and authentic: old Swahili towns, sandbank trips, the Amboni Caves and empty beaches. They combine well with the Usambara Mountains and Saadani.",
+      "highlights": [
+        "Pangani old town and river trips",
+        "Maziwe sandbank snorkelling",
+        "Amboni Caves near Tanga"
+      ],
+      "wildlife": [],
+      "best_time": "June to March.",
+      "known_for": "Quiet beaches and Swahili history",
+      "size": "",
+      "swahili": ""
+    },
+    {
+      "slug": "zanzibar",
+      "name": "Zanzibar",
+      "kind": "zanzibar",
+      "region": "coast",
+      "sort_order": 62,
+      "image": "gallery/nguli-41.jpg",
+      "tagline": "Stone Town, spice farms and white-sand beaches.",
+      "intro": "Zanzibar offers a different rhythm after a safari or mountain climb. Explore historic Stone Town, learn about the island's spice heritage, relax on the coast and enjoy ocean excursions and island experiences.",
+      "highlights": [
+        "Stone Town (UNESCO World Heritage)",
+        "Spice farm tours",
+        "Beaches at Nungwi, Kendwa, Paje and more",
+        "Snorkelling, dhow trips and sandbanks"
+      ],
+      "wildlife": [
+        "Red colobus monkey (Jozani Forest)",
+        "Dolphins",
+        "Sea turtles"
+      ],
+      "best_time": "June to October and December to February.",
+      "known_for": "Beaches, Stone Town and spices",
+      "size": "",
+      "swahili": "",
+      "seo_title": "Zanzibar Holidays | Beaches, Stone Town & Spice Tours"
+    },
+    {
+      "slug": "mafia-and-pemba",
+      "name": "Mafia & Pemba Islands",
+      "kind": "zanzibar",
+      "region": "coast",
+      "sort_order": 64,
+      "image": "gallery/nguli-19.jpg",
+      "tagline": "Quiet islands for diving, snorkelling and marine life.",
+      "intro": "Mafia and Pemba are quieter than Zanzibar's main island. Mafia's marine park is known for reefs and – in season – whale sharks; Pemba is green, hilly and known for deep-water diving.",
+      "highlights": [
+        "Mafia Island Marine Park",
+        "Whale shark season at Mafia (around October to March)",
+        "Diving and snorkelling off Pemba"
+      ],
+      "wildlife": [
+        "Whale shark",
+        "Sea turtle",
+        "Reef fish",
+        "Dolphins"
+      ],
+      "best_time": "June to March.",
+      "known_for": "Diving and marine life",
+      "size": "",
+      "swahili": ""
+    },
+    {
+      "slug": "saadani-national-park",
+      "name": "Saadani National Park",
+      "kind": "park",
+      "region": "coast",
+      "sort_order": 66,
+      "image": "gallery/nguli-27.jpg",
+      "tagline": "Where the bush meets the beach.",
+      "intro": "Saadani is Tanzania's only coastal national park, where savannah meets the Indian Ocean. Game drives, boat trips on the Wami River and the beach can all be enjoyed in one stay.",
+      "highlights": [
+        "Wildlife on the beach",
+        "Wami River boat safari",
+        "Easy to combine with Zanzibar"
+      ],
+      "wildlife": [
+        "Elephant",
+        "Giraffe",
+        "Buffalo",
+        "Hippo",
+        "Crocodile"
+      ],
+      "best_time": "June to February.",
+      "known_for": "Bush and beach together",
+      "size": "",
+      "swahili": ""
+    },
+    {
+      "slug": "amani-nature-reserve",
+      "name": "Amani Nature Reserve",
+      "kind": "park",
+      "region": "north",
+      "sort_order": 52,
+      "image": "gallery/nguli-74.jpg",
+      "tagline": "Rainforest in the East Usambara Mountains.",
+      "intro": "Amani protects ancient rainforest in the East Usambara Mountains – rich in birds, butterflies, chameleons and plants found nowhere else. Forest trails, viewpoints and old botanical gardens make it a peaceful stop.",
+      "highlights": [
+        "Rainforest walks",
+        "Endemic birds, chameleons and butterflies",
+        "Combine with Usambara hikes and Tanga"
+      ],
+      "wildlife": [
+        "Chameleons",
+        "Forest birds",
+        "Butterflies",
+        "Colobus monkey"
+      ],
+      "best_time": "June to October and December to February.",
+      "known_for": "Rainforest and endemic species",
+      "size": "",
+      "swahili": ""
+    },
+    {
+      "slug": "mikumi-national-park",
+      "name": "Mikumi National Park",
+      "kind": "park",
+      "region": "south",
+      "sort_order": 70,
+      "image": "gallery/nguli-68.jpg",
+      "tagline": "Open plains within reach of Dar es Salaam.",
+      "intro": "Mikumi is the most accessible southern park, with open floodplains that are often compared to the Serengeti. It works well for a short safari from Dar es Salaam or as part of a southern circuit with Nyerere and Ruaha.",
+      "highlights": [
+        "Mkata floodplain game drives",
+        "Easy road access from Dar es Salaam",
+        "Combine with Ruaha or Nyerere"
+      ],
+      "wildlife": [
+        "Elephant",
+        "Lion",
+        "Buffalo",
+        "Giraffe",
+        "Zebra",
+        "Hippo"
+      ],
+      "best_time": "June to October.",
+      "known_for": "Easy southern safaris",
+      "size": "3,230 km²",
+      "swahili": "",
+      "seo_title": "Mikumi National Park Safari | Southern Tanzania"
+    },
+    {
+      "slug": "ruaha-national-park",
+      "name": "Ruaha National Park",
+      "kind": "park",
+      "region": "south",
+      "sort_order": 72,
+      "image": "gallery/nguli-16.jpg",
+      "tagline": "Big, wild and remote – baobabs, elephants and predators.",
+      "intro": "Ruaha is one of Tanzania's largest national parks, with rugged landscapes, baobabs and the Great Ruaha River. It is known for large elephant herds and strong predator populations, and sees far fewer visitors than the north.",
+      "highlights": [
+        "Great Ruaha River game drives",
+        "Baobab landscapes",
+        "Remote, uncrowded safari"
+      ],
+      "wildlife": [
+        "Elephant",
+        "Lion",
+        "Leopard",
+        "Wild dog",
+        "Greater kudu",
+        "Sable antelope"
+      ],
+      "best_time": "June to October for game viewing; green season for birds.",
+      "known_for": "Elephants and predators",
+      "size": "",
+      "swahili": "",
+      "seo_title": "Ruaha National Park Safari | Southern Tanzania"
+    },
+    {
+      "slug": "nyerere-national-park",
+      "name": "Nyerere National Park",
+      "kind": "park",
+      "region": "south",
+      "sort_order": 74,
+      "image": "gallery/nguli-77.jpg",
+      "tagline": "Boat safaris on the Rufiji River.",
+      "intro": "Nyerere National Park, formerly part of the Selous Game Reserve, is a vast wilderness of rivers, lakes and woodland. Boat safaris on the Rufiji River, game drives and walking safaris make it one of the most varied parks in Tanzania.",
+      "highlights": [
+        "Boat safaris on the Rufiji River",
+        "Walking safaris",
+        "Lakes and channels full of birdlife"
+      ],
+      "wildlife": [
+        "Wild dog",
+        "Elephant",
+        "Lion",
+        "Hippo",
+        "Crocodile",
+        "Giraffe"
+      ],
+      "best_time": "June to October.",
+      "known_for": "Boat safaris and wild dogs",
+      "size": "",
+      "swahili": "",
+      "seo_title": "Nyerere National Park Safari | Boat & Game Drives"
+    },
+    {
+      "slug": "katavi-national-park",
+      "name": "Katavi National Park",
+      "kind": "park",
+      "region": "west",
+      "sort_order": 80,
+      "image": "gallery/nguli-40.jpg",
+      "tagline": "Remote western wilderness with huge herds.",
+      "intro": "Katavi is one of Tanzania's most remote parks. In the dry season, rivers shrink to pools and large herds of buffalo, hippo and crocodile gather on the floodplains – a true wilderness experience, usually reached by light aircraft.",
+      "highlights": [
+        "Very few visitors",
+        "Dry-season wildlife concentrations",
+        "Combine with Mahale"
+      ],
+      "wildlife": [
+        "Buffalo",
+        "Hippo",
+        "Crocodile",
+        "Lion",
+        "Elephant"
+      ],
+      "best_time": "June to October.",
+      "known_for": "Remote wilderness",
+      "size": "",
+      "swahili": ""
+    },
+    {
+      "slug": "gombe-stream-national-park",
+      "name": "Gombe Stream National Park",
+      "kind": "park",
+      "region": "west",
+      "sort_order": 82,
+      "image": "gallery/nguli-76.jpg",
+      "tagline": "Chimpanzees on the shores of Lake Tanganyika.",
+      "intro": "Gombe is a small park of forested valleys on Lake Tanganyika, famous for Dr Jane Goodall's long-term chimpanzee research. Visitors trek with guides to see habituated chimpanzees and swim in the lake.",
+      "highlights": [
+        "Chimpanzee trekking",
+        "Lake Tanganyika beaches",
+        "Forest waterfalls"
+      ],
+      "wildlife": [
+        "Chimpanzee",
+        "Olive baboon",
+        "Red colobus",
+        "Red-tailed monkey"
+      ],
+      "best_time": "All year; drier months from June to October.",
+      "known_for": "Chimpanzee research",
+      "size": "",
+      "swahili": ""
+    },
+    {
+      "slug": "mahale-mountains-national-park",
+      "name": "Mahale Mountains National Park",
+      "kind": "park",
+      "region": "west",
+      "sort_order": 84,
+      "image": "gallery/nguli-75.jpg",
+      "tagline": "Chimpanzee trekking in forested mountains above the lake.",
+      "intro": "Mahale's forested mountains rise straight from the clear water of Lake Tanganyika. It is one of the best places in Africa to trek to wild chimpanzees, and is reached by light aircraft and boat.",
+      "highlights": [
+        "Chimpanzee trekking",
+        "Lake Tanganyika boat trips",
+        "Forest and mountain scenery"
+      ],
+      "wildlife": [
+        "Chimpanzee",
+        "Red colobus",
+        "Forest birds"
+      ],
+      "best_time": "June to October.",
+      "known_for": "Wild chimpanzees",
+      "size": "1,613 km²",
+      "swahili": ""
+    },
+    {
+      "slug": "saanane-island-national-park",
+      "name": "Saanane Island National Park",
+      "kind": "park",
+      "region": "west",
+      "sort_order": 86,
+      "image": "gallery/nguli-28.jpg",
+      "tagline": "A small island park on Lake Victoria in Mwanza.",
+      "intro": "Saanane Island lies in Lake Victoria close to Mwanza city. Rocky outcrops, walking trails, boat trips and birdlife make it an easy half-day outing for travellers starting or ending a western Serengeti safari in Mwanza.",
+      "highlights": [
+        "Walking trails among granite rocks",
+        "Boat trips on Lake Victoria",
+        "Sunset views over the lake"
+      ],
+      "wildlife": [
+        "Rock hyrax",
+        "Impala",
+        "Monitor lizard",
+        "Water birds"
+      ],
+      "best_time": "All year.",
+      "known_for": "Lake Victoria island walks",
+      "size": "",
+      "swahili": ""
+    },
+    {
+      "slug": "kitulo-national-park",
+      "name": "Kitulo National Park",
+      "kind": "park",
+      "region": "south",
+      "sort_order": 76,
+      "image": "gallery/nguli-76.jpg",
+      "tagline": "The 'Garden of God' – highland wildflowers.",
+      "intro": "Kitulo is a high plateau in the Southern Highlands, known for its spectacular wildflowers, including many orchids, during the rainy season. It is a place for walking, botany and birdwatching rather than big game.",
+      "highlights": [
+        "Wildflower and orchid season",
+        "Highland walks",
+        "Rare birds"
+      ],
+      "wildlife": [
+        "Orchids",
+        "Wildflowers",
+        "Highland birds"
+      ],
+      "best_time": "December to April for flowers.",
+      "known_for": "Wildflowers and orchids",
+      "size": "",
+      "swahili": ""
+    }
+  ]
+}

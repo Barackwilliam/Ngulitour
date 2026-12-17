@@ -48,7 +48,7 @@ Create tour itineraries as JSON in exactly this structure:
   {
     "slug": "7-day-machame-route",              // lowercase-with-dashes, unique, starts with the number of days
     "category": "kilimanjaro",                  // ONE of: tanzania-safaris, kilimanjaro, mount-meru, zanzibar,
-                                                //         day-trips, cultural-tours, combined-tours
+                                                //         day-trips, cultural-tours, combined-tours, mountain-hikes
     "title": "7-Day Machame Route",
     "subtitle": "The Whiskey Route – Roof of Africa, 5,895m",   // one short line
     "badge": "Most popular",                    // optional short label, or ""
@@ -67,7 +67,7 @@ Create tour itineraries as JSON in exactly this structure:
     "end_point": "Moshi",
     "meals": "All meals on the mountain",
     "transport": "Private transfers to and from the park gate",
-    "price_from": null,                         // number in USD per person, or null if not given
+    "price_from": null,                         // keep null: the site shows "Price on request"
     "price_note": "per person · group of 4–6",
     "price_tiers": [],                          // or [{"group_size": "2 people", "price": 2050, "is_best": false}, ...]
     "tips_note": "Crew tips are not included – we will advise you on the usual amounts.",
@@ -75,6 +75,7 @@ Create tour itineraries as JSON in exactly this structure:
     "sort_order": 10,                           // lower comes first in its category
     "image": "7-day-machame-route.jpg",         // file name in content/photos/, or "" for none
     "destinations": ["kilimanjaro", "moshi"],   // slugs of destination pages this tour visits
+    "pages": ["kilimanjaro-climbing/machame-route"],   // website pages that should list this tour (see list below)
     "itinerary": [
       {"day_label": "Day 1", "title": "Machame Gate to Machame Camp",
        "description": "60–100 words: what happens this day",
@@ -165,6 +166,37 @@ Write these tours (category cultural-tours): Mto wa Mbu Village Walk & Cultural 
 Leave prices null.
 Tour slugs that already exist (do NOT reuse them): 7-day-machame-route, 8-day-lemosho-route, 7-day-lemosho-route, 6-day-marangu-route, 5-day-marangu-route, 7-day-rongai-route, 4-day-mount-meru, 3-day-mount-meru, 11-day-meru-kilimanjaro-climb, 3-day-tanzania-safari, 4-day-serengeti-ngorongoro-safari, 5-day-tanzania-safari, 4-day-zanzibar-beach-holiday, materuni-waterfalls-coffee-tour, maasai-village-cultural-day
 Destination slugs you may use in "destinations": kilimanjaro, mount-meru, serengeti, ngorongoro, tarangire, lake-manyara, arusha, moshi (plus any slug you create in a destinations batch).
+```
+
+
+### Maombi ya v2 (website mpya: kila tour inaunganishwa na ukurasa wake kwa `"pages"`)
+
+Kanuni ni zile zile. Kwa kila ombi ongeza pia mistari hii mitatu mwishoni (orodha za sasa):
+
+```
+Leave all prices null. Every tour MUST have "pages" with one or more of these page slugs:
+kilimanjaro-climbing/machame-route, kilimanjaro-climbing/lemosho-route, kilimanjaro-climbing/marangu-route, kilimanjaro-climbing/rongai-route, kilimanjaro-climbing/northern-circuit, kilimanjaro-climbing/umbwe-route, kilimanjaro-climbing/private-and-group-climbs, mount-meru-climbing, mountain-hikes/oldonyo-lengai, mountain-hikes/pare-mountains, mountain-hikes/usambara-mountains, safaris/northern-circuit, safaris/southern-circuit, safaris/western-tanzania, safaris/private-safari, safaris/joining-group-safari, safaris/luxury-safari, safaris/mid-range-safari, safaris/budget-camping-safari, safaris/family-and-honeymoon-safari, safaris/great-migration, zanzibar-holidays/beach-holidays, zanzibar-holidays/stone-town, zanzibar-holidays/spice-tours, zanzibar-holidays/combined-holidays, tanzania-day-trips/materuni-waterfalls, tanzania-day-trips/chemka-hot-springs, tanzania-day-trips/marangu-village, tanzania-day-trips/lake-chala, tanzania-day-trips/lake-jipe, cultural-tours/maasai-culture, cultural-tours/coffee-and-village, cultural-tours/hadzabe-and-datoga
+Tour slugs that already exist (do NOT reuse): maasai-village-cultural-day, materuni-waterfalls-coffee-tour, 3-day-tanzania-safari, 4-day-mount-meru, 4-day-zanzibar-beach-holiday, 7-day-machame-route, 11-day-meru-kilimanjaro-climb, 3-day-mount-meru, 4-day-serengeti-ngorongoro-safari, 8-day-lemosho-route, 5-day-tanzania-safari, 6-day-marangu-route, 7-day-rongai-route, 7-day-lemosho-route, 5-day-marangu-route
+Destination slugs: kilimanjaro, mount-meru, serengeti-national-park, ngorongoro-crater, arusha-national-park, mkomazi-national-park, tarangire-national-park, amani-nature-reserve, lake-manyara, tanga-and-pangani, zanzibar, mafia-and-pemba, saadani-national-park, arusha, mikumi-national-park, ruaha-national-park, nyerere-national-park, kitulo-national-park, katavi-national-park, moshi, gombe-stream-national-park, mahale-mountains-national-park, saanane-island-national-park
+```
+
+Tours 15 zilizopo tayari zinaonekana kwenye ukurasa wa familia yake; kuziweka kwenye ukurasa maalum (mf. Machame route) fanya kwenye admin: Tour → tab ya Key facts → Pages.
+
+- **V1 – Kilimanjaro** → `content\tours-v1.json`: 6-Day Machame Route, 6-Day Rongai Route, 9-Day Northern Circuit, 6-Day Umbwe Route, 7-Day Umbwe Route.
+- **V2 – Safari za kusini** → `content\tours-v2.json`: 4-Day Mikumi & Nyerere Fly-in Safari, 5-Day Ruaha Safari, 7-Day Southern Circuit (Mikumi, Ruaha, Nyerere).
+- **V3 – Safari za magharibi + migration** → `content\tours-v3.json`: 5-Day Katavi Fly-in Safari, 6-Day Mahale Chimpanzee Safari, 3-Day Gombe Chimpanzee Trek, 7-Day Great Migration Safari (Serengeti).
+- **V4 – Mountain hikes** → `content\tours-v4.json` (category mountain-hikes): 2-Day Oldonyo Lengai Night Climb, 3-Day Usambara Mountains Hike, 3-Day South Pare Mountains Hike.
+- **V5 – Day trips** → `content\tours-v5.json` (category day-trips): Chemka Hot Springs Day Trip, Lake Chala Day Trip, Marangu Waterfalls & Chagga Village Day Trip, Lake Jipe Day Trip, Arusha National Park Day Trip.
+- **V6 – Zanzibar** → `content\tours-v6.json`: Stone Town & Spice Farm Day Tour, 7-Day Safari & Zanzibar Beach Combo (category combined-tours), 10-Day Kilimanjaro & Zanzibar Combo (category combined-tours).
+- **V7 – Off the beaten path** → `content\tours-v7.json`: 5-Day Mkomazi & Usambara Adventure, 4-Day Kitulo Plateau & Southern Highlands, 6-Day Saadani & Pangani Coast. Use the closest pages above.
+
+### Reviews (za kweli tu)
+
+Reviews hazibuniwi. Mteja akituma review halisi (TripAdvisor, Google, email), ziandikwe hivi na kuingizwa kwa `import_content`:
+
+```
+{"reviews": [{"name": "Anna, Germany", "trip": "7-Day Machame Route, March 2026", "rating": 5,
+              "text": "The guest's own words", "source": "TripAdvisor", "source_url": ""}]}
 ```
 
 ---

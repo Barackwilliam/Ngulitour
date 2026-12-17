@@ -5,7 +5,8 @@ Load site content from JSON files (see content-prompts/README.md for the format)
     python manage.py import_content content/new-tours.json
     python manage.py import_content my.json --refresh-images
 
-A file can hold any of these lists: "tours", "destinations", "faqs", "pages", "gallery", "blog".
+A file can hold any of these lists: "tours", "destinations", "faqs", "pages", "gallery", "blog", "reviews".
+Pages can list "tours" and "destinations" (slugs) to show on them; tours can list "pages" (slugs) the same way.
 Items are matched by "slug" (FAQs by category + question): existing ones are updated, new ones added.
 "image" is a file name inside content/photos/ (or next to the JSON file), or a full https:// URL.
 Images are only replaced with --refresh-images, so photos uploaded in the admin are kept.
@@ -19,12 +20,13 @@ from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from tours.models import FAQ, BlogCategory, BlogPost, Category, Destination, GalleryPhoto, Inclusion, ItineraryDay, Package, Page, PriceTier
+from tours.models import FAQ, FAQ_GROUPS, BlogCategory, Review, BlogPost, Category, Destination, GalleryPhoto, Inclusion, ItineraryDay, Package, Page, PriceTier
 
 CONTENT = Path(settings.BASE_DIR) / "content"
 TOUR_FIELDS = {f.name for f in Package._meta.get_fields() if f.concrete and not f.many_to_many} - {"id", "image", "updated_at"}
-DEST_FIELDS = {f.name for f in Destination._meta.get_fields() if f.concrete} - {"id", "image"}
-PAGE_FIELDS = {f.name for f in Page._meta.get_fields() if f.concrete} - {"id", "image", "updated_at"}
+DEST_FIELDS = {f.name for f in Destination._meta.get_fields() if f.concrete and not f.many_to_many} - {"id", "image"}
+PAGE_FIELDS = {f.name for f in Page._meta.get_fields() if f.concrete and not f.many_to_many} - {"id", "image", "updated_at"}
+REVIEW_FIELDS = {"name", "trip", "text", "rating", "source", "source_url", "is_active", "sort_order"}
 DAY_FIELDS = {"day_label", "title", "description", "elevation", "distance", "hike_time", "habitat", "accommodation", "meals"}
 TEXT_LISTS = {"highlights": "\n", "wildlife": "\n", "extra_notes": "\n", "body": "\n\n", "overview": "\n\n"}
 
@@ -50,7 +52,7 @@ class Command(BaseCommand):
         self.refresh = refresh_images
         where = f"Supabase bucket '{settings.SUPABASE_BUCKET}'" if settings.USE_SUPABASE_STORAGE else "local media/"
         self.stdout.write(f"Images go to: {where}")
-        data = {"destinations": [], "tours": [], "faqs": [], "pages": [], "gallery": [], "blog": []}
+        data = {"destinations": [], "tours": [], "faqs": [], "pages": [], "gallery": [], "blog": [], "reviews": []}
         for p in paths:
             try:
                 d = json.loads(p.read_text(encoding="utf-8"))
@@ -70,13 +72,20 @@ class Command(BaseCommand):
             self._faq(it)
         for base, it in data["pages"]:
             self._page(base, it)
+        for base, it in data["tours"]:          # after the pages exist
+            if "pages" in it:
+                Package.objects.get(slug=it["slug"]).pages.set(Page.objects.filter(slug__in=it["pages"]))
+        for base, it in data["reviews"]:
+            Review.objects.update_or_create(name=it["name"], trip=it.get("trip", ""),
+                                            defaults={k: v for k, v in it.items() if k in REVIEW_FIELDS})
         for base, it in data["gallery"]:
             self._gallery(base, it)
         for base, it in data["blog"]:
             self._post(base, it)
         self.stdout.write(self.style.SUCCESS(
             f"Done: {len(data['tours'])} tours, {len(data['destinations'])} destinations, "
-            f"{len(data['faqs'])} FAQs, {len(data['pages'])} pages, {len(data['gallery'])} gallery photos, {len(data['blog'])} blog posts."))
+            f"{len(data['faqs'])} FAQs, {len(data['pages'])} pages, {len(data['gallery'])} gallery photos, "
+            f"{len(data['blog'])} blog posts, {len(data['reviews'])} reviews."))
 
     # ---- helpers
     def _image(self, obj, value, base, name):
@@ -136,6 +145,8 @@ class Command(BaseCommand):
         self.stdout.write(f"  {'+' if new else '~'} tour: {obj.title}")
 
     def _faq(self, it):
+        if it.get("category") not in dict(FAQ_GROUPS):
+            raise CommandError(f"FAQ {it.get('question')}: category must be one of {', '.join(dict(FAQ_GROUPS))}")
         FAQ.objects.update_or_create(category=it["category"], question=it["question"],
                                      defaults={"answer": it["answer"], "sort_order": it.get("sort_order", 100)})
 
@@ -143,7 +154,12 @@ class Command(BaseCommand):
     def _page(self, base, it):
         fields = self._fields(it, PAGE_FIELDS - {"slug"})
         obj, new = Page.objects.update_or_create(slug=it["slug"], defaults=fields)
-        self._image(obj, it.get("image"), base, f"page-{obj.slug}")
+        if "tours" in it:
+            for tour in Package.objects.filter(slug__in=it["tours"]):
+                tour.pages.add(obj)
+        if "destinations" in it:
+            obj.destinations.set(Destination.objects.filter(slug__in=it["destinations"]))
+        self._image(obj, it.get("image"), base, f"page-{obj.slug.replace('/', '-')}")
         self.stdout.write(f"  {'+' if new else '~'} page: {obj.title}")
 
     def _gallery(self, base, it):

@@ -3,7 +3,7 @@
   <div class="wild-sticky">
     <div class="container wild-head">
       <div>
-        <p class="eyebrow eyebrow-light">Wanyamapori · Wildlife</p>
+        <p class="eyebrow eyebrow-light">Wildlife</p>
         <h2>Meet the <em>locals</em></h2>
       </div>
       <p>From the Big Five in Ngorongoro Crater to a million wildebeest on the move – this is who you'll meet on safari.</p>
@@ -22,8 +22,8 @@
           </div>
         </article>
         {% endfor %}
-        <a class="wild-card wild-end" href="{% url 'tours:category' 'tanzania-safaris' %}">
-          <span class="hand">Twende porini!</span>
+        <a class="wild-card wild-end" href="{{ 'tanzania-safaris'|hub_url }}">
+          <span class="hand">Into the wild</span>
           <strong>Ready to meet them?</strong>
           <span class="btn btn-gold">See our safaris {% include "tours/_icon.html" with name="arrow" %}</span>
         </a>

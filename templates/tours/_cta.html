@@ -15,12 +15,12 @@
     </g>
   </svg>
   <div class="container sun-copy reveal">
-    <span class="hand">Alfajiri kwenye Paa la Afrika</span>
-    <h2>{{ cta_title|default:"Ready to watch the sun rise over all of Africa?" }}</h2>
-    <p>{{ cta_text|default:"Tell us your dates and group size on WhatsApp – we reply fast and plan every detail with you, from airport pickup to the summit." }}</p>
+    <span class="hand">{{ SITE_TAGLINE }}</span>
+    <h2>{{ cta_title|default:"Your Tanzania journey starts with a conversation." }}</h2>
+    <p>{{ cta_text|default:"Tell us when you would like to travel, who is coming and what you hope to experience. Our team will work with you to develop a practical itinerary and a clear quotation." }}</p>
     <div class="sun-actions">
-      <a class="btn btn-wa btn-lg" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} Chat on WhatsApp</a>
-      <a class="btn btn-ghost btn-lg" href="{% url 'tours:contact' %}">Contact us</a>
+      <a class="btn btn-gold btn-lg" href="/plan-your-trip/">Request a Tailor-Made Quote</a>
+      <a class="btn btn-wa btn-lg" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} Chat with Our Team</a>
     </div>
     <small>{{ CONTACT_PHONE }} · {{ CONTACT_EMAIL }}</small>
   </div>

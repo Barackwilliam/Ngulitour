@@ -2,21 +2,21 @@
 <section class="xh xh-bino" data-bino aria-label="Safari – spot the Big Five">
   <div class="bino-view" aria-hidden="true">
     <div class="bino-lens">
-      <img src="{% static 'img/slides/lions.jpg' %}" alt="" class="is-on" data-bino-img="Simba · 120 m" fetchpriority="high" decoding="async">
-      <img src="{% static 'img/slides/elephants.jpg' %}" alt="" data-bino-img="Tembo · 300 m" decoding="async">
-      <img src="{% static 'img/wild/punda.jpg' %}" alt="" data-bino-img="Punda milia · 90 m" decoding="async">
+      <img src="{% static 'img/slides/lions.jpg' %}" alt="" class="is-on" data-bino-img="Lion · 120 m" fetchpriority="high" decoding="async">
+      <img src="{% static 'img/slides/elephants.jpg' %}" alt="" data-bino-img="Elephant · 300 m" decoding="async">
+      <img src="{% static 'img/wild/punda.jpg' %}" alt="" data-bino-img="Zebra · 90 m" decoding="async">
     </div>
     <div class="bino-ring"></div>
-    <div class="bino-hud"><span class="bino-target"></span><span data-bino-label>Simba · 120 m</span></div>
+    <div class="bino-hud"><span class="bino-target"></span><span data-bino-label>Lion · 120 m</span></div>
   </div>
   <div class="container bino-copy">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'tours:home' %}">Home</a> <span>/</span> Safari</nav>
-    <small>Serengeti · Ngorongoro · Tarangire · Manyara</small>
-    <h1>Spot the <em>Big Five</em></h1>
-    <p>{{ info.intro }}</p>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'tours:home' %}">Home</a> <span>/</span> {% if page %}{% for label, url in crumbs %}<a href="{{ url }}">{{ label }}</a> <span>/</span> {% endfor %}{{ page.label }}{% else %}Safari{% endif %}</nav>
+    <small>Serengeti · Ngorongoro · Ruaha · Nyerere · Katavi</small>
+    <h1{% if page %} class="h1-long"{% endif %}>{% if page %}{{ page.title }}{% else %}Spot the <em>Big Five</em>{% endif %}</h1>
+    <p>{% if page %}{{ page.subtitle }}{% else %}{{ info.intro }}{% endif %}</p>
     <div class="xh-actions">
       <a class="btn btn-gold btn-lg" href="#trips">See safaris {% include "tours/_icon.html" with name="arrow" %}</a>
-      <a class="btn btn-ghost btn-lg" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} Plan with us</a>
+      <a class="btn btn-ghost btn-lg" href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener">{% include "tours/_icon.html" with name="whatsapp" %} Chat with Our Team</a>
     </div>
   </div>
 </section>

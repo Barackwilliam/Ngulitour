@@ -1,9 +1,9 @@
 {% load static %}<section class="section why-section">
   <div class="container">
     <div class="section-head section-head-center reveal">
-      <span class="why-kicker">Kwa nini sisi?</span>
-      <h2>{{ why_title|default:"Why NGULI" }}</h2>
-      <p class="muted">Local expertise, safety, authenticity and professionalism – on every journey.</p>
+      <span class="why-kicker">{{ SITE_TAGLINE }}</span>
+      <h2>{{ why_title|default:"Why travel with NGULI?" }}</h2>
+      <p class="muted">NGULI is a Swahili word for expert, master or professional – and that is exactly what you get: authentic experiences with professional local guides born and raised in the shadow of Mount Kilimanjaro.</p>
     </div>
   </div>
   <div class="why-rail" data-rail>
@@ -27,7 +27,7 @@
       <li>{% include "tours/_icon.html" with name="check" %} Licensed guides</li>
       <li>{% include "tours/_icon.html" with name="check" %} Tanzania registered</li>
       <li>{% include "tours/_icon.html" with name="check" %} Airport transfers</li>
-      <li>{% include "tours/_icon.html" with name="check" %} Fast replies on WhatsApp</li>
+      <li>{% include "tours/_icon.html" with name="check" %} 24/7 local support</li>
     </ul>
   </div>
 </section>

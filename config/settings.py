@@ -97,6 +97,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "tours.context_processors.site",
             ],
+            "builtins": ["tours.templatetags.tours_extras"],
         },
     },
 ]
@@ -174,16 +175,24 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 SITE_NAME = env("SITE_NAME", "NGULI Treks & Safari Ltd")
 BRAND_MAIN = env("BRAND_MAIN", "NGULI")
 BRAND_SUB = env("BRAND_SUB", "Treks & Safari")
-SITE_TAGLINE = env("SITE_TAGLINE", "Your Local Tanzania DMC – From Kilimanjaro to Serengeti, Zanzibar and Beyond.")
+SITE_TAGLINE = env("SITE_TAGLINE", "Authentic Tanzania. Expertly Guided.")
 WHATSAPP_NUMBER = env("WHATSAPP_NUMBER", "255792288100")          # digits only, with country code
 CONTACT_PHONE = env("CONTACT_PHONE", "+255 792 288 100")          # WhatsApp line
 OFFICE_PHONE = env("OFFICE_PHONE", "+255 682 288 100")
+OFFICE_PHONE_2 = env("OFFICE_PHONE_2", "+255 792 993 907")
 CONTACT_EMAIL = env("CONTACT_EMAIL", "info@ngulitours.com")
 INSTAGRAM_URL = env("INSTAGRAM_URL", "")
 FACEBOOK_URL = env("FACEBOOK_URL", "")
 TRIPADVISOR_URL = env("TRIPADVISOR_URL", "")
-LOCATION = env("LOCATION", "Kiusa, Moshi, Kilimanjaro, Tanzania")
+LOCATION = env("LOCATION", "Kiusa Street, Moshi, Kilimanjaro, Tanzania")
 CITY = "Moshi"
+
+# Prices stay in the admin but are hidden on the site ("Price on request") unless SHOW_PRICES=True.
+SHOW_PRICES = env_bool("SHOW_PRICES", False)
+# Public address used for canonical links, social previews and the sitemap (no trailing slash).
+SITE_URL = env("SITE_URL").rstrip("/")   # e.g. https://www.ngulitours.com once the domain is live; empty = current host
+GA4_ID = env("GA4_ID")                                   # Google Analytics 4, loaded only after cookie consent
+GOOGLE_SITE_VERIFICATION = env("GOOGLE_SITE_VERIFICATION")   # Search Console meta tag value
 
 # Quote requests are saved in the admin; with EMAIL_HOST set they are also emailed to ENQUIRY_EMAIL.
 EMAIL_HOST = env("EMAIL_HOST")
@@ -259,6 +268,11 @@ UNFOLD = {
                 {"title": "Dashboard", "icon": "space_dashboard", "link": reverse_lazy("admin:index")},
                 {"title": "View website", "icon": "open_in_new", "link": "/", "active": False},
             ]},
+            {"title": "Enquiries", "separator": True, "items": [
+                _nav("New enquiries", "mark_email_unread", "enquiry", "?status__exact=new"),
+                _nav("All enquiries", "mail", "enquiry"),
+                _nav("Travel trade (B2B)", "handshake", "enquiry", "?kind__exact=partner"),
+            ]},
             {"title": "Quick add", "separator": True, "items": [
                 _add("New tour", "add_location_alt", "package"),
                 _add("Write a blog post", "edit_note", "blogpost"),
@@ -274,17 +288,20 @@ UNFOLD = {
                 _nav("Day trips", "wb_sunny", "package", "?category__exact=day-trips"),
                 _nav("Culture & community", "diversity_3", "package", "?category__exact=cultural-tours"),
                 _nav("Combined tours", "join_inner", "package", "?category__exact=combined-tours"),
+                _nav("Mountain hikes", "hiking", "package", "?category__exact=mountain-hikes"),
                 _nav("Hidden tours", "visibility_off", "package", "?is_active__exact=0"),
             ]},
             {"title": "Trip info", "separator": True, "items": [
                 _nav("Destinations", "map", "destination"),
                 _nav("FAQs", "help", "faq"),
+                _nav("Guest reviews", "reviews", "review"),
             ]},
             {"title": "Content", "separator": True, "items": [
                 _nav("Blog posts", "article", "blogpost"),
                 _nav("Blog drafts", "draft", "blogpost", "?is_published__exact=0"),
                 _nav("Blog categories", "label", "blogcategory"),
                 _nav("Pages", "description", "page"),
+                _nav("Landing pages", "dashboard", "page", "?layout__exact=landing"),
                 _nav("Gallery", "photo_library", "galleryphoto"),
             ]},
             {"title": "Account", "separator": True, "items": [

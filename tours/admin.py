@@ -5,7 +5,7 @@ from unfold.admin import ModelAdmin, StackedInline, TabularInline
 from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 from django.utils.html import format_html
 
-from .models import BlogCategory, BlogPost, FAQ, Destination, GalleryPhoto, Inclusion, ItineraryDay, Package, Page, PriceTier
+from .models import BlogCategory, BlogPost, Enquiry, FAQ, Review, Destination, GalleryPhoto, Inclusion, ItineraryDay, Package, Page, PriceTier
 
 admin.site.site_header = "NGULI Treks & Safari – Admin"
 admin.site.site_title = "NGULI Treks & Safari"
@@ -49,7 +49,7 @@ class PackageAdmin(ModelAdmin):
     list_filter = ("category", "is_featured", "is_active")
     search_fields = ("title", "subtitle", "summary")
     prepopulated_fields = {"slug": ("title",)}
-    filter_horizontal = ("destinations",)
+    filter_horizontal = ("destinations", "pages")
     inlines = [PriceTierInline, ItineraryDayInline, InclusionInline]
     readonly_fields = ("preview_large",)
     fieldsets = (
@@ -57,8 +57,10 @@ class PackageAdmin(ModelAdmin):
         ("Short text", {"classes": ["tab"], "fields": ("summary", "why")}),
         ("Full description", {"classes": ["tab"], "fields": ("overview", "highlights")}),
         ("Key facts", {"classes": ["tab"], "fields": ("difficulty", "max_altitude", "accommodation", "best_for", "best_time",
-                                  "destinations")}),
-        ("Price", {"classes": ["tab"], "fields": ("price_from", "price_note", "tips_note", "extra_notes")}),
+                                  "start_point", "end_point", "meals", "transport", "destinations", "pages")}),
+        ("Price", {"classes": ["tab"], "fields": ("price_from", "price_note", "tips_note", "extra_notes"),
+                   "description": "Prices are hidden on the website (\"Price on request\") unless SHOW_PRICES is switched on."}),
+        ("SEO", {"classes": ["tab"], "fields": ("seo_title", "seo_description")}),
         ("Photo", {"classes": ["tab"], "fields": ("image", "preview_large")}),
         ("Display", {"classes": ["tab"], "fields": ("is_featured", "is_active", "sort_order")}),
     )
@@ -74,16 +76,17 @@ class PackageAdmin(ModelAdmin):
 
 @admin.register(Destination)
 class DestinationAdmin(ModelAdmin):
-    list_display = ("preview", "name", "kind", "size", "is_active", "sort_order")
+    list_display = ("preview", "name", "region", "kind", "is_active", "sort_order")
     list_display_links = ("preview", "name")
     list_editable = ("is_active", "sort_order")
-    list_filter = ("kind",)
+    list_filter = ("region", "kind")
     prepopulated_fields = {"slug": ("name",)}
     readonly_fields = ("preview_large",)
     fieldsets = (
-        ("Basics", {"classes": ["tab"], "fields": ("name", "slug", "swahili", "kind", "tagline")}),
+        ("Basics", {"classes": ["tab"], "fields": ("name", "slug", "swahili", "kind", "region", "tagline")}),
         ("Text", {"classes": ["tab"], "fields": ("intro", "body", "highlights", "wildlife")}),
         ("Facts", {"classes": ["tab"], "fields": ("size", "known_for", "best_time", "map_key")}),
+        ("SEO", {"classes": ["tab"], "fields": ("seo_title", "seo_description")}),
         ("Photo", {"classes": ["tab"], "fields": ("image", "preview_large")}),
         ("Display", {"classes": ["tab"], "fields": ("is_active", "sort_order")}),
     )
@@ -150,22 +153,70 @@ class BlogPostAdmin(ModelAdmin):
 
 @admin.register(Page)
 class PageAdmin(ModelAdmin):
-    list_display = ("title", "slug", "show_in_footer", "is_active", "sort_order", "updated_at")
+    list_display = ("title", "address", "layout", "show_in_footer", "is_active", "sort_order", "updated_at")
+    list_display_links = ("title",)
     list_editable = ("show_in_footer", "is_active", "sort_order")
-    search_fields = ("title", "body")
-    prepopulated_fields = {"slug": ("title",)}
+    list_filter = ("layout", "is_active", "show_in_footer", "form")
+    search_fields = ("title", "slug", "intro", "body")
+    filter_horizontal = ("destinations",)
+    readonly_fields = ("preview_large", "page_tours")
+    ordering = ("slug",)
     fieldsets = (
-        ("Basics", {"classes": ["tab"], "fields": ("title", "slug", "subtitle", "is_active", "show_in_footer", "sort_order")}),
-        ("Text", {"classes": ["tab"], "fields": ("body",), "description": "Simple Markdown: ## Heading, - list item, **bold**, [link](/contact/)."}),
-        ("Photo & SEO", {"classes": ["tab"], "fields": ("image", "seo_title", "seo_description")}),
+        ("Basics", {"classes": ["tab"], "fields": ("title", "slug", "nav_title", "eyebrow", "subtitle", "layout",
+                                                   "is_active", "show_in_footer", "sort_order")}),
+        ("Text", {"classes": ["tab"], "fields": ("intro", "body"),
+                  "description": "Simple Markdown: ## Heading, ### Subheading, - list item, **bold**, [link](/contact/)."}),
+        ("Tours & places", {"classes": ["tab"], "fields": ("category", "page_tours", "destinations"),
+                            "description": "Choose a trip family to list all of its tours, or add this page to single "
+                                           "tours from the tour's own Key facts tab."}),
+        ("Hero & form", {"classes": ["tab"], "fields": ("hero", "image", "preview_large", "form", "cta_title")}),
+        ("SEO", {"classes": ["tab"], "fields": ("seo_title", "seo_description")}),
     )
 
-    def formfield_for_dbfield(self, db_field, request, **kwargs):
-        field = super().formfield_for_dbfield(db_field, request, **kwargs)
-        if db_field.name == "slug":
-            field.help_text = "The page address, e.g. booking-conditions → /booking-conditions/"
-        return field
+    @admin.display(description="Address")
+    def address(self, obj):
+        return format_html('<a href="{}" target="_blank">{}</a>', obj.get_absolute_url(), obj.get_absolute_url())
 
+    @admin.display(description="Current photo")
+    def preview_large(self, obj):
+        return thumb(obj.image, 160)
+
+    @admin.display(description="Tours added to this page")
+    def page_tours(self, obj):
+        return ", ".join(t.title for t in obj.tours.all()) or "—"
+
+
+@admin.register(Enquiry)
+class EnquiryAdmin(ModelAdmin):
+    list_display = ("name", "kind", "status", "contact", "summary", "created_at")
+    list_editable = ("status",)
+    list_filter = ("status", "kind", "created_at")
+    search_fields = ("name", "email", "phone", "company", "message", "tour")
+    date_hierarchy = "created_at"
+    readonly_fields = ("created_at", "page", "privacy_ok")
+    fieldsets = (
+        ("Contact", {"classes": ["tab"], "fields": ("kind", "status", "name", "email", "phone", "country", "created_at",
+                                                     "page", "privacy_ok")}),
+        ("Trip", {"classes": ["tab"], "fields": ("tour", "travel_date", "flexible_dates", "adults", "children",
+                                                  "interests", "duration", "accommodation", "budget", "travel_style")}),
+        ("Travel trade", {"classes": ["tab"], "fields": ("company", "website", "market", "volume", "services")}),
+        ("Message & notes", {"classes": ["tab"], "fields": ("message", "notes")}),
+    )
+
+    @admin.display(description="Contact")
+    def contact(self, obj):
+        return obj.email or obj.phone
+
+    @admin.display(description="About")
+    def summary(self, obj):
+        return obj.tour or obj.company or obj.interests[:50] or "—"
+
+
+@admin.register(Review)
+class ReviewAdmin(ModelAdmin):
+    list_display = ("name", "trip", "rating", "source", "is_active", "sort_order")
+    list_editable = ("is_active", "sort_order")
+    search_fields = ("name", "trip", "text")
 
 
 # Users & groups in the same theme.
@@ -191,15 +242,16 @@ def dashboard_callback(request, context):
     url = lambda name: reverse(f"admin:tours_{name}")  # noqa: E731
     context.update({
         "stats": [
+            {"label": "New enquiries", "value": Enquiry.objects.filter(status=Enquiry.Status.NEW).count(), "icon": "mail",
+             "link": url("enquiry_changelist") + "?status__exact=new", "note": f"{Enquiry.objects.count()} in total",
+             "warn": Enquiry.objects.filter(status=Enquiry.Status.NEW).exists()},
             {"label": "Tours", "value": Package.objects.filter(is_active=True).count(), "icon": "landscape",
-             "link": url("package_changelist"), "note": f"{Package.objects.filter(price_from__isnull=True).count()} without a price",
-             "warn": Package.objects.filter(price_from__isnull=True).exists()},
+             "link": url("package_changelist"), "note": f"{Page.objects.filter(is_active=True).count()} pages"},
             {"label": "Destinations", "value": Destination.objects.filter(is_active=True).count(), "icon": "map",
              "link": url("destination_changelist"), "note": "parks, mountains, towns"},
             {"label": "Blog posts", "value": BlogPost.objects.filter(is_published=True).count(), "icon": "article",
              "link": url("blogpost_changelist"), "note": f"{BlogPost.objects.filter(is_published=False).count()} drafts"},
-            {"label": "Gallery photos", "value": GalleryPhoto.objects.filter(is_active=True).count(),
-             "icon": "photo_library", "link": url("galleryphoto_changelist"), "note": "shown on /gallery/"},
+
         ],
         "shortcuts": [
             {"label": "Add a tour", "note": "Itinerary, prices, photo", "icon": "add_location_alt",
@@ -208,7 +260,7 @@ def dashboard_callback(request, context):
              "image": "img/safari.jpg", "link": url("blogpost_add")},
             {"label": "Upload photos", "note": "Gallery on /gallery/", "icon": "add_photo_alternate",
              "image": "img/zanzibar.jpg", "link": url("galleryphoto_add")},
-            {"label": "Edit pages", "note": "Booking terms, packing list", "icon": "description",
+            {"label": "Edit pages", "note": "Hubs, routes, legal pages", "icon": "description",
              "image": "img/slides/maasai.jpg", "link": url("page_changelist")},
         ],
         "recent_tours": Package.objects.order_by("-id")[:6],

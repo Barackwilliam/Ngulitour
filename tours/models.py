@@ -1,5 +1,6 @@
 import re
 
+from django.core.validators import RegexValidator
 from django.db import models
 from django.urls import reverse
 
@@ -13,6 +14,7 @@ class Category(models.TextChoices):
     DAY_TRIP = "day-trips", "Day Trips"
     CULTURE = "cultural-tours", "Culture & Community"
     COMBO = "combined-tours", "Combined Tours"
+    HIKES = "mountain-hikes", "Mountain Hikes"
 
 
 CATEGORY_INFO = {
@@ -50,6 +52,11 @@ CATEGORY_INFO = {
         "intro": "Maasai, Chagga, Hadzabe and Datoga experiences, village visits, food and coffee culture – "
                  "community tourism that benefits local families.",
     },
+    Category.HIKES: {
+        "title": "Mountain Hikes",
+        "tagline": "Oldonyo Lengai, the Pare and Usambara Mountains.",
+        "intro": "Volcano climbs and highland walks away from the main routes.",
+    },
     Category.COMBO: {
         "title": "Combined Tours",
         "tagline": "Safari + Zanzibar, Kilimanjaro + Safari and more.",
@@ -74,10 +81,17 @@ class Destination(models.Model):
         ZANZIBAR = "zanzibar", "Zanzibar & coast"
         TOWN = "town", "Town"
 
+    class Region(models.TextChoices):
+        NORTH = "north", "Northern Tanzania"
+        SOUTH = "south", "Southern Tanzania"
+        WEST = "west", "Western Tanzania"
+        COAST = "coast", "Coast & islands"
+
     name = models.CharField(max_length=100)
     slug = models.SlugField(max_length=120, unique=True)
     swahili = models.CharField(max_length=100, blank=True, help_text="Swahili name or meaning")
     kind = models.CharField(max_length=20, choices=Kind.choices, default=Kind.PARK)
+    region = models.CharField(max_length=20, choices=Region.choices, blank=True)
     tagline = models.CharField(max_length=180)
     intro = models.TextField(help_text="Opening paragraph.")
     body = models.TextField(blank=True, help_text="More paragraphs, separated by an empty line.")
@@ -135,6 +149,8 @@ class Package(models.Model):
     difficulty = models.CharField(max_length=20, choices=Difficulty.choices, blank=True)
     best_time = models.CharField(max_length=200, blank=True)
     destinations = models.ManyToManyField(Destination, blank=True, related_name="packages")
+    pages = models.ManyToManyField("Page", blank=True, related_name="tours",
+                                   help_text="Also list this tour on these pages (e.g. Machame Route, Private Safaris)")
     nights = models.PositiveSmallIntegerField(null=True, blank=True)
     start_point = models.CharField(max_length=100, blank=True, help_text='e.g. "Kilimanjaro Airport (JRO)"')
     end_point = models.CharField(max_length=100, blank=True)
@@ -247,8 +263,11 @@ class Inclusion(models.Model):
         return self.text
 
 
+FAQ_GROUPS = [("general", "General")] + Category.choices
+
+
 class FAQ(models.Model):
-    category = models.CharField(max_length=20, choices=Category.choices, db_index=True)
+    category = models.CharField(max_length=20, choices=FAQ_GROUPS, db_index=True)
     question = models.CharField(max_length=200)
     answer = models.TextField()
     sort_order = models.PositiveSmallIntegerField(default=100)
@@ -286,15 +305,49 @@ class GalleryPhoto(models.Model):
 
 
 
+PAGE_PATH = RegexValidator(r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)*$",
+                           "Use lowercase words with dashes; separate levels with / (e.g. kilimanjaro-climbing/machame-route).")
+
+
 class Page(models.Model):
-    """Simple text pages added from the admin (e.g. booking conditions, privacy policy, packing list).
+    """Every editable page of the site: section hubs (Kilimanjaro Climbing, Tanzania Safaris …), their sub-pages
+    (Machame Route, Southern Circuit …) and text pages (Booking Conditions, Privacy Policy …).
+    The address can have levels: "kilimanjaro-climbing/machame-route" → /kilimanjaro-climbing/machame-route/.
     Body uses simple Markdown: ## heading, ### subheading, - list item, **bold**, [text](link)."""
-    title = models.CharField(max_length=120)
-    slug = models.SlugField(max_length=140, unique=True, help_text="The page address: /<slug>/")
-    subtitle = models.CharField(max_length=200, blank=True)
+
+    class Layout(models.TextChoices):
+        LANDING = "landing", "Landing page (intro, tours, sub-pages, FAQs)"
+        TEXT = "text", "Text page (legal, guides)"
+
+    class Hero(models.TextChoices):
+        PHOTO = "", "Photo"
+        EXPEDITION = "expedition", "Kilimanjaro expedition"
+        BINOCULAR = "binocular", "Safari binoculars"
+        TOPO = "topo", "Mountain map"
+
+    class Form(models.TextChoices):
+        NONE = "", "No form"
+        TRAVELLER = "traveller", "Trip enquiry form"
+        PARTNER = "partner", "Travel-trade (B2B) form"
+
+    title = models.CharField(max_length=120, help_text="The H1 heading of the page")
+    slug = models.CharField(max_length=160, unique=True, validators=[PAGE_PATH],
+                            help_text="The page address, e.g. booking-conditions → /booking-conditions/ or "
+                                      "kilimanjaro-climbing/machame-route → /kilimanjaro-climbing/machame-route/")
+    nav_title = models.CharField(max_length=60, blank=True, help_text="Shorter name for menus and cards (optional)")
+    eyebrow = models.CharField(max_length=60, blank=True, help_text="Small label above the title")
+    subtitle = models.CharField(max_length=240, blank=True, help_text="One line under the title")
+    intro = models.TextField(blank=True, help_text="Opening paragraph(s), shown large")
     body = models.TextField(blank=True)
     image = models.ImageField(upload_to="pages/", blank=True)
-    show_in_footer = models.BooleanField(default=True)
+    layout = models.CharField(max_length=10, choices=Layout.choices, default=Layout.TEXT)
+    hero = models.CharField(max_length=12, choices=Hero.choices, blank=True, default="")
+    category = models.CharField(max_length=20, choices=Category.choices, blank=True,
+                                help_text="Also list every tour of this trip family, and its FAQs")
+    destinations = models.ManyToManyField(Destination, blank=True, related_name="pages")
+    form = models.CharField(max_length=10, choices=Form.choices, blank=True, default="")
+    cta_title = models.CharField(max_length=120, blank=True)
+    show_in_footer = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
     sort_order = models.PositiveSmallIntegerField(default=100)
     seo_title = models.CharField(max_length=70, blank=True)
@@ -305,10 +358,36 @@ class Page(models.Model):
         ordering = ["sort_order", "title"]
 
     def __str__(self):
-        return self.title
+        return f"/{self.slug}/ – {self.title}"
 
     def get_absolute_url(self):
-        return reverse("tours:slug", args=[self.slug])
+        return f"/{self.slug}/"
+
+    @property
+    def label(self):
+        return self.nav_title or self.title
+
+    @property
+    def depth(self):
+        return self.slug.count("/")
+
+    @property
+    def parent_slug(self):
+        from .redirects import PAGE_ALIASES
+        parent = self.slug.rsplit("/", 1)[0] if "/" in self.slug else ""
+        return PAGE_ALIASES.get(parent, parent)
+
+    def children(self):
+        from .redirects import PAGE_ALIASES
+        prefixes = [self.slug] + [alias for alias, hub in PAGE_ALIASES.items() if hub == self.slug]
+        query = models.Q()
+        for prefix in prefixes:
+            query |= models.Q(slug__startswith=prefix + "/")
+        return [p for p in Page.objects.filter(query, is_active=True) if p.parent_slug == self.slug]
+
+    @property
+    def intro_paragraphs(self):
+        return paragraphs(self.intro)
 
 
 class BlogCategory(models.Model):
@@ -354,3 +433,71 @@ class BlogPost(models.Model):
     @property
     def reading_minutes(self):
         return max(1, round(len(self.body.split()) / 200))
+
+
+class Enquiry(models.Model):
+    """Trip and travel-trade requests sent from the website forms."""
+
+    class Kind(models.TextChoices):
+        TRAVELLER = "traveller", "Trip enquiry"
+        PARTNER = "partner", "Travel trade (B2B)"
+
+    class Status(models.TextChoices):
+        NEW = "new", "New"
+        REPLIED = "replied", "Replied"
+        BOOKED = "booked", "Booked"
+        CLOSED = "closed", "Closed"
+
+    kind = models.CharField(max_length=10, choices=Kind.choices, default=Kind.TRAVELLER)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.NEW)
+    name = models.CharField("Full name / contact person", max_length=120)
+    email = models.EmailField(blank=True)
+    phone = models.CharField("Phone / WhatsApp", max_length=40, blank=True)
+    country = models.CharField(max_length=80, blank=True)
+    # traveller
+    travel_date = models.CharField("Travel dates", max_length=80, blank=True)
+    flexible_dates = models.BooleanField(default=False)
+    adults = models.PositiveSmallIntegerField(null=True, blank=True)
+    children = models.CharField("Children and ages", max_length=80, blank=True)
+    interests = models.CharField("Destinations / interests", max_length=255, blank=True)
+    duration = models.CharField(max_length=40, blank=True)
+    accommodation = models.CharField(max_length=40, blank=True)
+    budget = models.CharField(max_length=40, blank=True)
+    travel_style = models.CharField("Private or joining group", max_length=40, blank=True)
+    tour = models.CharField("Tour / page", max_length=160, blank=True)
+    # travel trade
+    company = models.CharField("Agency / company", max_length=120, blank=True)
+    website = models.CharField(max_length=160, blank=True)
+    market = models.CharField("Client market", max_length=120, blank=True)
+    volume = models.CharField("Expected group size / volume", max_length=120, blank=True)
+    services = models.CharField("Services requested", max_length=255, blank=True)
+    message = models.TextField(blank=True)
+    privacy_ok = models.BooleanField(default=False)
+    page = models.CharField(max_length=200, blank=True, help_text="The page the form was sent from")
+    created_at = models.DateTimeField(auto_now_add=True)
+    notes = models.TextField("Internal notes", blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name_plural = "Enquiries"
+
+    def __str__(self):
+        return f"{self.name} – {self.get_kind_display()} ({self.created_at:%d %b %Y})"
+
+
+class Review(models.Model):
+    """Real guest reviews only (copied with permission, e.g. from TripAdvisor or Google)."""
+    name = models.CharField(max_length=80, help_text='e.g. "Anna, Germany"')
+    trip = models.CharField(max_length=120, blank=True, help_text='e.g. "7-Day Machame Route, March 2026"')
+    text = models.TextField()
+    rating = models.PositiveSmallIntegerField(default=5)
+    source = models.CharField(max_length=40, blank=True, help_text='e.g. "TripAdvisor" or "Google"')
+    source_url = models.URLField(blank=True)
+    is_active = models.BooleanField(default=True)
+    sort_order = models.PositiveSmallIntegerField(default=100)
+
+    class Meta:
+        ordering = ["sort_order", "-id"]
+
+    def __str__(self):
+        return f"{self.name}: {self.text[:40]}"

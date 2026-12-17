@@ -2,7 +2,7 @@
   <div class="container">
     <div class="section-head reveal">
       <div>
-        <p class="eyebrow">Ramani inayoongea · The talking map</p>
+        <p class="eyebrow">The talking map</p>
         <h2>Let the map tell you about Tanzania</h2>
         <p class="muted">Tap any place on the map and it will tell you its story. Or press play for the full tour, from Kilimanjaro to the Serengeti.</p>
       </div>
@@ -120,7 +120,7 @@
           <g transform="translate(36 610)" class="map-cartouche">
             <rect width="250" height="82" rx="6" fill="#f8efdb" stroke="#3b2a17" stroke-width="2"/>
             <rect x="5" y="5" width="240" height="72" rx="4" fill="none" stroke="#b5601e" stroke-width="1" stroke-dasharray="4 3"/>
-            <text class="ct-title" x="125" y="38" text-anchor="middle">Ramani ya Safari</text>
+            <text class="ct-title" x="125" y="38" text-anchor="middle">Safari Map</text>
             <text class="ct-sub" x="125" y="60" text-anchor="middle">Northern Tanzania · NGULI Treks &amp; Safari</text>
           </g>
           <g transform="translate(36 588)" class="map-scale">
@@ -149,7 +149,7 @@
           <span class="map-card-fact" data-mc-fact>Tap a place on the map</span>
         </div>
         <div class="map-card-body">
-          <p class="eyebrow" data-mc-sw>Karibu Tanzania</p>
+          <p class="eyebrow" data-mc-sw>Northern Tanzania</p>
           <h3 data-mc-name>Where will your story begin?</h3>
           <p data-mc-say>Every pin on this map has something to tell you. Tap one to hear about the mountain, the town or the park, and see the trips that go there.</p>
           <a class="map-more" href="{% url 'tours:destinations' %}" data-mc-more>Read the full story of each place →</a>
@@ -158,7 +158,7 @@
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
               <span data-mc-listen-label>Listen</span>
             </button>
-            <a class="link-arrow" href="{% url 'tours:category' 'kilimanjaro' %}" data-mc-link>Start with Kilimanjaro {% include "tours/_icon.html" with name="arrow" %}</a>
+            <a class="link-arrow" href="{{ 'kilimanjaro'|hub_url }}" data-mc-link>Start with Kilimanjaro {% include "tours/_icon.html" with name="arrow" %}</a>
           </div>
           <div class="map-chips" role="group" aria-label="Places on the map">
             {% for p in places %}<button type="button" data-chip="{{ p.key }}">{{ p.name }}</button>{% endfor %}

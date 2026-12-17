@@ -63,6 +63,6 @@
       </g>
     </svg>
 
-    <a class="summit-cta" href="{% url 'tours:category' 'kilimanjaro' %}" data-summit-cta>Choose your route {% include "tours/_icon.html" with name="arrow" %}</a>
+    <a class="summit-cta" href="{{ 'kilimanjaro'|hub_url }}" data-summit-cta>Choose your route {% include "tours/_icon.html" with name="arrow" %}</a>
   </div>
 </section>

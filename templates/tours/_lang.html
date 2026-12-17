@@ -1,0 +1,16 @@
+<div class="lang{% if drawer %} lang-drawer{% endif %}" data-lang>
+  <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" data-lang-toggle>
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    <span data-lang-current>EN</span>{% if drawer %}<span class="lang-label">Language</span>{% endif %}
+  </button>
+  <ul class="lang-menu" role="menu">
+    <li><button type="button" role="menuitem" data-lang-set="en">English</button></li>
+    <li><button type="button" role="menuitem" data-lang-set="de">Deutsch</button></li>
+    <li><button type="button" role="menuitem" data-lang-set="fr">Français</button></li>
+    <li><button type="button" role="menuitem" data-lang-set="es">Español</button></li>
+    <li><button type="button" role="menuitem" data-lang-set="it">Italiano</button></li>
+    <li><button type="button" role="menuitem" data-lang-set="nl">Nederlands</button></li>
+    <li><button type="button" role="menuitem" data-lang-set="pl">Polski</button></li>
+    <li><button type="button" role="menuitem" data-lang-set="zh-CN">中文</button></li>
+  </ul>
+</div>

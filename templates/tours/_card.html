@@ -9,10 +9,10 @@
     <h3>{{ p.title }}</h3>
     {% if p.subtitle %}<span class="card-sub" style="display:block">{{ p.subtitle }}</span>{% endif %}
     <span class="card-foot">
-      {% if p.price_from %}
+      {% if SHOW_PRICES and p.price_from %}
         <span class="price"><span>From</span><strong>{{ p.price_from|usd }}</strong><small>{{ p.price_note }}</small></span>
       {% else %}
-        <span class="price price-ask"><span>Price</span><strong>On request</strong><small>Ask us on WhatsApp</small></span>
+        <span class="price price-ask"><span>Price</span><strong>On request</strong><small>Ask for a personalised quote</small></span>
       {% endif %}
       <span class="card-go" aria-hidden="true">{% include "tours/_icon.html" with name="arrow" %}</span>
     </span>
