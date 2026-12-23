@@ -24,7 +24,7 @@ MENU = [
      "thumb": "img/slides/maasai.jpg", "note": "Waterfalls, villages & local communities", "category": "day-trips"},
     {"label": "DMC & Travel Trade", "short": "DMC", "hub": "tanzania-dmc-services", "after": ["travel-agency-partners"],
      "thumb": "img/team-gate.jpg", "note": "Ground handling for travel partners"},
-    {"label": "More", "hub": "", "after": ["conservation-community", "beyond-tourism"], "thumb": "img/why/tree.jpg",
+    {"label": "More", "hub": "", "after": ["why-travel-with-nguli", "conservation-community", "beyond-tourism"], "thumb": "img/why/tree.jpg",
      "note": "Conservation, community and more", "links": [
          ("tours:blog", "Travel blog"), ("tours:gallery", "Gallery"), ("tours:about", "About us"),
          ("tours:faqs", "FAQs"), ("tours:contact", "Contact")]},

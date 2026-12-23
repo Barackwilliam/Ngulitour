@@ -13,22 +13,23 @@ from .models import CATEGORY_INFO, FAQ_GROUPS, BlogCategory, BlogPost, Enquiry, 
 from .redirects import CATEGORY_HUBS, DESTINATION_REDIRECTS, PATH_REDIRECTS
 from .showcase import MAP_PLACES, SLIDES, TOUR_ORDER, WILDLIFE, ZONES
 
+# Short cards for the home and About pages; the client's full text is the Page "why-travel-with-nguli".
 WHY_US = [
-    ("team", "Locally owned and operated",
-     "Work directly with a Tanzanian team based in Moshi, close to Mount Kilimanjaro and the northern safari circuit.",
-     "img/why/team.jpg"),
-    ("compass", "Professional local expertise",
-     "Our mountain and safari operations are built around experienced local professionals with over 15 years of "
-     "experience and practical destination knowledge.", "img/why/prices.jpg"),
-    ("route", "Journeys shaped around you",
-     "Choose private or joining-group travel, and discuss budget, mid-range or luxury accommodation according to "
-     "your priorities.", "img/why/safety.jpg"),
-    ("phone", "Local support, 24/7",
-     "Our team coordinates the arrangements agreed in your itinerary and remains your local point of contact – "
-     "24/7 customer support.", "img/why/safety.jpg"),
-    ("tree", "Responsible travel",
-     "We encourage respect for wildlife, natural environments, local cultures and the people whose work makes "
-     "tourism possible.", "img/why/tree.jpg"),
+    ("team", "100% locally owned and operated",
+     "Our company is run by people who were born, raised and live in Tanzania. Travelling with us supports local "
+     "people and communities directly.", "img/why/team.jpg"),
+    ("compass", "Experienced local guides",
+     "Professional mountain and safari guides who know the mountains, wildlife, landscapes, cultures and hidden "
+     "treasures of our country.", "img/why/prices.jpg"),
+    ("route", "Tailor-made adventures",
+     "Personalised itineraries for your interests, travel style and budget – from a private climb or luxury safari "
+     "to budget camping.", "img/why/planning.jpg"),
+    ("phone", "Personal attention, start to finish",
+     "You are never just another booking number. Local support during your trip, with emergency assistance available "
+     "when needed.", "img/why/safety.jpg"),
+    ("tree", "Responsible and sustainable",
+     "We support local employment, community development, conservation and the protection of Tanzania's wildlife "
+     "and natural heritage.", "img/why/tree.jpg"),
 ]
 
 PAGE_CACHE_SECONDS = 600
@@ -350,11 +351,11 @@ def enquiry(request):
                    page=_clip(data.get("page"), "page"))
     for f in fields:
         setattr(item, f, _clip(data.get(f), f))
-    for f in ("adults", "children"):
-        try:
-            setattr(item, f, max(0, min(int(data.get(f) or 0), 999)))
-        except ValueError:
-            pass
+    try:
+        item.adults = max(0, min(int(data.get("adults") or 0), 999))
+    except ValueError:
+        pass
+    item.children = _clip(data.get("children"), "children")     # free text, e.g. "2 (8 and 12)"
     item.interests = _clip(", ".join(data.getlist("interests")), "interests")
     item.services = _clip(", ".join(data.getlist("services")), "services")
     item.save()

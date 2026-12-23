@@ -19,7 +19,7 @@
     <h1>{{ package.title }}</h1>
     {% if package.subtitle %}<p class="lead">{{ package.subtitle }}</p>{% endif %}
     <div class="hero-chips">
-      <span>{% include "tours/_icon.html" with name="clock" %} {{ package.duration_days }} days</span>
+      <span>{% include "tours/_icon.html" with name="clock" %} {{ package.duration_days }} day{{ package.duration_days|pluralize }}</span>
       {% if package.max_altitude %}<span>{% include "tours/_icon.html" with name="mountain" %} {{ package.max_altitude }}</span>{% endif %}
       {% if package.difficulty %}<span>{% include "tours/_icon.html" with name="target" %} {{ package.get_difficulty_display }}</span>{% endif %}
       {% if SHOW_PRICES and package.price_from %}<span>{% include "tours/_icon.html" with name="tag" %} From {{ package.price_from|usd }}</span>{% else %}<span>{% include "tours/_icon.html" with name="tag" %} Price on request</span>{% endif %}
@@ -48,7 +48,7 @@
   <div class="detail-main">
     <section class="block" id="overview">
       <ul class="facts reveal">
-        <li>{% include "tours/_icon.html" with name="clock" %}<span><small>Duration</small>{{ package.duration_days }} days</span></li>
+        <li>{% include "tours/_icon.html" with name="clock" %}<span><small>Duration</small>{{ package.duration_days }} day{{ package.duration_days|pluralize }}</span></li>
         {% if package.max_altitude %}<li>{% include "tours/_icon.html" with name="mountain" %}<span><small>Highest point</small>{{ package.max_altitude }}</span></li>{% endif %}
         {% if package.accommodation %}<li>{% include "tours/_icon.html" with name="bed" %}<span><small>Sleeping</small>{{ package.accommodation }}</span></li>{% endif %}
         {% if package.difficulty %}<li>{% include "tours/_icon.html" with name="target" %}<span><small>Difficulty</small>{{ package.get_difficulty_display }}

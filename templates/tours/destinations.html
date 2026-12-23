@@ -3,12 +3,12 @@
 {% block description %}Serengeti, Ngorongoro Crater, Tarangire, Lake Manyara, Kilimanjaro, Mount Meru, Arusha and Moshi – everything you need to know about the places we visit.{% endblock %}
 {% block content %}
 {% static 'img/slides/crater.jpg' as hero %}
-{% include "tours/_page_hero.html" with image=hero title="Destinations" lead="The parks, mountains and towns of northern Tanzania – and what makes each one special." eyebrow="Where we go" %}
+{% include "tours/_page_hero.html" with image=hero title="Destinations" lead="The parks, mountains, towns and islands of Tanzania – and what makes each one special." eyebrow="Where we go" %}
 
 {% for label, items in groups %}{% if items %}
 <section class="section{% if not forloop.first %} section-tight{% endif %}">
   <div class="container">
-    <div class="section-head reveal"><div><p class="eyebrow">{{ label }}</p><h2>{% if forloop.first %}Wildlife & wild places{% elif label == "Mountains" %}Africa's great peaks{% else %}Where your trip begins{% endif %}</h2></div></div>
+    <div class="section-head reveal"><div><p class="eyebrow">{{ label }}</p><h2>{% if label == "Northern Tanzania" %}Famous parks and great mountains{% elif label == "Southern Tanzania" %}Vast wilderness and river safaris{% elif label == "Western Tanzania" %}Remote lakes, forests and chimpanzee trekking{% elif label == "Coast & islands" %}Indian Ocean beaches, islands and history{% else %}More of Tanzania{% endif %}</h2></div></div>
     <div class="dest-grid">
       {% for d in items %}
       <a class="dest reveal" href="{{ d.get_absolute_url }}">

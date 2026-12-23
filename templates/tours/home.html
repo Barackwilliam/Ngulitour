@@ -1,14 +1,15 @@
 {% extends "base.html" %}{% load static tours_extras %}
 {% block body_class %}page-home{% endblock %}
-{% block head %}{% endblock %}
+{% block title %}Tanzania Safaris & Kilimanjaro Climbing | NGULI Treks & Safari{% endblock %}
+{% block description %}Plan a Tanzania safari, Kilimanjaro climb or Zanzibar holiday with NGULI, a 100% locally owned Moshi-based Tanzanian tour operator and DMC. Private trips, group departures and tailor-made itineraries.{% endblock %}
 {% block content %}
 
 <section class="deck-hero" data-hero aria-label="Where to first?">
   <div class="container dh-grid">
     <div class="dh-copy" data-hero-content>
       <span class="hand">{{ SITE_TAGLINE }}</span>
-      <h1>Discover Tanzania with <em>Local Experts</em></h1>
-      <p class="lead">From the summit of Mount Kilimanjaro to the endless plains of the Serengeti and the beaches of Zanzibar, experience Tanzania with a team that calls this country home.</p>
+      <h1>Tanzania Safaris &amp; Kilimanjaro Climbing with <em>Local Experts</em></h1>
+      <p class="lead">Discover Tanzania with NGULI TREKS &amp; SAFARI, a 100% locally owned Tanzanian tour operator and Destination Management Company based in Moshi.</p>
       <div class="dh-actions">
         <a class="btn btn-dark btn-lg" href="#explore">Explore Tanzania {% include "tours/_icon.html" with name="arrow" %}</a>
         <a class="btn btn-primary btn-lg" href="/plan-your-trip/">Plan Your Trip</a>
@@ -26,7 +27,7 @@
           <span class="sw-stamp sw-no" aria-hidden="true">Next</span>
           <span class="sw-price">{% if SHOW_PRICES and p.price_from %}from {{ p.price_from|usd }}{% else %}Price on request{% endif %}</span>
           <div class="sw-info">
-            <small>{{ p.category_label }} · {{ p.duration_days }} days</small>
+            <small>{{ p.category_label }} · {{ p.duration_days }} day{{ p.duration_days|pluralize }}</small>
             <h2><a href="{{ p.get_absolute_url }}" draggable="false">{{ p.title }}</a></h2>
             <span>{{ p.subtitle|default:p.summary|truncatechars:70 }}</span>
           </div>
@@ -61,8 +62,8 @@
   <dl class="container stats">
     <div><dt><span data-count="5895">5,895</span>m</dt><dd>Uhuru Peak, the Roof of Africa</dd></div>
     <div><dt><span data-count="6">6</span> routes</dt><dd>to the summit of Kilimanjaro</dd></div>
-    <div><dt><span data-count="15">15</span>+ years</dt><dd>of guiding experience</dd></div>
-    <div><dt>24/7</dt><dd>local support in Tanzania</dd></div>
+    <div><dt><span data-count="15">15</span>+ years</dt><dd>of guiding experience in our team</dd></div>
+    <div><dt>100%</dt><dd>locally owned and operated</dd></div>
   </dl>
 </div>
 
@@ -223,12 +224,12 @@
     <div class="about-photos reveal">
       <img src="{% static 'img/summit-team.jpg' %}" alt="Our climbers celebrating at Uhuru Peak" loading="lazy" decoding="async">
       <img src="{% static 'img/team-gate.jpg' %}" alt="Travellers with their NGULI guide" loading="lazy" decoding="async">
-      <span class="stamp">Over 15 years<small>of guiding in Tanzania</small></span>
+      <span class="stamp">Over 15 years<small>of guiding experience in our team</small></span>
     </div>
     <div class="reveal">
       <p class="eyebrow">About us</p>
       <h2>Tanzania is our home. Let us show you.</h2>
-      <p>NGULI TREKS &amp; SAFARI is a 100% locally owned Tanzania tour operator and Destination Management Company based in Moshi. We create professionally organised Kilimanjaro climbs, wildlife safaris, cultural experiences and tailor-made holidays, supported by local knowledge and personal service.</p>
+      <p>NGULI TREKS &amp; SAFARI is a 100% locally owned Tanzania tour operator and Destination Management Company based in Moshi. We organise guided Kilimanjaro climbs, private and joining-group safaris, cultural day trips and tailor-made Zanzibar holidays, with experienced local professionals and clear, personalised quotations.</p>
       <p>NGULI is a Swahili word for expert, master or professional – authentic experiences with professional local guides born and raised in the shadow of Mount Kilimanjaro.</p>
       <a class="btn btn-outline" href="{% url 'tours:about' %}">Our story</a>
     </div>

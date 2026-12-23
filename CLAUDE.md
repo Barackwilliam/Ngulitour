@@ -30,7 +30,7 @@ Faili hili ni "kumbukumbu" ya project. Linasomwa kiotomatiki mwanzoni mwa kila s
 - Usi-commit `.env`, `db.sqlite3`, `media/`, `staticfiles/` au files zenye siri.
 
 ## 📌 Project ni nini
-Website ya **NGULI TREKS & SAFARI LTD**, DMC ya Kitanzania (Kiusa, Moshi, Kilimanjaro): safaris, Kilimanjaro, Mount Meru, Zanzibar, day trips, utamaduni na safari maalum (tailor-made), kwa wasafiri na mawakala wa nje. Lengo: mgeni apate safari na awasiliane (WhatsApp, simu, email). Imetengenezwa na JamiiTek; design imetoka kwenye project ya Kili Wild Adventure (repo tofauti, isiguswe). Domain: **www.ngulitours.com**.
+Website ya **NGULI TREKS & SAFARI LTD**, DMC ya Kitanzania (Kiusa, Moshi, Kilimanjaro): safaris, Kilimanjaro, Mount Meru, Zanzibar, day trips, utamaduni na safari maalum (tailor-made), kwa wasafiri na mawakala wa nje. Lengo: mgeni apate safari na awasiliane (WhatsApp, simu, email). Imetengenezwa na JamiiTek; design imetoka kwenye project ya Kili Wild Adventure (repo tofauti, isiguswe). Domain iliyo live: **www.nguliadventures.com** (ngulitours.com ndiyo ya awali).
 
 ## 🛠️ Tech stack
 - **Lugha:** Python 3.12, Django templates, CSS na JS za kawaida (hakuna build step)
@@ -65,7 +65,7 @@ python manage.py migrate
 python manage.py import_content      # au: import_content content/<faili>.json [--refresh-images]
 python manage.py createsuperuser
 python manage.py runserver
-python manage.py test tours          # tests 13
+python manage.py test tours          # tests 15
 ```
 
 ## 🔑 Environment variables
@@ -84,7 +84,10 @@ python manage.py test tours          # tests 13
 - Maandishi ya mteja (documents mbili: content + blueprint) ndiyo chanzo; URL zinafuata blueprint, za zamani zinapelekwa kwa 301 (`redirects.py`).
 - Bei hazionyeshwi (`SHOW_PRICES=False`): kila safari ni "Price on request"; data ya bei imebaki kwenye DB.
 - Hakuna Kiswahili kwenye site ya umma (mteja aliomba); language switcher ya Google Translate inapakiwa tu mgeni akichagua lugha.
-- Booking Conditions: 30% deposit, salio wiki 3 kabla au cash USD ukifika (utangulizi wa doc); kifungu 4 kinapingana, mteja athibitishe.
+- Booking Conditions, Terms na Privacy ni maandishi ya audit ya mteja (Desemba 2026): 30% deposit, salio wiki 3 kabla, cash USD ukifika kama imekubaliwa kwa maandishi. Usichapishe asilimia za cancellation bila mteja kuidhinisha.
+- Maneno ya kuepuka (audit): "best success rate", "24/7", "untouched", "ideal/best acclimatization", ahadi ya kufika kileleni. "Over 15 years" ni uzoefu wa timu, si umri wa kampuni.
+- "Why travel with NGULI": maandishi kamili ni Page `why-travel-with-nguli`; kadi 5 fupi (home/about) ni `WHY_US` kwenye `tours/views.py`.
+- Kwenye body ya Page, `{email}` inageuka `CONTACT_EMAIL`, ili email iwe moja kila mahali.
 - Maudhui yanaingizwa kwa JSON (`import_content`) yaliyoandikwa na ChatGPT, ili kuokoa token za Claude.
 - Kurasa zote za maudhui ni `Page` (slug ya ngazi, mf. `kilimanjaro-climbing/machame-route`) kwenye catch-all `<path:path>/`; `layout` landing = hub/child yenye tours, destinations, FAQ, fomu; text = legal/maandishi. Familia (`Category`) ina-redirect kwenye hub yake.
 - Tours zinaonekana kwenye ukurasa kupitia `Package.pages` au familia ya hub.
@@ -98,27 +101,29 @@ python manage.py test tours          # tests 13
 ## 📐 Conventions
 - **Naming:** snake_case (Python), kebab-case CSS, `data-*` kwa JS
 - **Lugha ya UI:** Kiingereza tu (hakuna Kiswahili kwenye site ya umma)
-- **Git workflow:** Render inadeploy kutoka `main`; kazi kubwa kwenye branch (sasa `nguli-v2`) hadi mwenye project aidhinishe; tests zipite kabla ya commit
+- **Git workflow:** Render inadeploy kutoka `main`; kazi kubwa kwenye branch hadi mwenye project aidhinishe; tests zipite kabla ya commit
 - **Epuka:** kugusa repo ya `kiliwild`; picha au maandishi ya Kili Wild; siri kwenye code; herufi za outline zisizosomeka; blur nzito juu ya picha
 
 ## ✅ Hali ilivyo sasa
-Imekamilika (v2 kwenye branch `nguli-v2`, bado haijaingia `main`):
+Imekamilika (v2 iko `main`; marekebisho ya audit yako kwenye branch `claude/gracious-mccarthy-s39u94`):
+- Marekebisho ya maandishi ya audit ya mteja + ukurasa wa Why Travel with NGULI
 - Maandishi ya mteja kila mahali: home mpya (H1, quick enquiry, sehemu 17), about (founders), contact, FAQ 29, kurasa 4 za legal, makala 6
-- Pages 70 (hubs 11 + children: routes 6 za Kili, safaris 10, hikes, Zanzibar, day trips, culture, DMC 8, conservation, beyond tourism), destinations 23 (north/south/west/coast)
+- Pages 71 (hubs 11 + children: routes 6 za Kili, safaris 10, hikes, Zanzibar, day trips, culture, DMC 8, conservation, beyond tourism), destinations 23 (north/south/west/coast)
 - Mega-menu, drawer accordion, footer mpya, language switcher, cookie bar + GA4, canonical/schema/sitemap ya Pages, redirects 301
 - Fomu za traveller na B2B → Enquiry (admin) + email; ukurasa wa thank-you
 - Deploy ya v1: Render (ngulitour.onrender.com) + Supabase
 
 ## 🐛 Bugs zinazojulikana
 - Render free: site inalala baada ya dakika 15 bila wageni (ombi la kwanza ~30-50s).
-- Hakuna picha za Mount Meru wala Lake Manyara halisi (Meru inatumia picha ya muda).
+- Picha zisizolingana na sehemu (mteja atatuma zenye majina ya sehemu): Chemka, Lake Chala, Lake Jipe, Stone Town, Spice Tours, Mount Meru, Lake Manyara, Oldonyo Lengai, Southern na Western circuit.
+- Mteja hapati email ya uthibitisho baada ya kutuma enquiry (audit iliomba; inahitaji SMTP).
 - Kurasa nyingi za routes/safaris bado hazina tours zake (zinasubiri JSON za V1–V7).
 - Mteja hajatoa: email/website/anwani ya posta (tunatumia info@ngulitours.com), reviews halisi, maudhui ya Beyond Tourism.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. Mwenye project aidhinishe `nguli-v2` → merge `main`; kisha CMD: `py manage.py migrate` na `py manage.py import_content`
+1. Aidhinisha branch ya audit → merge `main`; kisha CMD: `py manage.py import_content` kwa tours, samples, faqs, destinations, site-pages na client-text (inafuta edits za admin kwenye maandishi hayo)
 2. Tours za V1–V7 kwa ChatGPT (`content-prompts/README.md`), kisha `import_content content\tours-v1.json` …
-3. Mteja: athibitishe deposit (kifungu 4), email/anwani, reviews halisi, picha za Meru, SMTP
-4. Domain www.ngulitours.com + `SITE_URL`, Search Console (`GOOGLE_SITE_VERIFICATION`), `GA4_ID`
+3. Mteja: email sahihi (`CONTACT_EMAIL`), vyeo vya Derick na Francis, "15 years", deposit 30%, picha za sehemu, reviews halisi, SMTP
+4. `SITE_URL=https://www.nguliadventures.com`, Search Console (`GOOGLE_SITE_VERIFICATION`), `GA4_ID`
 
-Ilisasishwa mwisho: 2026-12-17
+Ilisasishwa mwisho: 2026-12-23

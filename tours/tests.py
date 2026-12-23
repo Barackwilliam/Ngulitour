@@ -130,3 +130,24 @@ class SiteTests(TestCase):
         refs = {m for f in files for m in re.findall(r"img/[\w/.-]+\.(?:jpg|png|webp|svg)", f.read_text())}
         missing = sorted(r for r in refs if not (root / "static" / r).exists())
         self.assertEqual(missing, [])
+
+    def test_audit_corrections(self):
+        """Client audit of December 2026: wording that must not come back, and the Why Travel page."""
+        home = self.client.get("/").content.decode()
+        self.assertIn("Day Trips · 1 day<", home)
+        self.assertNotIn("1 days", home)
+        lemosho = self.client.get("/tours/8-day-lemosho-route/").content.decode()
+        for claim in ("success rate", "best possible chance", "Best for success", "untouched"):
+            self.assertNotIn(claim, home)
+            self.assertNotIn(claim, lemosho)
+        why = self.client.get("/why-travel-with-nguli/").content.decode()
+        self.assertEqual(why.count("<h2>") - why.count("<h2>Your Tanzania journey"), 10)
+        self.assertIn('href="/why-travel-with-nguli/"', home)
+        for slug in ("booking-conditions", "terms-and-conditions", "privacy-policy"):
+            page = self.client.get(f"/{slug}/")
+            self.assertNotContains(page, "{email}")
+            self.assertContains(page, "mailto:")
+
+    def test_children_text_is_kept(self):
+        self.client.post("/enquiry/", {"name": "A", "email": "a@example.com", "adults": "2", "children": "2 (8 and 12)"})
+        self.assertEqual(Enquiry.objects.get().children, "2 (8 and 12)")

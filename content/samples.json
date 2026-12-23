@@ -10,7 +10,7 @@
       "nights": 3,
       "summary": "A relaxed island escape: a night in historic Stone Town, a spice farm tour and two nights on the beach in Nungwi.",
       "why": "The perfect way to end a safari or climb.",
-      "overview": "Start in the narrow streets of Stone Town, a UNESCO World Heritage Site full of carved doors, markets and sunset views over the Indian Ocean.\n\nThen head north through a spice farm to Nungwi, where turquoise water and white sand are waiting.",
+      "overview": "Start in the narrow streets of Stone Town, a UNESCO World Heritage Site full of carved doors, markets and sunset views over the Indian Ocean.\n\nThen head north through a spice farm to Nungwi, where turquoise water and white sand are waiting.\n\nThe guided Stone Town walk and the spice farm tour are included. Snorkelling, dhow cruises and other excursions are optional extras. Hotel names or categories, meals, transfers and any island insurance or mandatory visitor charges are explained in your final quotation.",
       "highlights": [
         "Guided walk through Stone Town",
         "Spice farm tour",
@@ -39,14 +39,14 @@
         {
           "day_label": "Day 2",
           "title": "Stone Town walk and spice farm – Nungwi",
-          "description": "Morning walking tour, then a spice farm on the way north to Nungwi.",
+          "description": "Included: a guided morning walk in Stone Town, then a spice farm tour on the way north to Nungwi.",
           "accommodation": "Nungwi beach hotel",
           "meals": "B"
         },
         {
           "day_label": "Day 3",
           "title": "Free beach day",
-          "description": "Swim, snorkel or take a sunset dhow cruise.",
+          "description": "A free day on the beach. Optional extras: snorkelling or a sunset dhow cruise.",
           "accommodation": "Nungwi beach hotel",
           "meals": "B"
         },

@@ -50,7 +50,7 @@ Create tour itineraries as JSON in exactly this structure:
     "category": "kilimanjaro",                  // ONE of: tanzania-safaris, kilimanjaro, mount-meru, zanzibar,
                                                 //         day-trips, cultural-tours, combined-tours, mountain-hikes
     "title": "7-Day Machame Route",
-    "subtitle": "The Whiskey Route – Roof of Africa, 5,895m",   // one short line
+    "subtitle": "A scenic and popular Kilimanjaro climb",   // one short line
     "badge": "Most popular",                    // optional short label, or ""
     "duration_days": 7,
     "nights": 6,

@@ -31,7 +31,7 @@ MAP_PLACES = [
         "key": "meru", "label": "Mt Meru", "lx": -16, "ly": -30, "anchor": "end", "name": "Mount Meru", "sw": "Arusha National Park", "kind": "mountain",
         "x": 688, "y": 440, "photo": "img/map/meru.jpg", "fact": "4,566m · Socialist Peak",
         "say": "I am Mount Meru, Kilimanjaro's little sister and Tanzania's second highest peak. Giraffes and buffalo "
-               "walk my lower slopes, and I am the perfect warm-up before you climb Kili.",
+               "walk my lower slopes, and some travellers climb me before they go on to Kilimanjaro.",
         "link": "/mount-meru-climbing/", "cta": "See Mount Meru climbs",
     },
     {
@@ -107,8 +107,8 @@ WILDLIFE = [
      "fact": "Every zebra's stripes are unique – they travel with the wildebeest in the Great Migration."},
     {"sw": "Big Five", "name": "Black rhino", "where": "Ngorongoro Crater", "photo": "img/wild/faru.jpg",
      "fact": "Ngorongoro Crater is one of the best places on Earth to see this rare giant."},
-    {"sw": "Tallest on Earth", "name": "Giraffe", "where": "Everywhere we go", "photo": "img/wild/twiga.jpg",
-     "fact": "Tanzania's national animal, and the tallest animal on the planet."},
+    {"sw": "The world's tallest land animal", "name": "Giraffe", "where": "Everywhere we go", "photo": "img/wild/twiga.jpg",
+     "fact": "Tanzania's national animal, often seen browsing the acacia trees."},
     {"sw": "The Great Migration", "name": "Wildebeest", "where": "The Great Migration", "photo": "img/wild/nyumbu.jpg",
-     "fact": "Over a million of them move around the Serengeti every year."},
+     "fact": "More than a million wildebeest move through the Serengeti ecosystem during the Great Migration, alongside zebras and gazelles."},
 ]

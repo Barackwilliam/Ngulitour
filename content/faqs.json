@@ -15,7 +15,7 @@
     {
       "category": "kilimanjaro",
       "question": "Which route should I choose?",
-      "answer": "For the best chance of reaching the summit, choose the 8-day Lemosho. For great scenery at a lower price, the 7-day Machame. If you prefer a bed to a tent, the 6-day Marangu. For quiet trails or a rainy-season climb, the 7-day Rongai. Message us and we'll help you decide.",
+      "answer": "For additional time to acclimatise, consider the 8-day Lemosho. For great scenery at a lower price, the 7-day Machame. If you prefer a bed to a tent, the 6-day Marangu. For quiet trails or a rainy-season climb, the 7-day Rongai. No route can guarantee a summit. Message us and we'll help you decide.",
       "sort_order": 2
     },
     {
@@ -45,7 +45,7 @@
     {
       "category": "mount-meru",
       "question": "Is Mount Meru harder than Kilimanjaro?",
-      "answer": "Meru is lower (4,566m vs 5,895m) so the altitude is easier, but the summit ridge is steep and narrow in places. Most people find it a great challenge and an ideal warm-up for Kilimanjaro.",
+      "answer": "Meru is lower (4,566m vs 5,895m) so the altitude is easier, but the summit ridge is steep and narrow in places. It is a rewarding challenge, and an acclimatisation option before Kilimanjaro for some travellers.",
       "sort_order": 0
     },
     {
@@ -57,7 +57,7 @@
     {
       "category": "mount-meru",
       "question": "Can I climb Meru and Kilimanjaro on the same trip?",
-      "answer": "Yes – it's the best way to acclimatize. Ask us about our Mount Meru + Kilimanjaro itinerary.",
+      "answer": "Yes. Time on Meru may help you acclimatise, although it does not guarantee acclimatisation or summit success. Ask us about our Mount Meru + Kilimanjaro itinerary.",
       "sort_order": 2
     },
     {
@@ -105,7 +105,7 @@
     {
       "category": "combined-tours",
       "question": "How does the combo work?",
-      "answer": "You climb Mount Meru for 4 days, then start the 7-day Machame Route on Kilimanjaro. Meru prepares your body for altitude, so Kilimanjaro feels easier.",
+      "answer": "You climb Mount Meru for 4 days, then start the 7-day Machame Route on Kilimanjaro. Time on Meru may help your body adjust to altitude, but it does not guarantee summit success.",
       "sort_order": 0
     },
     {

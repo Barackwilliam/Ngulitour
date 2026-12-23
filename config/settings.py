@@ -48,7 +48,7 @@ if not SECRET_KEY:
         raise RuntimeError("DJANGO_SECRET_KEY is not set")
     SECRET_KEY = "dev-only-insecure-key"
 
-ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "localhost,127.0.0.1,ngulitours.com,www.ngulitours.com")
+ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "localhost,127.0.0.1,ngulitours.com,www.ngulitours.com,nguliadventures.com,www.nguliadventures.com")
 if env("RENDER_EXTERNAL_HOSTNAME"):
     ALLOWED_HOSTS.append(env("RENDER_EXTERNAL_HOSTNAME"))
 CSRF_TRUSTED_ORIGINS = [f"https://{h}" for h in ALLOWED_HOSTS if h not in ("localhost", "127.0.0.1")]

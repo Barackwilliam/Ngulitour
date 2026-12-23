@@ -37,8 +37,10 @@ _INLINE = [
 
 @register.filter
 def md(text):
-    """Tiny, safe Markdown for admin text: ## / ### headings, - lists, 1. lists, **bold**, [link](url), paragraphs."""
+    """Tiny, safe Markdown for admin text: ## / ### headings, - lists, 1. lists, **bold**, [link](url), paragraphs.
+    {email} becomes a link to CONTACT_EMAIL, so legal pages always show the same address as the footer."""
     import re
+    from django.conf import settings
     from django.utils.html import escape
     from django.utils.safestring import mark_safe
 
@@ -57,7 +59,8 @@ def md(text):
         if items:
             out.append(f"<{kind}>" + "".join(f"<li>{inline(i)}</li>" for i in items) + f"</{kind}>"); items = []; kind = None
 
-    for raw in (text or "").splitlines():
+    text = (text or "").replace("{email}", f"[{settings.CONTACT_EMAIL}](mailto:{settings.CONTACT_EMAIL})")
+    for raw in text.splitlines():
         line = raw.strip()
         if not line:
             flush(); continue
