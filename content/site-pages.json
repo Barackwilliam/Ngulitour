@@ -51,7 +51,7 @@
       "eyebrow": "Kilimanjaro route",
       "subtitle": "7 or 8 days · camping",
       "sort_order": 11,
-      "image": "gallery/nguli-42.jpg",
+      "image": "client/lemosho-shira-groundsels.jpg",
       "tours": [
         "8-day-lemosho-route",
         "7-day-lemosho-route"
@@ -127,7 +127,7 @@
       "eyebrow": "Kilimanjaro route",
       "subtitle": "6 or 7 days · camping",
       "sort_order": 15,
-      "image": "gallery/nguli-06.jpg",
+      "image": "client/umbwe-gate.jpg",
       "tours": [],
       "form": "traveller",
       "cta_title": "Plan your Umbwe Route climb",
@@ -237,7 +237,7 @@
       "eyebrow": "Safari",
       "subtitle": "Nyerere, Mikumi & Ruaha",
       "sort_order": 11,
-      "image": "gallery/nguli-16.jpg",
+      "image": "client/mikumi-giraffes.jpg",
       "tours": [],
       "destinations": [
         "nyerere-national-park",
@@ -316,7 +316,7 @@
       "eyebrow": "Safari",
       "subtitle": "Fine lodges and camps",
       "sort_order": 15,
-      "image": "gallery/nguli-39.jpg",
+      "image": "client/luxury-lodge-path.jpg",
       "tours": [],
       "destinations": [],
       "form": "traveller",
@@ -332,7 +332,7 @@
       "eyebrow": "Safari",
       "subtitle": "Comfortable lodges and tented camps",
       "sort_order": 16,
-      "image": "gallery/nguli-30.jpg",
+      "image": "client/tented-camp.jpg",
       "tours": [],
       "destinations": [],
       "form": "traveller",
@@ -581,7 +581,7 @@
       "eyebrow": "Day trip",
       "subtitle": "Waterfall walk and Chagga coffee",
       "sort_order": 10,
-      "image": "gallery/nguli-70.jpg",
+      "image": "client/materuni-waterfall.jpg",
       "tours": [
         "materuni-waterfalls-coffee-tour"
       ],
@@ -613,7 +613,7 @@
       "eyebrow": "Day trip",
       "subtitle": "Chagga culture on the mountain slopes",
       "sort_order": 12,
-      "image": "gallery/nguli-75.jpg",
+      "image": "client/marangu-village.jpg",
       "tours": [],
       "form": "traveller",
       "cta_title": "Book Marangu Village Tour"
@@ -628,7 +628,7 @@
       "eyebrow": "Day trip",
       "subtitle": "A crater lake on the Kenyan border",
       "sort_order": 13,
-      "image": "gallery/nguli-66.jpg",
+      "image": "client/lake-chala.jpg",
       "tours": [],
       "form": "traveller",
       "cta_title": "Book Lake Chala"
@@ -643,7 +643,7 @@
       "eyebrow": "Day trip",
       "subtitle": "Birdlife below the Pare Mountains",
       "sort_order": 14,
-      "image": "gallery/nguli-68.jpg",
+      "image": "client/lake-jipe-canoe.jpg",
       "tours": [],
       "form": "traveller",
       "cta_title": "Book Lake Jipe"
@@ -690,7 +690,7 @@
       "eyebrow": "Culture",
       "subtitle": "Life in a Maasai boma",
       "sort_order": 11,
-      "image": "gallery/nguli-51.jpg",
+      "image": "client/maasai-village-guests.jpg",
       "tours": [
         "maasai-village-cultural-day"
       ],
@@ -781,7 +781,8 @@
       "nav_title": "Transport & Airport Transfers",
       "eyebrow": "DMC services",
       "sort_order": 14,
-      "form": "partner"
+      "form": "partner",
+      "image": "client/safari-vehicle.jpg"
     },
     {
       "slug": "tanzania-dmc-services/accommodation-and-flights",
@@ -792,7 +793,8 @@
       "nav_title": "Accommodation & Domestic Flights",
       "eyebrow": "DMC services",
       "sort_order": 15,
-      "form": "partner"
+      "form": "partner",
+      "image": "client/budget-lodge-dining.jpg"
     },
     {
       "slug": "tanzania-dmc-services/filming-and-photography",
@@ -803,7 +805,8 @@
       "nav_title": "Filming & Photography",
       "eyebrow": "DMC services",
       "sort_order": 16,
-      "form": "partner"
+      "form": "partner",
+      "image": "client/kilimanjaro-film-crew.jpg"
     },
     {
       "slug": "tanzania-dmc-services/educational-travel",
@@ -814,7 +817,8 @@
       "nav_title": "Educational Travel",
       "eyebrow": "DMC services",
       "sort_order": 17,
-      "form": "partner"
+      "form": "partner",
+      "image": "client/rice-harvest.jpg"
     },
     {
       "slug": "travel-agency-partners",
@@ -857,7 +861,7 @@
       "nav_title": "Environment & Conservation",
       "eyebrow": "Conservation & community",
       "sort_order": 10,
-      "image": "gallery/nguli-16.jpg"
+      "image": "client/mkomazi-black-rhino.jpg"
     },
     {
       "slug": "conservation-community/community-development",
@@ -901,7 +905,7 @@
       "nav_title": "Research & Educational Travel",
       "eyebrow": "Conservation & community",
       "sort_order": 14,
-      "image": "gallery/nguli-34.jpg"
+      "image": "client/olduvai-gorge.jpg"
     },
     {
       "slug": "beyond-tourism",
@@ -952,7 +956,7 @@
       "slug": "about-us",
       "title": "Tanzania Is Our Home. Let Us Show You.",
       "layout": "text",
-      "intro": "NGULI TREKS & SAFARI LTD is a locally owned Tanzanian tour operator and Destination Management Company based in Moshi, Kilimanjaro. We specialise in organising mountain trekking, wildlife safaris, cultural experiences, day trips, Zanzibar holidays and destination management services for independent travellers, families, groups and overseas travel partners.\n\nOur name reflects the values we aim to bring to every journey: expertise, professionalism and a strong understanding of the place we call home. NGULI is a Swahili word for expert, master or professional. We believe visitors should experience Tanzania through thoughtful planning, honest communication and the knowledge of people who live and work here.",
+      "intro": "NGULI TREKS & SAFARI LTD is a locally owned Tanzanian tour operator and Destination Management Company based in Moshi, Kilimanjaro. We specialise in organising mountain trekking, wildlife safaris, cultural experiences, day trips, Zanzibar holidays and destination management services for independent travellers, families, groups and overseas travel partners.\n\nWe believe visitors should experience Tanzania through thoughtful planning, honest communication and the knowledge of people who live and work here.",
       "body": "## Our mission\n\nOur mission is to create authentic, well-organised and responsible travel experiences while building meaningful relationships with guests, local professionals, suppliers and communities.\n\n## Our values\n\n- Local knowledge\n- Professionalism\n- Integrity\n- Hospitality\n- Safety\n- Respect for nature and culture\n- Responsible partnerships",
       "nav_title": "About us",
       "eyebrow": "About NGULI",

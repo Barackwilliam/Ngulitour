@@ -17,6 +17,7 @@ Command hiyo:
 - **Inaongeza** vitu vipya na **kusasisha** vilivyopo, kwa kutumia `slug` (kwa FAQ ni swali lenyewe).
 - Haifuti chochote, kwa hiyo unaweza kuiendesha mara nyingi bila tatizo.
 - Picha zilizopakiwa kwenye admin hazibadilishwi, isipokuwa ukiongeza `--refresh-images`.
+- Kubadilisha picha chache tu bila kugusa nyingine: `python manage.py import_content content/updates/photos-2026-12.json --refresh-images` (faili za `content/updates/` haziingizwi zenyewe).
 
 Endesha kutoka CMD ya kompyuta yako, `.env` ikiwa inaelekeza Supabase. Site inaonyesha mabadiliko ndani ya dakika 10 (cache).
 

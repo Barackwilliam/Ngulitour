@@ -109,7 +109,7 @@
         "Tips",
         "Drinks"
       ],
-      "image": "day-trip.jpg"
+      "image": "client/materuni-waterfall.jpg"
     },
     {
       "slug": "maasai-village-cultural-day",
@@ -148,7 +148,7 @@
         "Tips",
         "Souvenirs"
       ],
-      "image": "culture.jpg"
+      "image": "client/maasai-boma.jpg"
     }
   ],
   "pages": [

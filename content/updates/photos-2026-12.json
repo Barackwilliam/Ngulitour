@@ -1,0 +1,234 @@
+{
+  "destinations": [
+    {
+      "slug": "mkomazi-national-park",
+      "image": "client/mkomazi-black-rhino.jpg"
+    },
+    {
+      "slug": "lake-manyara",
+      "image": "client/lake-manyara-giraffes.jpg"
+    },
+    {
+      "slug": "mikumi-national-park",
+      "image": "client/mikumi-giraffes.jpg"
+    }
+  ],
+  "tours": [
+    {
+      "slug": "materuni-waterfalls-coffee-tour",
+      "category": "day-trips",
+      "image": "client/materuni-waterfall.jpg"
+    },
+    {
+      "slug": "maasai-village-cultural-day",
+      "category": "cultural-tours",
+      "image": "client/maasai-boma.jpg"
+    }
+  ],
+  "pages": [
+    {
+      "slug": "kilimanjaro-climbing/lemosho-route",
+      "image": "client/lemosho-shira-groundsels.jpg"
+    },
+    {
+      "slug": "kilimanjaro-climbing/umbwe-route",
+      "image": "client/umbwe-gate.jpg"
+    },
+    {
+      "slug": "safaris/luxury-safari",
+      "image": "client/luxury-lodge-path.jpg"
+    },
+    {
+      "slug": "safaris/mid-range-safari",
+      "image": "client/tented-camp.jpg"
+    },
+    {
+      "slug": "safaris/southern-circuit",
+      "image": "client/mikumi-giraffes.jpg"
+    },
+    {
+      "slug": "tanzania-day-trips/materuni-waterfalls",
+      "image": "client/materuni-waterfall.jpg"
+    },
+    {
+      "slug": "tanzania-day-trips/marangu-village",
+      "image": "client/marangu-village.jpg"
+    },
+    {
+      "slug": "tanzania-day-trips/lake-chala",
+      "image": "client/lake-chala.jpg"
+    },
+    {
+      "slug": "tanzania-day-trips/lake-jipe",
+      "image": "client/lake-jipe-canoe.jpg"
+    },
+    {
+      "slug": "cultural-tours/maasai-culture",
+      "image": "client/maasai-village-guests.jpg"
+    },
+    {
+      "slug": "conservation-community/environment",
+      "image": "client/mkomazi-black-rhino.jpg"
+    },
+    {
+      "slug": "conservation-community/research-and-educational",
+      "image": "client/olduvai-gorge.jpg"
+    },
+    {
+      "slug": "tanzania-dmc-services/transport-and-transfers",
+      "image": "client/safari-vehicle.jpg"
+    },
+    {
+      "slug": "tanzania-dmc-services/accommodation-and-flights",
+      "image": "client/budget-lodge-dining.jpg"
+    },
+    {
+      "slug": "tanzania-dmc-services/filming-and-photography",
+      "image": "client/kilimanjaro-film-crew.jpg"
+    },
+    {
+      "slug": "tanzania-dmc-services/educational-travel",
+      "image": "client/rice-harvest.jpg"
+    }
+  ],
+  "gallery": [
+    {
+      "image": "client/mkomazi-black-rhino.jpg",
+      "caption": "Black rhino, Mkomazi National Park",
+      "kind": "safari",
+      "sort_order": 100
+    },
+    {
+      "image": "client/mkomazi-rhino-vehicle.jpg",
+      "caption": "Black rhino beside a safari vehicle, Mkomazi",
+      "kind": "safari",
+      "sort_order": 101
+    },
+    {
+      "image": "client/mikumi-giraffes.jpg",
+      "caption": "Giraffes in Mikumi National Park",
+      "kind": "safari",
+      "sort_order": 102
+    },
+    {
+      "image": "client/lake-manyara-giraffes.jpg",
+      "caption": "Giraffes in Lake Manyara National Park",
+      "kind": "safari",
+      "sort_order": 103
+    },
+    {
+      "image": "client/ngorongoro-wildebeest.jpg",
+      "caption": "Wildebeest crossing in the Ngorongoro Crater",
+      "kind": "safari",
+      "sort_order": 104
+    },
+    {
+      "image": "client/luxury-lodge-path.jpg",
+      "caption": "Zebra beside the path at a safari lodge",
+      "kind": "safari",
+      "sort_order": 105
+    },
+    {
+      "image": "client/tented-camp.jpg",
+      "caption": "Safari tented camp",
+      "kind": "safari",
+      "sort_order": 106
+    },
+    {
+      "image": "client/safari-vehicle.jpg",
+      "caption": "Our safari vehicle with pop-up roof",
+      "kind": "safari",
+      "sort_order": 107
+    },
+    {
+      "image": "client/budget-lodge-dining.jpg",
+      "caption": "Lunch at a safari lodge",
+      "kind": "safari",
+      "sort_order": 108
+    },
+    {
+      "image": "client/lemosho-shira-groundsels.jpg",
+      "caption": "Giant groundsels on the Shira side of Kilimanjaro",
+      "kind": "kilimanjaro",
+      "sort_order": 109
+    },
+    {
+      "image": "client/umbwe-gate.jpg",
+      "caption": "At Umbwe Gate, Kilimanjaro",
+      "kind": "kilimanjaro",
+      "sort_order": 110
+    },
+    {
+      "image": "client/climb-crew-singing.jpg",
+      "caption": "Our Kilimanjaro crew singing",
+      "kind": "kilimanjaro",
+      "sort_order": 111
+    },
+    {
+      "image": "client/private-group.jpg",
+      "caption": "A private group ready to climb",
+      "kind": "kilimanjaro",
+      "sort_order": 112
+    },
+    {
+      "image": "client/shira-camp.jpg",
+      "caption": "Francis Makala at Shira Camp, Kilimanjaro",
+      "kind": "kilimanjaro",
+      "sort_order": 113
+    },
+    {
+      "image": "client/materuni-waterfall.jpg",
+      "caption": "Materuni Waterfalls",
+      "kind": "culture",
+      "sort_order": 114
+    },
+    {
+      "image": "client/marangu-village.jpg",
+      "caption": "A village tour in Marangu",
+      "kind": "culture",
+      "sort_order": 115
+    },
+    {
+      "image": "client/maasai-village-guests.jpg",
+      "caption": "Guests with their Maasai host",
+      "kind": "culture",
+      "sort_order": 116
+    },
+    {
+      "image": "client/maasai-boma.jpg",
+      "caption": "Visiting a Maasai village",
+      "kind": "culture",
+      "sort_order": 117
+    },
+    {
+      "image": "client/lake-jipe-canoe.jpg",
+      "caption": "Canoeing on Lake Jipe",
+      "kind": "culture",
+      "sort_order": 118
+    },
+    {
+      "image": "client/rice-harvest.jpg",
+      "caption": "Helping with the rice harvest",
+      "kind": "culture",
+      "sort_order": 119
+    },
+    {
+      "image": "client/cycling-community-tour.jpg",
+      "caption": "Francis Makala with guests on a community cycling tour",
+      "kind": "culture",
+      "sort_order": 120
+    },
+    {
+      "image": "client/olduvai-gorge.jpg",
+      "caption": "Francis Makala at Olduvai Gorge",
+      "kind": "landscape",
+      "sort_order": 121
+    },
+    {
+      "image": "client/safari-after-kilimanjaro.jpg",
+      "caption": "On safari after climbing Kilimanjaro",
+      "kind": "safari",
+      "sort_order": 122
+    }
+  ]
+}

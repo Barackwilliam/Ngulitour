@@ -29,7 +29,7 @@ class SiteTests(TestCase):
         self.assertFalse(Page.objects.get(slug="kilimanjaro-packing-list").is_active)
         self.assertTrue(Page.objects.filter(slug="kilimanjaro-climbing/machame-route").exists())
         self.assertIn(Page.objects.get(slug="kilimanjaro-climbing/machame-route"), machame_pages())
-        self.assertEqual(GalleryPhoto.objects.count(), 79)
+        self.assertEqual(GalleryPhoto.objects.count(), 102)
         post = BlogPost.objects.get(slug="best-time-to-climb-kilimanjaro")
         self.assertEqual(post.related_tours.count(), 3)
         machame = Package.objects.get(slug="7-day-machame-route")
