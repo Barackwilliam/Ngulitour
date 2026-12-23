@@ -114,7 +114,7 @@ Imekamilika (v2 iko `main`; pamoja na marekebisho ya audit na picha za mteja):
 - Pages 71 (hubs 11 + children: routes 6 za Kili, safaris 10, hikes, Zanzibar, day trips, culture, DMC 8, conservation, beyond tourism), destinations 23 (north/south/west/coast)
 - Mega-menu, drawer accordion, footer mpya, language switcher, cookie bar + GA4, canonical/schema/sitemap ya Pages, redirects 301
 - Fomu za traveller na B2B → Enquiry (admin) + email; ukurasa wa thank-you
-- Deploy ya v1: Render (ngulitour.onrender.com) + Supabase
+- Live: www.nguliadventures.com (Render + Supabase); maandishi ya audit na picha mpya vimeingizwa na kukaguliwa 2026-12-23
 
 ## 🐛 Bugs zinazojulikana
 - Render free: site inalala baada ya dakika 15 bila wageni (ombi la kwanza ~30-50s).
@@ -125,9 +125,8 @@ Imekamilika (v2 iko `main`; pamoja na marekebisho ya audit na picha za mteja):
 - Mteja hajatoa: email/website/anwani ya posta (tunatumia info@ngulitours.com), reviews halisi, maudhui ya Beyond Tourism.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. `main` ina kazi yote ya audit na picha; kilichobaki ni CMD: `py manage.py import_content` kwa tours, samples, faqs, destinations, site-pages na client-text (inafuta edits za admin kwenye maandishi hayo), kisha `py manage.py import_content content\updates\photos-2026-12.json --refresh-images` (inabadilisha picha za kurasa hizo tu)
-2. Tours za V1–V7 kwa ChatGPT (`content-prompts/README.md`), kisha `import_content content\tours-v1.json` …
-3. Mteja: email sahihi (`CONTACT_EMAIL`), vyeo vya Derick na Francis, "15 years", deposit 30%, uthibitisho wa picha zilizozuiliwa, picha za sehemu zilizobaki, reviews halisi, SMTP
-4. `SITE_URL=https://www.nguliadventures.com`, Search Console (`GOOGLE_SITE_VERIFICATION`), `GA4_ID`
+1. Tours za V1–V7 kwa ChatGPT (`content-prompts/README.md`), kisha `import_content content\tours-v1.json` …
+2. Mteja: email sahihi (`CONTACT_EMAIL`), vyeo vya Derick na Francis, "15 years", deposit 30%, uthibitisho wa picha zilizozuiliwa, picha za sehemu zilizobaki, reviews halisi, SMTP
+3. `SITE_URL=https://www.nguliadventures.com`, Search Console (`GOOGLE_SITE_VERIFICATION`), `GA4_ID`
 
 Ilisasishwa mwisho: 2026-12-23
