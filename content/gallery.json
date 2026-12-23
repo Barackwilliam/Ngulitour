@@ -653,6 +653,18 @@
    "caption": "A chameleon seen on an educational trip",
    "kind": "culture",
    "sort_order": 129
+  },
+  {
+   "image": "client/ryan-pyle-kilimanjaro.jpg",
+   "caption": "Francis Makala with Ryan Pyle, filming Extreme Treks on Kilimanjaro",
+   "kind": "kilimanjaro",
+   "sort_order": 130
+  },
+  {
+   "image": "client/olduvai-muhongo.jpg",
+   "caption": "Francis Makala with Hon. Sospeter Muhongo at Olduvai Gorge",
+   "kind": "landscape",
+   "sort_order": 131
   }
  ]
 }

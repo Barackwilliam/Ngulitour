@@ -107,9 +107,9 @@ python manage.py test tours          # tests 15
 - **Epuka:** kugusa repo ya `kiliwild`; picha au maandishi ya Kili Wild; siri kwenye code; herufi za outline zisizosomeka; blur nzito juu ya picha
 
 ## ✅ Hali ilivyo sasa
-Imekamilika (v2 iko `main`; marekebisho ya audit yako kwenye branch `claude/gracious-mccarthy-s39u94`):
+Imekamilika (v2 iko `main`; pamoja na marekebisho ya audit na picha za mteja):
 - Marekebisho ya maandishi ya audit ya mteja + ukurasa wa Why Travel with NGULI
-- Picha mpya za mteja kwenye kurasa 19, destinations 3, tours 2, gallery 30 na About; sehemu ya maana ya jina
+- Picha mpya za mteja kwenye kurasa 19, destinations 3, tours 2, gallery 32 na About; sehemu ya maana ya jina
 - Maandishi ya mteja kila mahali: home mpya (H1, quick enquiry, sehemu 17), about (founders), contact, FAQ 29, kurasa 4 za legal, makala 6
 - Pages 71 (hubs 11 + children: routes 6 za Kili, safaris 10, hikes, Zanzibar, day trips, culture, DMC 8, conservation, beyond tourism), destinations 23 (north/south/west/coast)
 - Mega-menu, drawer accordion, footer mpya, language switcher, cookie bar + GA4, canonical/schema/sitemap ya Pages, redirects 301
@@ -119,13 +119,13 @@ Imekamilika (v2 iko `main`; marekebisho ya audit yako kwenye branch `claude/grac
 ## 🐛 Bugs zinazojulikana
 - Render free: site inalala baada ya dakika 15 bila wageni (ombi la kwanza ~30-50s).
 - Picha zisizolingana na sehemu (bado hazijapatikana): Chemka, Stone Town, Spice Tours, Mount Meru, Oldonyo Lengai, Hadzabe/Datoga, Western circuit, Ruaha, Nyerere, Pangani, Usambara. Lake Chala ni sahihi lakini ndogo (original inahitajika).
-- Picha zilizozuiliwa hadi mteja athibitishe chanzo au ruhusa: Ryan Pyle, Mh. Muhongo, na zinazoonekana za mtandaoni (Serengeti, Ndutu, Ruaha, Tanganyika, Usambara, Pangani n.k.).
+- Picha zilizozuiliwa hadi mteja athibitishe chanzo: zinazoonekana za mtandaoni (Serengeti, Ndutu, Ruaha, Tanganyika, Usambara, Pangani n.k.).
 - Mteja hapati email ya uthibitisho baada ya kutuma enquiry (audit iliomba; inahitaji SMTP).
 - Kurasa nyingi za routes/safaris bado hazina tours zake (zinasubiri JSON za V1–V7).
 - Mteja hajatoa: email/website/anwani ya posta (tunatumia info@ngulitours.com), reviews halisi, maudhui ya Beyond Tourism.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. Aidhinisha branch ya audit → merge `main`; kisha CMD: `py manage.py import_content` kwa tours, samples, faqs, destinations, site-pages na client-text (inafuta edits za admin kwenye maandishi hayo), kisha `py manage.py import_content content\updates\photos-2026-12.json --refresh-images` (inabadilisha picha za kurasa hizo tu)
+1. `main` ina kazi yote ya audit na picha; kilichobaki ni CMD: `py manage.py import_content` kwa tours, samples, faqs, destinations, site-pages na client-text (inafuta edits za admin kwenye maandishi hayo), kisha `py manage.py import_content content\updates\photos-2026-12.json --refresh-images` (inabadilisha picha za kurasa hizo tu)
 2. Tours za V1–V7 kwa ChatGPT (`content-prompts/README.md`), kisha `import_content content\tours-v1.json` …
 3. Mteja: email sahihi (`CONTACT_EMAIL`), vyeo vya Derick na Francis, "15 years", deposit 30%, uthibitisho wa picha zilizozuiliwa, picha za sehemu zilizobaki, reviews halisi, SMTP
 4. `SITE_URL=https://www.nguliadventures.com`, Search Console (`GOOGLE_SITE_VERIFICATION`), `GA4_ID`
