@@ -89,7 +89,7 @@ python manage.py test tours          # tests 15
 - "Why travel with NGULI": maandishi kamili ni Page `why-travel-with-nguli`; kadi 5 fupi (home/about) ni `WHY_US` kwenye `tours/views.py`.
 - Maana ya jina NGULI (neno la Kiswahili: expert/master) na nguzo 5 ziko kwenye `about.html` (#our-name); home ina sentensi moja na link.
 - Picha za mteja: za watoto hutumika tu mteja akithibitisha ruhusa (zilizopo zimeruhusiwa); hazitumiki za AI wala zisizo na uhakika wa chanzo; GPS/EXIF huondolewa.
-- Kwenye body ya Page, `{email}` inageuka `CONTACT_EMAIL`, ili email iwe moja kila mahali.
+- Kwenye body ya Page, `{email}` inageuka `CONTACT_EMAIL` (info@nguliadventures.com), ili email iwe moja kila mahali.
 - Maudhui yanaingizwa kwa JSON (`import_content`) yaliyoandikwa na ChatGPT, ili kuokoa token za Claude.
 - Kurasa zote za maudhui ni `Page` (slug ya ngazi, mf. `kilimanjaro-climbing/machame-route`) kwenye catch-all `<path:path>/`; `layout` landing = hub/child yenye tours, destinations, FAQ, fomu; text = legal/maandishi. Familia (`Category`) ina-redirect kwenye hub yake.
 - Tours zinaonekana kwenye ukurasa kupitia `Package.pages` au familia ya hub.
@@ -122,11 +122,11 @@ Imekamilika (v2 iko `main`; pamoja na marekebisho ya audit na picha za mteja):
 - Picha zilizozuiliwa hadi mteja athibitishe chanzo: zinazoonekana za mtandaoni (Serengeti, Ndutu, Ruaha, Tanganyika, Usambara, Pangani n.k.).
 - Mteja hapati email ya uthibitisho baada ya kutuma enquiry (audit iliomba; inahitaji SMTP).
 - Kurasa nyingi za routes/safaris bado hazina tours zake (zinasubiri JSON za V1–V7).
-- Mteja hajatoa: email/website/anwani ya posta (tunatumia info@ngulitours.com), reviews halisi, maudhui ya Beyond Tourism.
+- Mteja hajatoa: anwani ya posta, reviews halisi, maudhui ya Beyond Tourism.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
 1. Tours za V1–V7 kwa ChatGPT (`content-prompts/README.md`), kisha `import_content content\tours-v1.json` …
-2. Mteja: email sahihi (`CONTACT_EMAIL`), vyeo vya Derick na Francis, "15 years", deposit 30%, uthibitisho wa picha zilizozuiliwa, picha za sehemu zilizobaki, reviews halisi, SMTP
+2. Mteja: vyeo vya Derick na Francis, "15 years", deposit 30%, uthibitisho wa picha zilizozuiliwa, picha za sehemu zilizobaki, reviews halisi, SMTP
 3. `SITE_URL=https://www.nguliadventures.com`, Search Console (`GOOGLE_SITE_VERIFICATION`), `GA4_ID`
 
 Ilisasishwa mwisho: 2026-12-23
