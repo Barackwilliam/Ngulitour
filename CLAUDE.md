@@ -88,7 +88,7 @@ python manage.py test tours          # tests 15
 - Maneno ya kuepuka (audit): "best success rate", "24/7", "untouched", "ideal/best acclimatization", ahadi ya kufika kileleni. "Over 15 years" ni uzoefu wa timu, si umri wa kampuni.
 - "Why travel with NGULI": maandishi kamili ni Page `why-travel-with-nguli`; kadi 5 fupi (home/about) ni `WHY_US` kwenye `tours/views.py`.
 - Maana ya jina NGULI (neno la Kiswahili: expert/master) na nguzo 5 ziko kwenye `about.html` (#our-name); home ina sentensi moja na link.
-- Picha za mteja: hazitumiki zile za watoto bila ruhusa ya wazazi, za AI, au zisizo na uhakika wa chanzo; GPS/EXIF huondolewa.
+- Picha za mteja: za watoto hutumika tu mteja akithibitisha ruhusa (zilizopo zimeruhusiwa); hazitumiki za AI wala zisizo na uhakika wa chanzo; GPS/EXIF huondolewa.
 - Kwenye body ya Page, `{email}` inageuka `CONTACT_EMAIL`, ili email iwe moja kila mahali.
 - Maudhui yanaingizwa kwa JSON (`import_content`) yaliyoandikwa na ChatGPT, ili kuokoa token za Claude.
 - Kurasa zote za maudhui ni `Page` (slug ya ngazi, mf. `kilimanjaro-climbing/machame-route`) kwenye catch-all `<path:path>/`; `layout` landing = hub/child yenye tours, destinations, FAQ, fomu; text = legal/maandishi. Familia (`Category`) ina-redirect kwenye hub yake.
@@ -109,7 +109,7 @@ python manage.py test tours          # tests 15
 ## ✅ Hali ilivyo sasa
 Imekamilika (v2 iko `main`; marekebisho ya audit yako kwenye branch `claude/gracious-mccarthy-s39u94`):
 - Marekebisho ya maandishi ya audit ya mteja + ukurasa wa Why Travel with NGULI
-- Picha mpya za mteja kwenye kurasa 16, destinations 3, tours 2, gallery 23 na About; sehemu ya maana ya jina
+- Picha mpya za mteja kwenye kurasa 19, destinations 3, tours 2, gallery 30 na About; sehemu ya maana ya jina
 - Maandishi ya mteja kila mahali: home mpya (H1, quick enquiry, sehemu 17), about (founders), contact, FAQ 29, kurasa 4 za legal, makala 6
 - Pages 71 (hubs 11 + children: routes 6 za Kili, safaris 10, hikes, Zanzibar, day trips, culture, DMC 8, conservation, beyond tourism), destinations 23 (north/south/west/coast)
 - Mega-menu, drawer accordion, footer mpya, language switcher, cookie bar + GA4, canonical/schema/sitemap ya Pages, redirects 301
@@ -119,7 +119,7 @@ Imekamilika (v2 iko `main`; marekebisho ya audit yako kwenye branch `claude/grac
 ## 🐛 Bugs zinazojulikana
 - Render free: site inalala baada ya dakika 15 bila wageni (ombi la kwanza ~30-50s).
 - Picha zisizolingana na sehemu (bado hazijapatikana): Chemka, Stone Town, Spice Tours, Mount Meru, Oldonyo Lengai, Hadzabe/Datoga, Western circuit, Ruaha, Nyerere, Pangani, Usambara. Lake Chala ni sahihi lakini ndogo (original inahitajika).
-- Picha zilizozuiliwa hadi mteja athibitishe chanzo au ruhusa: watoto/jamii, Ryan Pyle, Mh. Muhongo, na zinazoonekana za mtandaoni (Serengeti, Ndutu, Ruaha, Tanganyika, Usambara, Pangani n.k.).
+- Picha zilizozuiliwa hadi mteja athibitishe chanzo au ruhusa: Ryan Pyle, Mh. Muhongo, na zinazoonekana za mtandaoni (Serengeti, Ndutu, Ruaha, Tanganyika, Usambara, Pangani n.k.).
 - Mteja hapati email ya uthibitisho baada ya kutuma enquiry (audit iliomba; inahitaji SMTP).
 - Kurasa nyingi za routes/safaris bado hazina tours zake (zinasubiri JSON za V1–V7).
 - Mteja hajatoa: email/website/anwani ya posta (tunatumia info@ngulitours.com), reviews halisi, maudhui ya Beyond Tourism.

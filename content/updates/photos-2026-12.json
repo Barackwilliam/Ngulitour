@@ -89,6 +89,18 @@
     {
       "slug": "tanzania-dmc-services/educational-travel",
       "image": "client/rice-harvest.jpg"
+    },
+    {
+      "slug": "cultural-tours",
+      "image": "client/village-welcome.jpg"
+    },
+    {
+      "slug": "conservation-community/community-development",
+      "image": "client/community-meal.jpg"
+    },
+    {
+      "slug": "cultural-tours/coffee-and-village",
+      "image": "client/village-family-visit.jpg"
     }
   ],
   "gallery": [
@@ -229,6 +241,48 @@
       "caption": "On safari after climbing Kilimanjaro",
       "kind": "safari",
       "sort_order": 122
+    },
+    {
+      "image": "client/village-welcome.jpg",
+      "caption": "Guests welcomed by a village family",
+      "kind": "culture",
+      "sort_order": 123
+    },
+    {
+      "image": "client/community-meal.jpg",
+      "caption": "Sharing a meal at a community project",
+      "kind": "culture",
+      "sort_order": 124
+    },
+    {
+      "image": "client/village-school-visit.jpg",
+      "caption": "A local host showing guests around a village school",
+      "kind": "culture",
+      "sort_order": 125
+    },
+    {
+      "image": "client/volunteer-play.jpg",
+      "caption": "Playtime with building blocks on a volunteer programme",
+      "kind": "culture",
+      "sort_order": 126
+    },
+    {
+      "image": "client/volunteer-smiles.jpg",
+      "caption": "Smiles on a volunteer programme",
+      "kind": "culture",
+      "sort_order": 127
+    },
+    {
+      "image": "client/village-family-visit.jpg",
+      "caption": "Guests visiting a local family",
+      "kind": "culture",
+      "sort_order": 128
+    },
+    {
+      "image": "client/chameleon.jpg",
+      "caption": "A chameleon seen on an educational trip",
+      "kind": "culture",
+      "sort_order": 129
     }
   ]
 }

@@ -659,7 +659,7 @@
       "subtitle": "Respectful community experiences",
       "category": "cultural-tours",
       "sort_order": 55,
-      "image": "gallery/nguli-33.jpg",
+      "image": "client/village-welcome.jpg",
       "form": "traveller",
       "cta_title": "Plan a cultural experience",
       "seo_title": "Tanzania Cultural Tours | Local Communities & Heritage",
@@ -707,7 +707,7 @@
       "eyebrow": "Culture",
       "subtitle": "Farms, food and daily life",
       "sort_order": 12,
-      "image": "gallery/nguli-58.jpg",
+      "image": "client/village-family-visit.jpg",
       "tours": [],
       "form": "traveller",
       "cta_title": "Book a coffee & village experiences"
@@ -872,7 +872,7 @@
       "nav_title": "Community Development",
       "eyebrow": "Conservation & community",
       "sort_order": 11,
-      "image": "gallery/nguli-12.jpg"
+      "image": "client/community-meal.jpg"
     },
     {
       "slug": "conservation-community/volunteer-programmes",
